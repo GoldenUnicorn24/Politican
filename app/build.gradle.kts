@@ -68,6 +68,7 @@ dependencies {
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.datastore)
     implementation(libs.coroutines.android)
+    testImplementation(testFixtures(project(":sim")))
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
