@@ -32,7 +32,7 @@ object Story {
     fun tag(s: Spielstand) {
         val f = s.story.ketten.filter { it.second <= s.tag }; s.story.ketten.removeAll(f)
         for ((id, _) in f) {
-            if (id.startsWith("antwort:")) { val (_, p, a) = id.split(":", limit = 3); s.personen[p]?.takeIf { it.aktiv }?.let { Kontakte.antworte(s, it, Kontakte.Absicht(a, "sachlich", null, 80)); s.threads[p]?.let { t -> t.ungelesen++ } }; continue }
+            if (id.startsWith("antwort:")) { val teile = id.split(":"); val p = teile[1]; val a = teile[2]; val ton = teile.getOrNull(3) ?: "sachlich"; val feld = teile.getOrNull(4)?.toIntOrNull()?.takeIf { it in 0..13 }; val sicherheit = teile.getOrNull(5)?.toIntOrNull() ?: 80; s.personen[p]?.takeIf { it.aktiv }?.let { Kontakte.antworte(s, it, Kontakte.Absicht(a, ton, feld, sicherheit)); s.threads[p]?.let { t -> t.ungelesen++ } }; continue }
             val e = Inhalt.ereignisNachId[id] ?: continue; if (e.bedingungen.all { erfuellt(s, it) }) ausloesen(s, e)
         }
         if (s.entscheidungen.size >= 7) return

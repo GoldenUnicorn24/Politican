@@ -40,10 +40,43 @@ object Leben {
     )
     private fun erinner(s: Spielstand, ps: Partnerschaft, t: String, w: Int) { ps.meilensteine.add(0, Erinnerung(s.tag, t, w)); if (ps.meilensteine.size > 60) ps.meilensteine.removeAt(60) }
 
+    /** Reproduzierbarer Alltagsplan: Laden/Ansehen verbraucht keinen Simulationszufall. */
+    fun partnerPlan(s: Spielstand, tag: Tag = s.tag): List<String> {
+        val ps = s.ich.partnerschaft ?: return emptyList()
+        val p = s.personen[ps.person] ?: return emptyList()
+        val plan = MutableList(3) { "Frei" }
+        if (tag < s.ich.urlaubBis) return plan
+        if (tag.wochentag < 5 && p.alter(tag) < 67) {
+            plan[0] = "Arbeit"; plan[1] = "Arbeit"
+        }
+        val hobby = Math.floorMod(ps.person.hashCode() + tag, 7)
+        if (hobby == 2 && ps.hobbys.isNotEmpty())
+            plan[if (tag.wochentag < 5) 2 else 1] = ps.hobbys.first()
+        // Bereits vereinbarte gemeinsame Termine sind für spontane Unternehmungen reserviert.
+        s.termine.filter { it.tag == tag && it.status == "offen" && ps.person in it.personen && it.zeit in 0..2 }
+            .forEach { plan[it.zeit] = "Termin: ${it.titel}" }
+        return plan
+    }
+
+    /** Bitmaske der wirklich gemeinsam freien Zeitfenster; keine Veränderung am Spielstand. */
+    fun partnerZeit(s: Spielstand, slots: Int): Int? {
+        val plan = partnerPlan(s)
+        if (plan.size != 3 || slots !in 1..3) return null
+        val frei = (0..2).filter { plan[it] == "Frei" && (s.ich.belegt and (1 shl it)) == 0 }
+        if (frei.size < slots) return null
+        return frei.take(slots).fold(0) { maske, slot -> maske or (1 shl slot) }
+    }
+
+    /** Suche einen freien Abend für eine Einladung, ohne bestehende Termine zu verdrängen. */
+    fun partnerAbend(s: Spielstand, ab: Tag = s.tag + 1): Tag? =
+        (ab..ab + 14).firstOrNull { tag ->
+            partnerPlan(s, tag).getOrNull(2) == "Frei" &&
+                s.termine.none { it.tag == tag && it.zeit == 2 && it.status == "offen" } &&
+                (tag != s.tag || s.ich.belegt and 4 == 0)
+        }
+
     fun mitPartner(s: Spielstand, a: PartnerAktion): String {
         val ps = s.ich.partnerschaft ?: return "Derzeit gibt es keine gemeinsame Zeit zu planen."; val p = s.personen.getValue(ps.person)
-        // Eigener Terminkalender des Gegenübers.
-        if (a.id != "ueberraschung" && s.chance(if (s.tag.wochentag < 5) 0.16 else 0.07)) { s.ich.stress = (s.ich.stress - 1).coerceAtLeast(0); return "${p.vor} hat heute schon etwas vor und schlägt einen anderen Tag vor." }
         val passt = when (a.id) { "sport" -> ps.hobbys.any { it in setOf("Laufen", "Radfahren", "Fußball", "Segeln") }; "kultur" -> ps.hobbys.any { it in setOf("Musik", "Theater", "Lesen") }; "ausflug", "spaziergang" -> ps.hobbys.any { it in setOf("Wandern", "Fotografie", "Reisen", "Garten") }; "kochen", "essen" -> "Kochen" in ps.hobbys; else -> false }
         val lang = s.tag - ps.letzteZeit; val f = (if (passt) 1.5 else 1.0) * (if (lang < 2) 0.55 else 1.0)
         val plus = (a.naehe * f).toInt().coerceAtLeast(1); ps.naehe = (ps.naehe + plus).coerceAtMost(100); ps.zufrieden = (ps.zufrieden + plus + (if (a.id == "aussprache") 6 else 0)).coerceAtMost(100); ps.letzteZeit = s.tag; if (a.id == "aussprache") ps.grenze = (ps.grenze - 2).coerceAtLeast(0)
@@ -142,7 +175,7 @@ object Leben {
         }
         // Eigenständige Nachrichten und Terminvorschläge
         if (s.chance(if (paar) 0.11 else 0.05) && (s.threads[ps.person]?.ungelesen ?: 0) < 2) Kontakte.partnerNachricht(s, ps, p)
-        if (paar && s.chance(0.05) && s.termine.none { it.status == "offen" && ps.person in it.personen }) { val t = s.tag + s.zwischen(2, 6); s.termine += Termin(s.neu("t"), t, 2, s.waehle(listOf("Abendessen mit ${p.vor}", "Filmabend mit ${p.vor}", "Verabredung mit ${p.vor}", "Besuch bei Freunden mit ${p.vor}")), "", "partner", listOf(p.id), privat = true); Kontakte.nachrichtVon(s, p, "Hast du ${WOCHENTAGE[t.wochentag]} Zeit für uns? Ich habe es in unseren Kalender eingetragen.") }
+        if (paar && s.chance(0.05) && s.termine.none { it.status == "offen" && ps.person in it.personen }) { val t = partnerAbend(s, s.tag + s.zwischen(2, 6)) ?: return; s.termine += Termin(s.neu("t"), t, 2, s.waehle(listOf("Abendessen mit ${p.vor}", "Filmabend mit ${p.vor}", "Verabredung mit ${p.vor}", "Besuch bei Freunden mit ${p.vor}")), "", "partner", listOf(p.id), privat = true); Kontakte.nachrichtVon(s, p, "Hast du ${WOCHENTAGE[t.wochentag]} Zeit für uns? Ich habe es in unseren Kalender eingetragen.") }
         val d = s.tag.datum; val gb = p.geb.datum
         if (paar && ps.jahrestag > 0 && ps.jahrestag.datum.let { it.dayOfMonth == d.dayOfMonth && it.monthValue == d.monthValue } && s.tag > ps.jahrestag + 300) s.termine += Termin(s.neu("t"), s.tag, 2, "Jahrestag mit ${p.vor}", "", "partner", listOf(p.id), privat = true, vorbereitung = 1)
         if (gb.dayOfMonth == d.dayOfMonth && gb.monthValue == d.monthValue && ps.naehe > 25) s.termine += Termin(s.neu("t"), s.tag, 2, "Geburtstag von ${p.vor}", "", "partner", listOf(p.id), privat = true, vorbereitung = 1)

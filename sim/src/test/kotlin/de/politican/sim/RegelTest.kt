@@ -101,6 +101,19 @@ class RegelTest {
         val e = Neu.partner(); val g = Neu.spiel(12, partner = PartnerEntwurf(e.vor, e.nach, e.geb, e.geschlecht, e.beruf, e.zuege, e.hobbys, e.werte, "bekannt")); val s = g.s; val r = g.fuehreAus(Befehl.Beziehungsschritt("beziehung")); assertEquals("bekannt", s.ich.partnerschaft!!.stufe); assertTrue(r.text.contains("Freundschaft")); assertTrue(g.fuehreAus(Befehl.Beziehungsschritt("verheiratet")).text.contains("passt"))
         repeat(200) { s.entscheidungen.clear(); g.tagBeenden(); g.fuehreAus(Befehl.MitPartner(listOf("spaziergang", "essen", "kochen")[it % 3])); g.fuehreAus(Befehl.Beziehungsschritt("beziehung")) }; assertTrue(s.ich.partnerschaft?.stufe in Leben.PAARSTUFEN); assertTrue("Eigene Nachrichten", s.threads.getValue(s.ich.partnerschaft!!.person).nachrichten.any { !it.ich }); assertTrue(s.ich.partnerschaft!!.meilensteine.size > 1)
     }
+    @Test fun `Partnerzeit nutzt gemeinsame Slots ohne Kosten bei Konflikt`() {
+        val g = Neu.spiel(13, partner = Neu.partner()); val s = g.s
+        s.termine.clear(); s.tag = tag(2024, 1, 1); s.ich.belegt = 4
+        val geld = s.ich.konto; val energie = s.ich.energie
+        assertEquals(listOf("Arbeit", "Arbeit"), Leben.partnerPlan(s).take(2))
+        assertFalse(g.fuehreAus(Befehl.MitPartner("essen")).ok)
+        assertEquals(geld, s.ich.konto, 0.0); assertEquals(energie, s.ich.energie); assertEquals(4, s.ich.belegt)
+        s.tag = tag(2024, 1, 7); s.ich.belegt = 0
+        assertEquals(Leben.partnerPlan(s), Leben.partnerPlan(s))
+        assertTrue(g.fuehreAus(Befehl.MitPartner("spaziergang")).ok)
+        assertEquals(1, Integer.bitCount(s.ich.belegt))
+        assertEquals(energie - 3, s.ich.energie)
+    }
     @Test fun `Romantik ist abschaltbar`() { val g = Neu.spiel(13); g.fuehreAus(Befehl.Romantik(false)); assertNull(Leben.begegnung(g.s)); assertFalse(g.fuehreAus(Befehl.PartnerErstellen(Neu.partner())).ok) }
     @Test fun `Terminkonflikt zwingt zur Wahl`() { val g = Neu.spiel(14, partner = Neu.partner()); val s = g.s; s.termine.clear(); g.fuehreAus(Befehl.TerminAnlegen("Sitzung", s.tag, 2, false)); s.termine += Termin("x1", s.tag, 2, "Abend zu zweit", "", "partner", listOf(s.ich.partnerschaft!!.person), privat = true); s.ich.belegt = 3; val z = s.ich.partnerschaft!!.zufrieden; assertTrue(g.fuehreAus(Befehl.TerminAntwort(s.termine[0].id, true)).ok); assertFalse(g.fuehreAus(Befehl.TerminAntwort("x1", true)).ok); g.tagBeenden(); assertTrue(s.ich.partnerschaft!!.zufrieden < z) }
     @Test fun `Freitext wird lokal gedeutet`() { val a = { t: String -> Kontakte.deute(t) }; assertEquals("treffen", a("Wollen wir uns morgen auf einen Kaffee treffen?").art); assertEquals("angriff", a("Du bist ein Idiot").art); assertEquals(Feld.ENERGIE.ordinal, a("Was denkst du über Windräder und Strom?").feld); assertEquals("entschuldigung", a("Es tut mir leid wegen gestern").art); assertEquals("herzlich", a("Danke dir, das war lieb").ton); assertTrue(a("Xyzzy blorp").sicherheit < 50) }

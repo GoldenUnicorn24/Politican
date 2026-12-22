@@ -24,7 +24,9 @@ class DatenTest {
     @Test fun `Weltdaten sind plausibel`() { val w = Inhalt.welt; assertTrue(w.size >= 195); assertEquals(27, w.count { it.eu }); assertEquals(31, w.count { it.nato }); assertTrue(w.count { it.kern } >= 60); w.forEach { assertTrue(it.iso, it.ew > 0 && it.bip > 0 && it.hauptstadt.isNotBlank() && it.iso2.length == 2 && it.iso in Inhalt.karteWelt.laender); if (it.eu || it.nato) assertTrue(it.iso, it.kern || it.iso == "DEU") } }
     @Test fun `Bilder Flaggen und Nachweise sind vollstaendig`() {
         val a = File("../app/src/main/assets"); val m = Inhalt.json.parseToJsonElement(File(a, "assets_manifest.json").readText()) as kotlinx.serialization.json.JsonObject; val img = File(a, "img").listFiles()!!.map { it.nameWithoutExtension }.toSet()
-        assertTrue(img.size >= 50); assertEquals(img, m.keys); m.forEach { (k, v) -> val o = v as kotlinx.serialization.json.JsonObject; for (f in listOf("motiv", "quelle", "autor", "lizenz")) assertTrue("$k $f", o[f].toString().trim('"').length > 2) }
+        assertTrue(img.size >= 50); val portraets = File(a, "portraits").listFiles()!!.map { "portrait_" + it.nameWithoutExtension }.toSet()
+        assertEquals(Inhalt.amtsinhaber.map { "portrait_" + it.id }.toSet(), portraets); assertEquals(img + portraets, m.keys)
+        m.forEach { (k, v) -> val o = v as kotlinx.serialization.json.JsonObject; for (f in listOf("motiv", "quelle", "autor", "lizenz")) assertTrue("$k $f", o[f].toString().trim('"').length > 2) }
         Inhalt.welt.forEach { assertTrue(it.iso, File(a, "flags/${it.iso2}.webp").exists()) }; Inhalt.ereignisse.filter { it.bild.isNotEmpty() }.forEach { assertTrue("${it.id} ${it.bild}", it.bild in img) }; Waehler.laender.forEach { assertTrue("landtag_$it" in img) }
         Inhalt.massnahmen.forEach { assertTrue(Medien.bildFuer(it.ressort) in img) }
     }

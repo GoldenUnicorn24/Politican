@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,10 +44,15 @@ val FRISUREN = listOf("Kurz", "Seitenscheitel", "Stoppeln", "Locken kurz", "Zur√
 
 @Composable
 fun Portraet(p: Person, groesse: Dp = 44.dp, tag: Tag? = null, modifier: Modifier = Modifier, farbe: Long? = null) {
+    val context = LocalContext.current
+    val pfad = "portraits/${p.id.removePrefix("r_")}.webp"
+    val lokal = remember(context, p.id, p.real) {
+        p.real && runCatching { context.assets.open(pfad).use { true } }.getOrDefault(false)
+    }
     val form = if (p.real) RoundedCornerShape(groesse * 0.24f) else CircleShape
     Box(modifier.size(groesse).clip(form).semantics { contentDescription = p.name }, Alignment.Center) {
         if (p.foto != null) DateiBild(p.foto!!, Modifier.fillMaxSize())
-        else if (p.real) Monogramm(p, groesse, farbe)
+        else if (p.real) { Monogramm(p, groesse, farbe); if (lokal) AssetBild(pfad, Modifier.fillMaxSize(), text = p.name) }
         else { val a = if (p.id == ICH || p.look < 1_000_000) Aussehen.aus(p.look) else Aussehen.npc(p.look, p.geschlecht); val alter = tag?.let { p.alter(it) } ?: 45; Canvas(Modifier.fillMaxSize()) { zeichne(a, alter) } }
     }
 }

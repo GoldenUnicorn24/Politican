@@ -4,7 +4,7 @@ Maschinenlesbar: [`app/src/main/assets/assets_manifest.json`](app/src/main/asset
 
 ## Was bewusst fehlt
 
-- **Porträtfotos realer Politikerinnen und Politiker** sind nicht enthalten. Reale Personen erhalten ein neutrales Monogramm in Parteifarbe. Pro Person kann im Spiel ein eigenes Bild vom Gerät gewählt werden; es bleibt dort.
+- Alle 92 realen Amtsträger des Startdatensatzes haben ein dokumentiertes Porträtfoto. Bei nicht vorhandenem Bild bleibt das neutrale Monogramm erhalten. Eigene Fotos vom Gerät haben Vorrang. Die Bilder dienen der Identifikation und zeigen nicht zwingend das Startjahr.
 - **Parteilogos** sind nicht enthalten. Stattdessen erscheint der echte Kurzname auf einer Farbfläche.
 
 ## Fotos
@@ -124,3 +124,102 @@ App-Symbol und Wortbildmarke, gezeichnete Porträts fiktiver Personen, Parteizei
 | CC BY 3.0 de | 1 |
 | CC0 | 1 |
 | FAL | 1 |
+
+## Porträts (Ergänzung)
+
+Fotos aus Wikimedia Commons, verkleinert und als WebP eingebettet. CC BY-SA-Bearbeitungen stehen unter der jeweiligen Original-Lizenz. Keine Verbindung zu oder Unterstützung durch die abgebildeten Personen.
+
+| Datei | Person | Autor | Lizenz | Quelle |
+|---|---|---|---|---|
+| portraits/scholz.webp | Olaf Scholz | Steffen Prößdorf | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-01-23_Politik,_SPD-Kanzlerkandidat_Olaf_Scholz_im_Gespr%C3%A4ch_in_Erfurt_STP_6070_(3x4_cropped).jpg>) |
+| portraits/habeck.webp | Robert Habeck | Martin Kraft | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:MKr364989_Robert_Habeck_(Gr%C3%BCne_BDK_2024).jpg>) |
+| portraits/lindner.webp | Christian Lindner | Bundesministerium für Finanzen | CC BY 2.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Deutschsprachige_Finanzminister_verabschieden_Bodensee_Erkl%C3%A4rung_(53920799739)(3x4_cropped).jpg>) |
+| portraits/baerbock.webp | Annalena Baerbock | Steffen Prößdorf | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-05-27_Event,_Konferenz,_re-publica_STP_5327_by_Stepro_(cropped).jpg>) |
+| portraits/pistorius.webp | Boris Pistorius | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-05-05_Unterzeichnung_des_Koalitionsvertrages_der_21._Wahlperiode_des_Bundestages_by_Sandro_Halank%E2%80%93036.jpg>) |
+| portraits/faeser.webp | Nancy Faeser | BerthasEnkel | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Portrait_of_Nancy_Faeser_2023_(3x4_cropped).jpg>) |
+| portraits/buschmann.webp | Marco Buschmann | Sandro Halank , Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2021-12-07_Unterzeichnung_des_Koalitionsvertrages_der_20._Wahlperiode_des_Bundestages_by_Sandro_Halank%E2%80%93112.jpg>) |
+| portraits/wissing.webp | Volker Wissing | Martin Kraft | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:MKr32663_Volker_Wissing_(Er%C3%B6ffnung_Schiersteiner_Br%C3%BCcke).jpg>) |
+| portraits/heil.webp | Hubertus Heil | photothek.net | CC BY 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Hubertus_Heil_(2021).jpg>) |
+| portraits/lauterbach.webp | Karl Lauterbach | Steffen Prößdorf | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-05-29_Event,_Konferenz,_re-publica_STP_5569_by_Stepro_(cropped).jpg>) |
+| portraits/paus.webp | Lisa Paus | Gam9bit | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Lisa_Paus_(2022).jpg>) |
+| portraits/oezdemir.webp | Cem Özdemir | Raimond Spekking | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Hart_aber_fair_-_2020-02-10-4295.jpg>) |
+| portraits/lemke.webp | Steffi Lemke | Martin Kraft | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:MKr365183_Steffi_Lemke_(BDK_2024).jpg>) |
+| portraits/starkwatzinger.webp | Bettina Stark-Watzinger | Matti Karstedt | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Bettina_Stark-Watzinger_(2024).jpg>) |
+| portraits/schulze.webp | Svenja Schulze | photothek.net | CC BY 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Svenja_Schulze_(2021).jpg>) |
+| portraits/geywitz.webp | Klara Geywitz | PantheraLeo1359531 | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Klara_Geywitz_beim_SPD-Jahresempfang_20200219_(cropped).png>) |
+| portraits/steinmeier.webp | Frank-Walter Steinmeier | Original: Steffen Prößdorf ; Derivative work: Nagae Iku | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-05-28_Event,_Politik-_Besuch_des_Pr%C3%A4sidenten_der_Ukraine_Wolodymyr_Selenskyj_beim_deutschen_Bundespr%C3%A4sidenten_Frank-Walter_Steinmeier_STP_5822_(Frank-Walter_Steinmeier).jpg>) |
+| portraits/bas.webp | Bärbel Bas | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-05-05_Unterzeichnung_des_Koalitionsvertrages_der_21._Wahlperiode_des_Bundestages_by_Sandro_Halank%E2%80%93033.jpg>) |
+| portraits/esken.webp | Saskia Esken | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-05-05_Unterzeichnung_des_Koalitionsvertrages_der_21._Wahlperiode_des_Bundestages_by_Sandro_Halank%E2%80%93032.jpg>) |
+| portraits/klingbeil.webp | Lars Klingbeil | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-05-05_Unterzeichnung_des_Koalitionsvertrages_der_21._Wahlperiode_des_Bundestages_by_Sandro_Halank%E2%80%93049_(cropped).jpg>) |
+| portraits/kuehnert.webp | Kevin Kühnert | Steffen Prößdorf | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-08-12_Event,_SPD,_Kevin_K%C3%BChnert_%27Wandern_und_Politik-_Wahlkampftour_in_Th%C3%BCringen%27_STP_2573_by_Stepro.jpg>) |
+| portraits/miersch.webp | Matthias Miersch | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-05-05_Unterzeichnung_des_Koalitionsvertrages_der_21._Wahlperiode_des_Bundestages_by_Sandro_Halank%E2%80%93039.jpg>) |
+| portraits/muetzenich.webp | Rolf Mützenich | Dr. Frank Gaeth | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Rolf_M%C3%BCtzenich_2023.jpg>) |
+| portraits/stegner.webp | Ralf Stegner | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2026-03-02-Ralf_Stegner-Hart_aber_fair-063496.jpg>) |
+| portraits/lang.webp | Ricarda Lang | Harald Krichel | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Ricarda_Lang-8728.jpg>) |
+| portraits/nouripour.webp | Omid Nouripour | boellstiftung | CC BY-SA 2.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Omid_Nouripour_-_1_(cropped).jpg>) |
+| portraits/brantner.webp | Franziska Brantner | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-01-27-Franziska_Brantner-Hart_aber_fair-1472.jpg>) |
+| portraits/banaszak.webp | Felix Banaszak | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-11-25-Felix_Banaszak-Hart_aber_fair-0975.jpg>) |
+| portraits/droege.webp | Katharina Dröge | Martin Kraft | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:MKr365151_Katharina_Dr%C3%B6ge_(Gr%C3%BCne_BDK_2024).jpg>) |
+| portraits/hasselmann.webp | Britta Haßelmann | Raimond Spekking | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Maischberger_-_2025-11-04-5281.jpg>) |
+| portraits/hofreiter.webp | Anton Hofreiter | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-05-28-Anton_Hofreiter-Hart_aber_fair-5335.jpg>) |
+| portraits/merz.webp | Friedrich Merz | Stenbocki maja from Estonia | CC BY 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Friedrich_Merz_in_2026.jpg>) |
+| portraits/linnemann.webp | Carsten Linnemann | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-02-23_Bundestagswahl_%E2%80%93_Wahlabend_CDU_by_Sandro_Halank%E2%80%93052.jpg>) |
+| portraits/spahn.webp | Jens Spahn | Martin Rulsch , Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-05-05_Unterzeichnung_des_Koalitionsvertrages_der_21._Wahlperiode_des_Bundestages_(Martin_Rulsch)_170.jpg>) |
+| portraits/frei.webp | Thorsten Frei | Dr. Frank Gaeth | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Thorsten_Frei_2023_(cropped).jpg>) |
+| portraits/roettgen.webp | Norbert Röttgen | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-11-25-Norbert_R%C3%B6ttgen-Hart_aber_fair-0988.jpg>) |
+| portraits/kloeckner.webp | Julia Klöckner | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-05-28-Julia_Kl%C3%B6ckner-Hart_aber_fair-5323.jpg>) |
+| portraits/prien.webp | Karin Prien | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-02-23_Bundestagswahl_%E2%80%93_Wahlabend_CDU_by_Sandro_Halank%E2%80%93083.jpg>) |
+| portraits/soeder.webp | Markus Söder | PantheraLeo1359531 | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2026-03-20_Besuch_von_Dr._Markus_S%C3%B6der_vor_der_Oberb%C3%BCrgermeisterstichwahl_in_Hof_(Saale)_HOF9967_RAW-Export_(cropped).jpg>) |
+| portraits/dobrindt.webp | Alexander Dobrindt | Adam Berry / European Union, 2025 / C - Audiovisual Service | CC BY 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Visit_of_Magnus_Brunner,_European_Commissioner,_to_Germany._14_(cropped).jpg>) |
+| portraits/baer.webp | Dorothee Bär | Raimond Spekking | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Hart_aber_fair_2024-12-02-8076.jpg>) |
+| portraits/djirsarai.webp | Bijan Djir-Sarai | Raimond Spekking | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Maischberger_-_2026-03-03-9237.jpg>) |
+| portraits/duerr.webp | Christian Dürr | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2023-05-14_Wahlabend_Bremen_by_Sandro_Halank%E2%80%93040.jpg>) |
+| portraits/kubicki.webp | Wolfgang Kubicki | SKhaksari | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Wolfgang_Kubicki_by_Sanjar_Khaksari_(cropped).jpg>) |
+| portraits/strackzimmermann.webp | Marie-Agnes Strack-Zimmermann | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-05-28-Marie-Agnes_Strack-Zimmermann-Hart_aber_fair-5359.jpg>) |
+| portraits/weidel.webp | Alice Weidel | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-02-17_ARD-Wahlarena_zur_Bundestagswahl_2025_by_Sandro_Halank%E2%80%93051.jpg>) |
+| portraits/chrupalla.webp | Tino Chrupalla | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-03-02_Wahlabend_Hamburg_by_Sandro_Halank%E2%80%93023.jpg>) |
+| portraits/baumann.webp | Bernd Baumann | Harald Krichel | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Bernd_Baumann-8845.jpg>) |
+| portraits/wissler.webp | Janine Wissler | DIE LINKE | CC BY 2.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Janine_Wissler_2023.jpg>) |
+| portraits/schirdewan.webp | Martin Schirdewan | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2023-05-14_Wahlabend_Bremen_by_Sandro_Halank%E2%80%93036.jpg>) |
+| portraits/schwerdtner.webp | Ines Schwerdtner | Olaf Krostitz | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Ines_Schwerdtner_2025.jpg>) |
+| portraits/vanaken.webp | Jan van Aken | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-10-20-Jan_van_Aken-Hart_aber_fair-6817.jpg>) |
+| portraits/reichinnek.webp | Heidi Reichinnek | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-01-18_Au%C3%9Ferordentlicher_Bundesparteitag_Die_Linke_2025_in_Berlin_by_Sandro_Halank%E2%80%93197.jpg>) |
+| portraits/pellmann.webp | Sören Pellmann | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-01-18_Au%C3%9Ferordentlicher_Bundesparteitag_Die_Linke_2025_in_Berlin_by_Sandro_Halank%E2%80%93027.jpg>) |
+| portraits/gysi.webp | Gregor Gysi | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-01-18_Au%C3%9Ferordentlicher_Bundesparteitag_Die_Linke_2025_in_Berlin_by_Sandro_Halank%E2%80%93177.jpg>) |
+| portraits/wagenknecht.webp | Sahra Wagenknecht | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-04-29-Sahra_Wagenknecht-Maischberger-3041.jpg>) |
+| portraits/mohamedali.webp | Amira Mohamed Ali | Raimond Spekking | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Hart_aber_fair_2024-08-05-0454.jpg>) |
+| portraits/aiwanger.webp | Hubert Aiwanger | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2023-05-23-Hubert_Aiwanger-Maischberger-6164.jpg>) |
+| portraits/kretschmann.webp | Winfried Kretschmann | Steffen Prößdorf | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-10-24_Politik,_Ministerpr%C3%A4sidentenkonferenz_2024_Leipzig_STP_7970_by_Stepro_(cropped).jpg>) |
+| portraits/strobl.webp | Thomas Strobl | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-02-23_Bundestagswahl_%E2%80%93_Wahlabend_CDU_by_Sandro_Halank%E2%80%93060.jpg>) |
+| portraits/hagel.webp | Manuel Hagel | -stk | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Manuel_Hagel_at_Deutsches_Musikfest_2025_P1078385.jpg>) |
+| portraits/wegner.webp | Kai Wegner | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-12-18_Sitzung_des_Abgeordnetenhauses_von_Berlin_by_Sandro_Halank%E2%80%93056.jpg>) |
+| portraits/giffey.webp | Franziska Giffey | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2026-12-14_Sag_nein_%E2%80%93_Nicht_um_jeden_Preis_(SPD_Berlin)_by_Sandro_Halank%E2%80%93002.jpg>) |
+| portraits/woidke.webp | Dietmar Woidke | Sandro Halank , Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2021-12-21_Sitzung_des_Abgeordnetenhauses_von_Berlin_by_Sandro_Halank%E2%80%93093_(cropped).jpg>) |
+| portraits/bovenschulte.webp | Andreas Bovenschulte | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-10-27-Andreas_Bovenschulte-Hart_aber_fair-6935.jpg>) |
+| portraits/tschentscher.webp | Peter Tschentscher | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-03-02_Wahlabend_Hamburg_by_Sandro_Halank%E2%80%93054.jpg>) |
+| portraits/fegebank.webp | Katharina Fegebank | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-03-02_Wahlabend_Hamburg_by_Sandro_Halank%E2%80%93068.jpg>) |
+| portraits/thering.webp | Dennis Thering | Emelie.sophie | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Dennis_Thering_(2025.jpg>) |
+| portraits/rhein.webp | Boris Rhein | Hessischer Landtag | CC BY-SA 3.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Boris-Rhein-Passbild2sw2.jpg>) |
+| portraits/weil.webp | Stephan Weil | Steffen Prößdorf | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-10-24_Politik,_Ministerpr%C3%A4sidentenkonferenz_2024_Leipzig_STP_7986_by_Stepro.jpg>) |
+| portraits/wuest.webp | Hendrik Wüst | Raimond Spekking | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Inauguration_of_the_LUNA_Analog_Facility-4541_(cropped).jpg>) |
+| portraits/neubaur.webp | Mona Neubaur | Mozamaniac | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Mona_Neubaur_(2026)_mit_der_Floriansplakette_des_nordrhein-westf%C3%A4lischen_Handwerks.jpg>) |
+| portraits/laumann.webp | Karl-Josef Laumann | Raimond Spekking | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Hart_aber_fair_-_2025-11-03-5238.jpg>) |
+| portraits/dreyer.webp | Malu Dreyer | Scottish Government | CC BY 2.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Minister_President_of_Rhineland-Palatinate_(cropped).jpg>) |
+| portraits/schweitzer.webp | Alexander Schweitzer | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-05-05_Unterzeichnung_des_Koalitionsvertrages_der_21._Wahlperiode_des_Bundestages_by_Sandro_Halank%E2%80%93120.jpg>) |
+| portraits/rehlinger.webp | Anke Rehlinger | Raimond Spekking | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Hart_aber_fair_2025-03-10-1292.jpg>) |
+| portraits/kretschmer.webp | Michael Kretschmer | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-09-01_Wahlabend_Sachsen_by_Sandro_Halank%E2%80%93049.jpg>) |
+| portraits/koepping.webp | Petra Köpping | Superbass | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-09-09-Petra_K%C3%B6pping-Hart_aber_fair-6375.jpg>) |
+| portraits/haseloff.webp | Reiner Haseloff | Sandro Halank, Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-02-23_Bundestagswahl_%E2%80%93_Wahlabend_CDU_by_Sandro_Halank%E2%80%93090.jpg>) |
+| portraits/guenther.webp | Daniel Günther | Staatskanzlei Schleswig-Holstein, Presse- und Informationsstelle der Landesregierung | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Daniel_G%C3%BCnther_(2017).jpg>) |
+| portraits/ramelow.webp | Bodo Ramelow | Steffen Prößdorf | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-01-30_Politik,_Mission_Silberlocke,_Wahlkampf_Die_Linke;_Dietmar_Bartsch,_Gregor_Gysi_und_Bodo_Ramelow_in_Erfurt_STP_7817_(cropped).jpg>) |
+| portraits/voigt.webp | Mario Voigt | Original: Steffen Prößdorf ; Derivative work: Nagae Iku | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-09-16_Event,_80._Deutscher_F%C3%BCrsorgetag_STP_6643_(Mario_Voigt).jpg>) |
+| portraits/wolf.webp | Katja Wolf | Steffen Prößdorf | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-09-01_Politik,_Landtagswahl_Th%C3%BCringen_STP_4535_by_Stepro.jpg>) |
+| portraits/harbarth.webp | Stephan Harbarth | Matthias Busse | CC BY 3.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Harbarth-Stephan-Portrait-2017-1.jpg>) |
+| portraits/vonderleyen.webp | Ursula von der Leyen | European People's Party | CC BY 2.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Ursula_von_der_Leyen_2024.jpg>) |
+| portraits/nagel.webp | Joachim Nagel | Leonhard Lenz | CC BY 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Joachim_Nagel_at_WDR_Europaforum_of_Republica25_2025-05-26_07.jpg>) |
+| portraits/wschmidt.webp | Wolfgang Schmidt | Österreichisches Außenministerium | CC BY 2.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Wolfgang_Schmidt_in_Berlin_on_7_June_2024_(cropped).jpg>) |
+| portraits/kukies.webp | Jörg Kukies | Lukasz Kobus / European Union, 2025 / C - Audiovisual Service | CC BY 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:J%C3%B6rg_Kukies_in_February_2025.jpg>) |
+| portraits/mhuber.webp | Martin Huber | Martin Rulsch , Wikimedia Commons | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2025-05-05_Unterzeichnung_des_Koalitionsvertrages_der_21._Wahlperiode_des_Bundestages_(Martin_Rulsch)_154.jpg>) |
+| portraits/jvogel.webp | Johannes Vogel | Raimond Spekking | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:Hart_aber_fair_2024-09-30-5445.jpg>) |
+| portraits/svenschulze.webp | Sven Schulze | Steffen Prößdorf | CC BY-SA 4.0 | [Commons](<https://commons.wikimedia.org/wiki/File:2024-08-21_Event,_CDU,_Wahlkampf_mit_Friedrich_Merz_in_Erfurt_2024_STP_3079_by_Stepro_(cropped).jpg>) |
+| portraits/schwesig.webp | Manuela Schwesig | Frijfuhs | CC0 | [Commons](<https://commons.wikimedia.org/wiki/File:Manuela_Schwesig_in_Grabow,_2026.jpg>) |

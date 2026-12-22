@@ -2,7 +2,7 @@
 
 „Fertig“ heißt: im Spiel erreichbar, verändert den Spielzustand und ist durch den genannten Nachweis belegt. „Teilweise“ und „blockiert“ nennen, was fehlt. Die Kapitelnummern beziehen sich auf den Entwicklungsauftrag.
 
-**Stand:** 74 Anforderungen, davon 60 fertig, 12 teilweise, 2 blockiert.
+**Stand:** 74 Anforderungen, davon 60 fertig, 13 teilweise, 1 blockiert (Entwicklungsstand 1.0.1, UI-Nachtest für Porträts ausstehend).
 
 | Kap. | ID | Anforderung | Umsetzung | Nachweis oder Lücke | Status |
 |---|---|---|---|---|---|
@@ -68,7 +68,7 @@
 | 16 | UI-03 | Beschriftung aller Schaltflächen für Vorlesehilfen | alle Bildschirme | `alleSeitenOeffnen`; kein Test mit TalkBack | **teilweise** |
 | 16 | UI-04 | Tablets | `Wurzel` | Breite begrenzt, kein eigenes Layout, nicht auf Tablet geprüft | **teilweise** |
 | 17 | BILD-01 | 50+ echte, lizenzierte Motive | `assets/img` | 73 Fotos, Nachweis je Bild | fertig |
-| 17 | BILD-02 | 60 Porträtfotos realer Politikerinnen und Politiker | - | nicht enthalten: das eingesetzte KI-Werkzeug (Claude) legt keine Fotos bekannter Personen in Dateien ab. Ersatz: Monogramm und eigener Bildimport | **blockiert** |
+| 17 | BILD-02 | 60 Porträtfotos realer Politikerinnen und Politiker | `Portraet.kt`, Assets | 92/92 reale Porträts mit Lizenzmanifest, Dateivalidierung und Sichtprüfung; Android-Rendering noch nicht erneut getestet | **teilweise** |
 | 17 | BILD-03 | Parteilogos oder neutrale Marke | `ParteiMarke` | neutrale Farbmarke mit echtem Namen | fertig |
 | 17 | BILD-04 | Flaggen, Karten, fiktive Porträts | `assets/flags`, `Portraet.kt` | `Bilder Flaggen und Nachweise …` | fertig |
 | 17 | BILD-05 | Bildimport mit Zuschnitt | `Bilder.kt` | Import, Verkleinerung, Löschen; Ausschnitt automatisch mittig, kein Zuschneiden von Hand; `eigenesFoto…`, `eigenesBild…` | **teilweise** |

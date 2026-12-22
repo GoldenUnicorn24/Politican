@@ -48,7 +48,7 @@ object Kontakte {
         val b = Personal.kenne(s, p, if (p.real) 34 else 40, if (p.real) 30 else 34); p.zuletzt = s.tag
         if (t.heuteAnzahl > 5) { t.nachrichten += Nachricht(s.tag, false, if (p.real) "Das Büro hat Ihre Nachrichten aufgenommen." else "Lass uns morgen weiterreden, ich muss jetzt los."); return "" }
         if (p.real) { buero(s, p, t, absicht); return "" }
-        if (!s.chance(erreichbarkeit(s, p) / 100.0) && t.heuteAnzahl == 1 && p.kreis == Kreis.POLITIK) { s.story.ketten += "antwort:$id:${absicht.art}" to s.tag + s.zwischen(1, 3); return "Noch keine Antwort. ${p.vor} ist beschäftigt." }
+        if (!s.chance(erreichbarkeit(s, p) / 100.0) && t.heuteAnzahl == 1 && p.kreis == Kreis.POLITIK) { s.story.ketten += "antwort:$id:${absicht.art}:${absicht.ton}:${absicht.feld ?: -1}:${absicht.sicherheit}" to s.tag + s.zwischen(1, 3); return "Noch keine Antwort. ${p.vor} ist beschäftigt." }
         antworte(s, p, absicht); return ""
     }
     fun antworte(s: Spielstand, p: Person, a: Absicht) {
@@ -64,13 +64,37 @@ object Kontakte {
             "angriff" -> { aend(sy = -12, ve = -8, re = -6, ri = 10); p.merke(s.tag, "Schroffe Nachricht von dir", -14); ps?.let { it.zufrieden = (it.zufrieden - 12).coerceAtLeast(0) } }
             "thema", "position" -> { val feld = a.feld ?: (0 until 14).maxBy { kotlin.math.abs(p.pos[it]) }; val d = kotlin.math.abs(p.pos[feld] - s.spieler.pos[feld]); aend(sy = if (d < 35) f else -f, re = f, ve = if (d < 25) f else 0); zusatz = feld.toString() }
             "unterstuetzung" -> { val k = s.kandidaturen.firstOrNull { it.status == "angemeldet" }; if (k == null) zusatz = "nichts" else if (p.partei != s.spieler.partei) zusatz = "partei" else { val w = b.gesamt * 0.6 + uebereinstimmung(s, p) * 0.3 + s.spieler.attr[Attr.VERHANDLUNG.ordinal] * 0.2 - 34 + s.normal() * 8; val m = "zusage:${p.id}:${k.id}"; if (m in s.story.marken) zusatz = "schon" else if (w > 14) { s.story.marken[m] = s.tag; k.werbung += 2 + (s.hauptamt(p.id)?.typ?.rang ?: 5) / 20; aend(lo = 3); p.merke(s.tag, "Hat dir Unterstützung zugesagt", 8); zusatz = "ja" } else { s.story.marken[m] = -1; zusatz = "nein" } } }
-            "treffen", "termin" -> if (s.termine.any { it.status == "offen" && p.id in it.personen }) zusatz = "schon" else if (b.gesamt + (if (ps != null) 20 else 0) + s.normal() * 8 > (if (p.kreis == Kreis.POLITIK) 33 else 26)) { var d = s.tag + 1 + s.zufall(4); if (p.kreis != Kreis.POLITIK) while (d.wochentag < 4 && s.chance(0.5)) d++; s.termine += Termin(s.neu("t"), d, 2, "Treffen mit ${p.vor} ${p.nach}", s.waehle(listOf("Café am Markt", "Wirtshaus", "Stadtpark", "Büro")), if (ps != null) "partner" else "treffen", listOf(p.id), privat = p.kreis != Kreis.POLITIK); zusatz = "ja:${WOCHENTAGE[d.wochentag]}" } else zusatz = "nein"
+            "treffen", "termin" -> {
+                if (s.termine.any { it.status == "offen" && p.id in it.personen }) zusatz = "schon"
+                else if (b.gesamt + (if (ps != null) 20 else 0) + s.normal() * 8 > (if (p.kreis == Kreis.POLITIK) 33 else 26)) {
+                    var d = s.tag + 1 + s.zufall(4)
+                    val gemeinsamerTag = if (ps != null) Leben.partnerAbend(s, d) else d
+                    if (gemeinsamerTag == null) zusatz = "nein"
+                    else {
+                        d = gemeinsamerTag
+                        if (ps == null && p.kreis != Kreis.POLITIK) while (d.wochentag < 4 && s.chance(0.5)) d++
+                        s.termine += Termin(s.neu("t"), d, 2, "Treffen mit ${p.vor} ${p.nach}", s.waehle(listOf("Café am Markt", "Wirtshaus", "Stadtpark", "Büro")), if (ps != null) "partner" else "treffen", listOf(p.id), privat = p.kreis != Kreis.POLITIK)
+                        zusatz = "ja:${WOCHENTAGE[d.wochentag]}"
+                    }
+                } else zusatz = "nein"
+            }
             "auftrag" -> { s.termine.filter { it.status == "offen" && it.tag > s.tag }.minByOrNull { it.tag }?.let { it.vorbereitung = (it.vorbereitung + 2).coerceAtMost(6); zusatz = it.titel }; aend(re = f) }
             "presse" -> { if (s.chance(0.25 + b.gesamt / 150.0 + s.ich.bekannt / 200)) { s.termine += Termin(s.neu("t"), s.tag + s.zwischen(1, 5), 1, "Interview: ${p.beruf.substringAfter("„").substringBefore("“")}", "Redaktion", "interview", listOf(p.id)); zusatz = "ja" } else zusatz = "nein" }
         }
         val text = formuliere(s, p, a, zusatz, b); t.nachrichten += Nachricht(s.tag, false, text); t.optionen = standardoptionen(s, p); kuerze(t)
     }
     private fun formuliere(s: Spielstand, p: Person, a: Absicht, z: String, b: Beziehung): String {
+        val ps = s.ich.partnerschaft?.takeIf { it.person == p.id }
+        if (ps != null && a.art == "alltag") {
+            val plan = Leben.partnerPlan(s)
+            val arbeit = if ("Arbeit" in plan) "Heute steht Arbeit an." else "Heute habe ich frei von der Arbeit."
+            val abend = when {
+                plan.getOrNull(2) != "Frei" -> "Am Abend habe ich schon etwas vor: ${plan.getOrNull(2)}."
+                s.ich.belegt and 4 != 0 -> "Schade, dass dein Abend schon belegt ist."
+                else -> "Heute Abend hätten wir beide Zeit, wenn du magst."
+            }
+            return "$arbeit $abend"
+        }
         val kreis = if (s.ich.partnerschaft?.person == p.id && s.ich.partnerschaft?.stufe in Leben.PAARSTUFEN) "PARTNER" else p.kreis.name; val schl = if (z.startsWith("ja")) a.art + "+" else if (z in setOf("nein", "nichts", "partei", "schon")) a.art + "-" + z else a.art
         val erinnerung = p.gedaechtnis.firstOrNull { kotlin.math.abs(it.wert) >= 8 && s.tag - it.tag < 500 }
         val c = Inhalt.chat.filter { it.absicht == schl && (it.kreis == "*" || it.kreis == kreis) && b.gesamt in it.min..it.max }.ifEmpty { Inhalt.chat.filter { it.absicht == schl && it.kreis == "*" } }.ifEmpty { Inhalt.chat.filter { it.absicht == "offen" } }

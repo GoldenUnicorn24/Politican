@@ -41,6 +41,15 @@ private fun PartnerBlock(ui: Ui, ps: Partnerschaft?) { val s = ui.s; if (!s.ich.
         Row(Modifier.clip(RundKlein).clickable { ui.zu(Ziel.PersonZ(p.id)) }, verticalAlignment = Alignment.CenterVertically) { Portraet(p, 76.dp, s.tag); Spacer(Modifier.width(14.dp)); Column(Modifier.weight(1f)) { T(p.name, Schrift.titel); T("${paarstufe(ps.stufe)} · ${p.alter(s.tag)} Jahre · ${p.berufText}", Schrift.klein, f.tinte2); if (ps.hobbys.isNotEmpty()) T("Mag ${ps.hobbys.joinToString()}", Schrift.klein, f.tinte2) }; SymbolKnopf(Sym.Kontakte, "${p.vor} schreiben", farbe = f.akzent) { ui.zu(Ziel.Chat(p.id)) } }
         Spacer(Modifier.height(8.dp)); Messbalken("Nähe", ps.naehe.toDouble()); Messbalken("Zufriedenheit von ${p.vor}", ps.zufrieden.toDouble()); if (ps.kennenlernen.isNotBlank()) T("Eure Geschichte: ${ps.kennenlernen}", Schrift.klein, f.tinte2); if (ps.jahrestag > 0 && ps.stufe in Leben.PAARSTUFEN) T("Jahrestag: ${ps.jahrestag.datum.dayOfMonth}. ${ps.jahrestag.monatsname()}", Schrift.klein, f.tinte2)
     }
+    Spacer(Modifier.height(10.dp))
+    Block(innen = 12.dp) {
+        T("Tagesplan · ${p.vor}", Schrift.zeile)
+        Leben.partnerPlan(s).forEachIndexed { index, status ->
+            val frei = status == "Frei" && (s.ich.belegt and (1 shl index)) == 0
+            Zeile(listOf("Vormittag", "Nachmittag", "Abend")[index],
+                if (frei) "Gemeinsam frei" else if (status == "Frei") "Du bist beschäftigt" else status)
+        }
+    }
     Spacer(Modifier.height(10.dp)); T("Zeit zusammen", Schrift.zeile, modifier = Modifier.padding(4.dp)); Chips { for (a in Leben.PARTNERAKTIONEN) if (!a.nurPaar || ps.stufe in Leben.PAARSTUFEN) Chip(a.titel + if (a.kosten > 0) " · ${a.kosten.toInt()} €" else "", false) { ui.tu(Befehl.MitPartner(a.id)) } }
     val sch = Leben.moeglicheSchritte(s); if (sch.isNotEmpty()) { T("Gemeinsame Schritte", Schrift.zeile, modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 4.dp)); Block { sch.forEachIndexed { i, x -> val (n, b) = Leben.SCHRITTE.getValue(x); if (i > 0) Linie(); Zeile(n, if (b > 0) (if (ps.naehe >= b) "Der Moment könnte passen." else "Dafür braucht es mehr Nähe.") else null, pfeil = true) { schritt = x } } } }
     if (ps.meilensteine.isNotEmpty()) { Spacer(Modifier.height(10.dp)); Block { ps.meilensteine.take(5).forEachIndexed { i, m -> if (i > 0) Linie(50.dp); Zeile(m.text, m.tag.text(), vorn = { Icon(Sym.Privat, f.schlecht, 18.dp) }) } } }
