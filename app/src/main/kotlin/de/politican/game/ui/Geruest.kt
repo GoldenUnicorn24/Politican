@@ -76,7 +76,7 @@ fun Hauptseite(ui: Ui, tab: Int, inhalt: @Composable () -> Unit) {
 }
 private var menue by mutableStateOf(false)
 
-@Composable fun rememberBildwahl(m: Modell, danach: (String) -> Unit): () -> Unit { val l = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) m.bild(u, danach) }; return { l.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }
+@Composable fun rememberBildwahl(m: Modell, danach: (String) -> Unit): () -> Unit { val l = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) m.bild(u, danach) }; return { m.systemauswahl { l.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } } }
 
 @Composable
 fun PersonZeile(ui: Ui, p: Person, unter: String? = null, hinten: (@Composable () -> Unit)? = null, onClick: (() -> Unit)? = { ui.zu(Ziel.PersonZ(p.id)) }) = Zeile(p.name, unter ?: ui.s.titel(p.id), vorn = { Portraet(p, 44.dp, ui.s.tag, farbe = p.partei?.let { ui.s.parteien[it]?.farbe }) }, hinten = hinten, pfeil = onClick != null && hinten == null, onClick = onClick)

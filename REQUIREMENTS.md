@@ -2,7 +2,7 @@
 
 „Fertig“ heißt: im Spiel erreichbar, verändert den Spielzustand und ist durch den genannten Nachweis belegt. „Teilweise“ und „blockiert“ nennen, was fehlt. Die Kapitelnummern beziehen sich auf den Entwicklungsauftrag.
 
-**Stand:** 74 Anforderungen, davon 59 fertig, 13 teilweise, 2 blockiert.
+**Stand:** 74 Anforderungen, davon 60 fertig, 12 teilweise, 2 blockiert.
 
 | Kap. | ID | Anforderung | Umsetzung | Nachweis oder Lücke | Status |
 |---|---|---|---|---|---|
@@ -48,7 +48,7 @@
 | 09 | WAHL-05 | Wahlkampf mit Budget und Themen | `Aktionen.kt` | Langlauf | fertig |
 | 10 | REG-01 | Koalition verhandeln, Basis, Kanzlerwahl, Kabinett | `Regieren.kt` | `Koalitionsverhandlung …` | fertig |
 | 10 | REG-02 | Gesetzgebung mit Bundesrat, Vermittlung, Gericht, Bilanz | `Parlamente.kt` | `Gesetz durchlaeuft alle Stufen …` | fertig |
-| 10 | REG-03 | Vertrauensfrage, Misstrauensvotum, Neuwahl | `Regieren.kt` | Langlauf (98 vorgezogene Wahlen in 100 Läufen) | fertig |
+| 10 | REG-03 | Vertrauensfrage, Misstrauensvotum, Neuwahl | `Regieren.kt` | Langlauf (87 vorgezogene Wahlen in 100 Läufen) | fertig |
 | 11 | WIRT-01 | Makromodell mit Verzögerung und Schocks | `Oekonomie.kt` | `Schwankungen bleiben …`, 100 Seeds | fertig |
 | 11 | WIRT-02 | Bundeshaushalt nach Ressorts, Schuldenregel | `Oekonomie.kt` | `Haushalt beachtet Schuldenregel` | fertig |
 | 11 | WIRT-03 | Nachtragshaushalt mit Änderung der Ansätze | `Oekonomie.kt` | nachträglicher Beschluss ja, geänderte Ansätze im laufenden Jahr nein | **teilweise** |
@@ -71,10 +71,10 @@
 | 17 | BILD-02 | 60 Porträtfotos realer Politikerinnen und Politiker | - | nicht enthalten: das eingesetzte KI-Werkzeug (Claude) legt keine Fotos bekannter Personen in Dateien ab. Ersatz: Monogramm und eigener Bildimport | **blockiert** |
 | 17 | BILD-03 | Parteilogos oder neutrale Marke | `ParteiMarke` | neutrale Farbmarke mit echtem Namen | fertig |
 | 17 | BILD-04 | Flaggen, Karten, fiktive Porträts | `assets/flags`, `Portraet.kt` | `Bilder Flaggen und Nachweise …` | fertig |
-| 17 | BILD-05 | Bildimport mit Zuschnitt | `Bilder.kt` | Import, Verkleinerung, Löschen; Ausschnitt automatisch mittig, kein Zuschneiden von Hand | **teilweise** |
+| 17 | BILD-05 | Bildimport mit Zuschnitt | `Bilder.kt` | Import, Verkleinerung, Löschen; Ausschnitt automatisch mittig, kein Zuschneiden von Hand; `eigenesFoto…`, `eigenesBild…` | **teilweise** |
 | 17 | DATEN-01 | Quellen und Manifest | `DATA_SOURCES.md` | Haushalts- und Wirtschaftswerte gerundet, nicht zeilenweise abgeglichen | **teilweise** |
 | 18 | SAVE-01 | Beliebig viele Stände, Autosave, atomar, Wiederherstellung | `Ablage.kt` | `AblageTest`, Prozessabbruch auf Emulator | fertig |
-| 18 | SAVE-02 | Export und Import von Stand, Szenario, Partei | `Speicher.kt`, `Vorspann.kt` | Formate getestet; Systemdateiauswahl nicht automatisiert geprüft | **teilweise** |
+| 18 | SAVE-02 | Export und Import von Stand, Szenario, Partei | `Speicher.kt`, `Vorspann.kt` | `exportUndImportUeberSystemauswahl`, `Szenario und Parteivorlage …`; Auswahl im Test nachgestellt | fertig |
 | 18 | SAVE-03 | Migration älterer Schemata | `Speicher.migriere` | `Aeltere Schemaversion …` | fertig |
 | 18 | SAVE-04 | Sprache Deutsch, Hinweispriorität, Töne | `Vorspann.kt` | keine Musik | fertig |
 | 21 | QA-01 | Lint ohne Fehler, signierte APK | Gradle | siehe TEST_REPORT | fertig |

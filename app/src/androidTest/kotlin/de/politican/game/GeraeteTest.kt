@@ -1,12 +1,17 @@
 package de.politican.game
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import de.politican.game.design.BildImport
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 
 /** Durchgängiger Weg auf einem echten Android-System: Start, Neues Spiel, Tag, Neustart, Fortsetzen. */
 @RunWith(AndroidJUnit4::class)
@@ -23,5 +28,11 @@ class GeraeteTest {
         for (n in listOf("Politik", "Welt", "Kontakte", "Privat", "Überblick")) tippe(n)
         regel.activityRule.scenario.recreate(); warteAuf("Tag beenden"); assertEquals(t + 1, regel.activity.modell.s.tag)
         regel.runOnUiThread { regel.activity.modell.zumStart() }; warteAuf("Fortsetzen"); regel.waitUntil(60_000) { regel.activity.modell.staende.firstOrNull()?.name == "Aylin Brandt" }; tippe("Fortsetzen"); warteAuf("Tag beenden"); assertEquals(t + 1, regel.activity.modell.s.tag)
+    }
+    /** Bildimport mit den echten Decodern des Geräts. */
+    @Test fun eigenesBildWirdQuadratischAbgelegt() {
+        val c = regel.activity; val f = File(c.cacheDir, "probe.png"); Bitmap.createBitmap(1600, 900, Bitmap.Config.ARGB_8888).let { b -> f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 90, it) } }
+        val name = BildImport.importiere(c, Uri.fromFile(f)).getOrThrow(); val b = BitmapFactory.decodeFile(File(c.filesDir, "bilder/$name").path); assertEquals(b.width, b.height); assertTrue("${b.width}", b.width in 400..640)
+        BildImport.loesche(c, name); assertFalse(name in BildImport.alle(c)); f.writeText("kein Bild"); assertTrue(BildImport.importiere(c, Uri.fromFile(f)).isFailure)
     }
 }

@@ -1,6 +1,9 @@
 package de.politican.game
 
 import android.Manifest
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.content.pm.PackageManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -16,6 +19,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import java.io.File
 import org.robolectric.annotation.Config
 
 /** Bedienwege über die echte Oberfläche: nur Tippen und Eingeben. */
@@ -64,4 +69,20 @@ class BedienungTest {
             for (t in 0..4) for (u in 0..4) { regel.runOnUiThread { politikTab = u; weltTab = u; m.uebernimm(g, listOf(Ziel.Haupt(t))) }; regel.waitForIdle() } }
     }
     @Test fun keineBerechtigungen() { val p = regel.activity.packageManager.getPackageInfo("de.politican.game", PackageManager.GET_PERMISSIONS); assertFalse(p.requestedPermissions.orEmpty().any { it == Manifest.permission.INTERNET || it.startsWith("android.permission.") }) }
+    /** Beantwortet die zuletzt geöffnete Systemauswahl mit einer Datei. */
+    private fun antworte(datei: File, aktion: String) { val sh = shadowOf(regel.activity); val i = sh.nextStartedActivityForResult.intent; assertTrue("${i.action}", i.action!!.contains(aktion)); regel.runOnUiThread { sh.receiveResult(i, Activity.RESULT_OK, Intent().setData(Uri.fromFile(datei))) }; regel.waitForIdle() }
+    @Test fun exportUndImportUeberSystemauswahl() {
+        val g = Neu.spiel(21); g.s.titel = "Exportprobe"; m.ablage.speichere(g.s); regel.runOnUiThread { m.uebernimm(g, listOf(Ziel.Haupt(0), Ziel.Staende)); m.speichern() }; warte { m.staende.any { it.titel == "Exportprobe" } }; regel.waitForIdle()
+        regel.onNodeWithContentDescription("Optionen zu Exportprobe").performClick(); regel.waitForIdle(); tippe("Als Datei exportieren"); val d = File(regel.activity.cacheDir, "probe.politican"); antworte(d, "CREATE_DOCUMENT"); warte { d.length() > 10_000 && m.meldung?.text == "Exportiert." }; assertEquals(g.s.uuid, Speicher.lies(d.readBytes()).uuid)
+        regel.onNodeWithContentDescription("Importieren").performClick(); antworte(d, "OPEN_DOCUMENT"); warte { m.staende.any { it.titel == "Exportprobe (Import)" } }
+        // Defekte Datei: Erklärung statt Absturz, vorhandene Stände bleiben.
+        val n = m.staende.size; d.writeText("kaputt"); regel.onNodeWithContentDescription("Importieren").performClick(); antworte(d, "OPEN_DOCUMENT"); warte { m.meldung?.ok == false }; assertEquals(n, m.staende.size)
+    }
+    // AndroidX merkt sich die Application des ersten Tests; deshalb gilt hier deren Ordner, nicht der der Activity.
+    @Test fun eigenesFotoWaehlenUndLoeschen() {
+        val f = File(regel.activity.cacheDir, "foto.png"); android.graphics.Bitmap.createBitmap(1600, 900, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(-0xff7744) }.let { b -> f.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, it) } }
+        regel.runOnUiThread { m.uebernimm(Neu.spiel(22), listOf(Ziel.Haupt(0), Ziel.Lebenslauf)) }; tippe("Foto wählen"); val sh = shadowOf(regel.activity); val i = sh.nextStartedActivityForResult.intent; regel.runOnUiThread { sh.receiveResult(i, Activity.RESULT_OK, Intent().setData(Uri.fromFile(f))) }
+        regel.waitForIdle(); try { regel.waitUntil(20_000) { m.s.spieler.foto != null } } catch (e: Throwable) { throw AssertionError("Import: ${i.action} ${m.meldung?.text}", e) }; val o = File(m.getApplication<android.app.Application>().filesDir, "bilder/${m.s.spieler.foto}"); val k = o.readBytes(); val h = k.take(4).joinToString(" ") { "%02x".format(it) }; assertTrue("JPEG-Kennung statt $h, ${k.size} Byte", h.startsWith("ff d8 ff")); regel.runOnUiThread { m.bilderLoeschen() }; warte { !o.exists() && m.s.spieler.foto == null }
+    }
+    @Test fun fehlendeSystemauswahlStuerztNichtAb() { regel.runOnUiThread { m.systemauswahl { throw android.content.ActivityNotFoundException() } }; assertEquals(false, m.meldung?.ok) }
 }

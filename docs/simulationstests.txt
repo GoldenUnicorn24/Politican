@@ -1,14 +1,19 @@
-    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.27 größter Spielstand=273 KB
-    LANGLAUF Inflation min=0.24 max=3.7 Mittel=1.73 | Schuldenquote Ende min=41.8 max=54.4 Mittel=48.8 | vorgezogene Wahlen=98
-    LANGLAUF stärkste Partei am Ende: {cdu=40, spd=45, p_bnw=9, gru=4, afd=2}
-    LANGLAUF erreichte Ämter: [Mitglied im Bundesvorstand=80, Landesvorsitzende=80, Mitglied im Ortsvorstand=80, Kreisvorsitzende=80, Mitglied im Landesvorstand=80, Mitglied des Bundestages=72, Bundesvorsitzende=70, Bundesministerin=38, Sprecherin=37, Ausschussvorsitz=32, Bundeskanzlerin=29, Mitglied des Landtags=29, Kommunales Mandat=27, Fraktionsvorstand=25, Landesministerin=16, Mitglied des Abgeordnetenhauses=12]
-LanglaufTest > Hundert Seeds ueber mehrere Jahrzehnte und Karrierepfade PASSED
 DatenTest > Weltdaten sind plausibel PASSED
 DatenTest > Ereignisse sind verschieden, gueltig und folgenreich PASSED
 DatenTest > Bilder Flaggen und Nachweise sind vollstaendig PASSED
+DatenTest > vorlaeufigeHaushaltsfuehrungEndet PASSED
+DatenTest > sandboxKanzleramtHatPassendesKabinett PASSED
 DatenTest > Politische Daten sind konsistent PASSED
+DatenTest > zahlenformat PASSED
 DatenTest > Gespraeche und Glossar PASSED
 DatenTest > Massnahmen sind vollstaendig und eindeutig PASSED
+DatenTest > laendernamenGehoerenZumMutterland PASSED
+DatenTest > feiertage PASSED
+    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.36 größter Spielstand=272 KB
+    LANGLAUF Inflation min=0.26 max=3.7 Mittel=1.73 | Schuldenquote Ende min=41.1 max=58.3 Mittel=48.4 | vorgezogene Wahlen=87
+    LANGLAUF stärkste Partei am Ende: {cdu=48, spd=42, p_bnw=2, gru=4, afd=4}
+    LANGLAUF erreichte Ämter: [Mitglied im Bundesvorstand=80, Landesvorsitzende=80, Mitglied im Ortsvorstand=80, Kreisvorsitzende=80, Mitglied im Landesvorstand=80, Mitglied des Bundestages=73, Bundesvorsitzende=73, Sprecherin=44, Bundesministerin=37, Ausschussvorsitz=37, Fraktionsvorstand=29, Kommunales Mandat=28, Mitglied des Landtags=25, Bundeskanzlerin=24, Fraktionsvorsitzende=18, Mitglied des Abgeordnetenhauses=11]
+LanglaufTest > Hundert Seeds ueber mehrere Jahrzehnte und Karrierepfade PASSED
 RegelTest > Terminkonflikt zwingt zur Wahl PASSED
 RegelTest > Sperrklausel und Ausnahmen PASSED
 RegelTest > Vollstaendige Karriere bis ins Bundeskanzleramt ueber regulaere Befehle PASSED
@@ -45,4 +50,4 @@ RegelTest > CSU und CDU sind regional getrennt PASSED
 RegelTest > Beschaedigte und fremde Dateien werden erklaert PASSED
 RegelTest > Romantik ist abschaltbar PASSED
 RegelTest > Parteiwechsel erhaelt Mandat Kontakte und Privatleben PASSED
-BUILD SUCCESSFUL in 3m 37s
+BUILD SUCCESSFUL in 4m 44s

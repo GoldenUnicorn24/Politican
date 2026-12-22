@@ -57,6 +57,8 @@ class Modell(app: Application) : AndroidViewModel(app) {
     fun zurueck(): Boolean { if (fortschritt != null) { abbruch = true; return true }; if (stapel.size > 1) { stapel.removeAt(stapel.lastIndex); return true }; val z = stapel.lastOrNull(); if (z is Ziel.Haupt && z.tab != 0) { haupt(0); return true }; if (z is Ziel.Haupt) { zumStart(); return true }; return false }
     fun zumStart() { speichern(); stapel.clear(); stapel += Ziel.Start }
     fun melde(t: String, ok: Boolean = true, fa: List<Faktor> = emptyList()) { if (t.isNotBlank()) { meldung = Meldung(t, ok, fa, ++nr); if (optionen.ton) klang(ok) } }
+    /** Öffnet eine Systemauswahl; fehlt sie auf dem Gerät, gibt es eine Meldung statt eines Absturzes. */
+    fun systemauswahl(start: () -> Unit) { try { start() } catch (e: android.content.ActivityNotFoundException) { melde("Auf diesem Gerät fehlt die Dateiauswahl des Systems.", false) } }
     fun meldungWeg() { meldung = null }
     // ---- Befehle: einziger Schreibweg der Oberfläche
     fun tu(b: Befehl, still: Boolean = false, danach: (Ergebnis) -> Unit = {}) { viewModelScope.launch(Dispatchers.Main.immediate) { sperre.withLock { val g = spiel ?: return@withLock; val r = g.fuehreAus(b); rev++; if (!still) melde(r.text, r.ok, r.faktoren); danach(r) }; if (!still) speichern() } }
