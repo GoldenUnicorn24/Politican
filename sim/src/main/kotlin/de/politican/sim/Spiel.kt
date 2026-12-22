@@ -26,7 +26,7 @@ sealed interface Befehl {
     data class Fusioniere(val partei: String) : Befehl
     data object Kanzlerkandidatur : Befehl
     data class BringeEin(val massnahmen: String, val ebene: Ebene, val skala: Int, val titel: String = "", val laufzeit: Int = 0) : Befehl
-    data class HaushaltEinbringen(val ausgaben: Map<String, Double>) : Befehl
+    data class HaushaltEinbringen(val ausgaben: Map<String, Double>, val nachtrag: Boolean = false) : Befehl
     data class KoalitionPartner(val parlament: String, val partner: List<String>) : Befehl
     data class KoalitionPunkt(val parlament: String, val feld: Int, val haltung: Int) : Befehl
     data class KoalitionRessort(val parlament: String, val ressort: String, val partei: String) : Befehl
@@ -99,7 +99,24 @@ class Spiel(val s: Spielstand) {
             is Befehl.Fusioniere -> Parteiwesen.fusion(s, b.partei).let { Ergebnis(it.startsWith("Zusammenschluss"), it) }
             Befehl.Kanzlerkandidatur -> { val p = s.meinePartei; if (p == null) nein("Dafür brauchst du eine Partei.") else if (i.kanzlerkandidat) nein("Du bist bereits nominiert.") else if (s.parlamente.getValue("BT").naechste - s.tag > 420) nein("Die Partei entscheidet erst im Jahr vor der Wahl.") else if ((s.stand["BT"]?.get(p.id) ?: 0.0) < 10) nein("Mit Umfragewerten unter 10 % benennt die Partei Spitzenkandidaten, aber keine Kanzlerkandidatur.") else { val f = Parteiwesen.rueckhalt(s, ICH, Ebene.BUND); val x = f.sumOf { it.wert } + (if (s.hat(AmtTyp.PARTEIVORSITZ)) 25 else 0) + s.normal() * 4; val z = 62 * s.szenario.schwierigkeit.ki * (if (p.eigene) 0.5 else 1.0); if (x > z) { i.kanzlerkandidat = true; Waehler.impuls(s, p.id, (i.bekannt - 45) / 700, "Kanzlerkandidatur"); Medien.bericht(s, "Bund", "${p.kurz}: ${s.spieler.name} führt in die Bundestagswahl", "Die Gremien haben die Kanzlerkandidatur beschlossen.", 5, "kongress"); Ergebnis(true, "Die Gremien nominieren dich.", f) } else Ergebnis(false, "Die Gremien entscheiden sich gegen dich. Dir fehlt Rückhalt (${x.toInt()} von ${z.toInt()}).", f) } }
             is Befehl.BringeEin -> einbringen(b)
-            is Befehl.HaushaltEinbringen -> mit(Recht.HAUSHALT_BUND) { val j = s.tag.datum.year + 1; if (s.vorlagen.any { it.haushalt?.jahr == j && (!it.stufe.beendet || it.stufe == VorlagenStufe.IN_KRAFT) }) nein("Der Haushalt $j ist bereits im Verfahren oder beschlossen.") else { val e = Oekonomie.entwurf(s, j); for ((r, v) in b.ausgaben) if (r in e.ausgaben) e.ausgaben[r] = v.coerceIn(e.ausgaben.getValue(r) * 0.6, e.ausgaben.getValue(r) * 1.6); e.nka = (-e.saldo).r1(); val rahmen = Oekonomie.kreditrahmen(s); if (e.nka > rahmen + 0.6) nein("Die Nettokreditaufnahme (${e.nka.zahl()} Mrd. €) überschreitet den Rahmen der Schuldenregel (${rahmen.zahl()} Mrd. €).") else { Parlamente.einbringen(s, "haushalt", Ebene.BUND, "BT", 100, "", ICH, s.spieler.partei ?: "", "Bundeshaushalt $j", haushalt = e); s.entscheidungen.removeAll { it.art == "haushalt" }; ok("Haushaltsentwurf $j eingebracht.") } } }
+            is Befehl.HaushaltEinbringen -> mit(Recht.HAUSHALT_BUND) {
+                val j = s.tag.datum.year + if (b.nachtrag) 0 else 1
+                val e = if (b.nachtrag) Oekonomie.nachtragsentwurf(s) else Oekonomie.entwurf(s, j)
+                val titel = if (b.nachtrag) "Nachtragshaushalt $j" else "Bundeshaushalt $j"
+                if (e.jahr != j) nein("Für dieses Jahr liegt kein laufender Haushalt vor.")
+                else if (s.vorlagen.any { it.haushalt?.jahr == j && (!it.stufe.beendet || (!b.nachtrag && it.stufe == VorlagenStufe.IN_KRAFT)) }) nein("Ein Haushaltsentwurf $j ist bereits im Verfahren oder beschlossen.")
+                else if (b.ausgaben.any { (r, v) -> r !in e.ausgaben || !v.isFinite() || v < 0 }) nein("Ungültige Ressortansätze.")
+                else {
+                    for ((r, v) in b.ausgaben) e.ausgaben[r] = v.coerceIn(e.ausgaben.getValue(r) * 0.6, e.ausgaben.getValue(r) * 1.6)
+                    e.nka = (-e.saldo).r1(); val rahmen = Oekonomie.kreditrahmen(s)
+                    if (e.nka > rahmen + 0.6) nein("Die Nettokreditaufnahme (${e.nka.zahl()} Mrd. €) überschreitet den Rahmen der Schuldenregel (${rahmen.zahl()} Mrd. €).")
+                    else {
+                        Parlamente.einbringen(s, "haushalt", Ebene.BUND, "BT", 100, "", ICH, s.spieler.partei ?: "", titel, haushalt = e)
+                        if (!b.nachtrag) s.entscheidungen.removeAll { it.art == "haushalt" }
+                        ok("$titel eingebracht.")
+                    }
+                }
+            }
             is Befehl.KoalitionPartner -> bildung(b.parlament) { g -> Regieren.setzePartner(s, g, b.partner.filter { it != g.fuehrung }); g.phase = "verhandlung"; ok("Gespräche aufgenommen.") }
             is Befehl.KoalitionPunkt -> bildung(b.parlament) { g -> g.punkte.firstOrNull { it.feld == b.feld }?.haltung = b.haltung.coerceIn(0, 2); ok("") }
             is Befehl.KoalitionRessort -> bildung(b.parlament) { g -> if (b.ressort == "kanzleramt") nein("Das Kanzleramt bleibt bei der führenden Partei.") else if (b.partei != g.fuehrung && b.partei !in g.partner) nein("Diese Partei verhandelt nicht mit.") else { g.ressorts[b.ressort] = b.partei; ok("") } }

@@ -103,6 +103,12 @@ object Oekonomie {
     /** Zulässige Nettokreditaufnahme nach modellierter Schuldenregel. */
     fun kreditrahmen(s: Spielstand): Double { val w = s.wirtschaft; return w.bipNominal * (0.0035 + (-w.luecke).coerceAtLeast(0.0) * 0.0022 + (if (s.story.marken["schuldenregel"] != null) 0.009 else 0.0)) }
 
+    /** Nachtrag übernimmt die geltenden Ansätze ohne zweite jährliche Fortschreibung. */
+    fun nachtragsentwurf(s: Spielstand): Haushalt {
+        val h = s.wirtschaft.haushalt
+        return Haushalt(h.jahr, h.ausgaben.toMutableMap(), h.zinsen, h.steuern, h.sonstige, h.nka)
+    }
+
     fun entwurf(s: Spielstand, jahr: Int): Haushalt {
         val w = s.wirtschaft; val h = w.haushalt; val nom = 1 + (w.inflation.coerceIn(0.0, 6.0) + w.potenzial) / 100
         val neu = LinkedHashMap<String, Double>()

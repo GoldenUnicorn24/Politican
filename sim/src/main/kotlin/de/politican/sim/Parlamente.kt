@@ -146,7 +146,11 @@ object Parlamente {
         v.stufe = VorlagenStufe.IN_KRAFT; v.wirksamAb = s.tag
         val reg = s.regierungen[v.parlament]
         when {
-            v.haushalt != null -> if (v.haushalt!!.jahr <= s.tag.datum.year) { s.wirtschaft.haushalt = v.haushalt!!; s.wirtschaft.haushaltsstatus = "beschlossen" }
+            v.haushalt != null -> {
+                if (v.haushalt!!.jahr == s.tag.datum.year) {
+                    s.wirtschaft.haushalt = v.haushalt!!; s.wirtschaft.haushaltsstatus = "beschlossen"
+                } else if (v.haushalt!!.jahr < s.tag.datum.year) v.verlauf += "Haushaltsjahr abgelaufen; keine Änderung am aktuellen Haushalt."
+            }
             v.einsatz?.startsWith("b:") == true -> Wehrwesen.starteProjekt(s, v.einsatz.drop(2))
             v.einsatz != null -> s.wehr.einsaetze.firstOrNull { it.id == v.einsatz }?.let { it.aktiv = true; it.bis = s.tag + 365 }
             else -> {

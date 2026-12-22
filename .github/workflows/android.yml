@@ -40,13 +40,13 @@ jobs:
           POLITICAN_KEY_PASSWORD: ${{ secrets.POLITICAN_KEY_PASSWORD }}
         run: |
           ./gradlew :app:assembleRelease
-          mkdir -p ausgabe && cp app/build/outputs/apk/release/app-release.apk ausgabe/Politican-v1.0.1-dev.apk
-          cd ausgabe && sha256sum Politican-v1.0.1-dev.apk | tee Politican-v1.0.1-dev.apk.sha256
+          mkdir -p ausgabe && cp app/build/outputs/apk/release/app-release.apk ausgabe/Politican-v1.0.2-dev.apk
+          cd ausgabe && sha256sum Politican-v1.0.2-dev.apk | tee Politican-v1.0.2-dev.apk.sha256
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$BT/apksigner" verify --verbose --print-certs Politican-v1.0.1-dev.apk
-          if "$BT/aapt2" dump permissions Politican-v1.0.1-dev.apk | grep -q "android.permission.INTERNET"; then echo "INTERNET-Berechtigung gefunden"; exit 1; fi
+          "$BT/apksigner" verify --verbose --print-certs Politican-v1.0.2-dev.apk
+          if "$BT/aapt2" dump permissions Politican-v1.0.2-dev.apk | grep -q "android.permission.INTERNET"; then echo "INTERNET-Berechtigung gefunden"; exit 1; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: Politican-v1.0.1-dev-apk, path: ausgabe/, retention-days: 30 }
+        with: { name: Politican-v1.0.2-dev-apk, path: ausgabe/, retention-days: 30 }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

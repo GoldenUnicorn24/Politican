@@ -15,7 +15,7 @@
 | 03 | START-03 | Modi Deutschland, Fiktiv, Sandbox, Eigenes Szenario | `Start.kt` | `Fiktive Welt …`, `sandboxKanzleramt …` | fertig |
 | 03 | START-04 | Sandbox mit freiem Länder- und Parteieditor | `NeuesSpielUi.kt` | Umfragen, Wirtschaft, Krisen, Startamt einstellbar; bestehende Parteien und Bundesländer nicht einzeln editierbar | **teilweise** |
 | 03 | START-05 | Charaktereditor mit Vorgaben, Zusammenfassung, ohne Eingabeverlust | `NeuesSpielUi.kt` | `neuesSpielBisZumFortsetzen`, Emulator | fertig |
-| 03 | START-06 | Zufallsprofil | `NeuesSpielUi.kt` | Aussehen würfelbar, übrige Angaben nicht | **teilweise** |
+| 03 | START-06 | Zufallsprofil | `NeuesSpielUi.kt` | Vollständiges Zufallsprofil inkl. Beruf, Fähigkeiten, Wohnort und Lebensumständen; 200 generierte Profile getestet, UI-Test ausstehend | **teilweise** |
 | 04 | PARTEI-01 | Reale Parteien je Datum, CDU und CSU getrennt | `parteien.txt` | `CSU und CDU sind regional getrennt` | fertig |
 | 04 | PARTEI-02 | Antrag, Aufnahme, Austritt, Wechsel, Ausschluss | `Parteiwesen.kt` | `Beitritt ist ein Verfahren …`, `Parteiwechsel …` | fertig |
 | 04 | PARTEI-03 | Aufstieg über innerparteiliche Wahlen mit Begründung | `Parteiwesen.kt` | `Vollstaendige Karriere …` | fertig |
@@ -51,7 +51,7 @@
 | 10 | REG-03 | Vertrauensfrage, Misstrauensvotum, Neuwahl | `Regieren.kt` | Langlauf (87 vorgezogene Wahlen in 100 Läufen) | fertig |
 | 11 | WIRT-01 | Makromodell mit Verzögerung und Schocks | `Oekonomie.kt` | `Schwankungen bleiben …`, 100 Seeds | fertig |
 | 11 | WIRT-02 | Bundeshaushalt nach Ressorts, Schuldenregel | `Oekonomie.kt` | `Haushalt beachtet Schuldenregel` | fertig |
-| 11 | WIRT-03 | Nachtragshaushalt mit Änderung der Ansätze | `Oekonomie.kt` | nachträglicher Beschluss ja, geänderte Ansätze im laufenden Jahr nein | **teilweise** |
+| 11 | WIRT-03 | Nachtragshaushalt mit Änderung der Ansätze | `Oekonomie.kt` | Geänderte Einzelpläne für laufendes Haushaltsjahr einbringbar, Schuldenregel und Inkrafttreten geprüft; UI-Test ausstehend | **teilweise** |
 | 11 | WIRT-04 | Wirkungsvorschau und Verlauf | `StaatUi.kt` | Bildtest | fertig |
 | 12 | WELT-01 | Zoombare Offline-Weltkarte, Länderprofile | `Diagramme.kt`, `WeltUi.kt` | `Weltdaten sind plausibel`, `laendernamen …` | fertig |
 | 12 | WELT-02 | Diplomatie nach Amt, EU-Mehrheit, NATO | `Aussen.kt` | `Unberechtigte Befehle …` | fertig |

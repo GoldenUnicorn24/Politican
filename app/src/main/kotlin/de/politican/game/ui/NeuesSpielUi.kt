@@ -38,6 +38,16 @@ class Editor {
     fun geb(): Tag { val j = start().datum.year - alter; val t = tag(j, gebMonat, gebTag.coerceAtMost(java.time.YearMonth.of(j, gebMonat).lengthOfMonth())); return if (t.plusJahre(alter) > start()) t.plusJahre(-1) else t }
     fun szenario() = Szenario(modus, start(), datensatz(), schwer, hinweis = if (modus == Modus.HISTORISCH) "" else "Alternativgeschichte", wachstum = if (eigeneWirtschaft) wachstum / 10.0 else null, inflation = if (eigeneWirtschaft) inflation / 10.0 else null, arbeitslosigkeit = if (eigeneWirtschaft) alq / 10.0 else null, schulden = if (eigeneWirtschaft) schulden.toDouble() else null, krisen = krisen / 100.0, umfragen = if (eigeneUmfragen) umfragen.mapValues { it.value.toDouble().coerceAtLeast(0.1) } else emptyMap(), unvereinbarkeit = unvereinbar, startamt = if (modus == Modus.SANDBOX) startamt else "")
     fun uebernimm(z: Szenario) { modus = z.modus; z.start.datum.let { jahr = it.year; monat = it.monthValue; tagImMonat = it.dayOfMonth }; schwer = z.schwierigkeit; krisen = (z.krisen * 100).toInt(); unvereinbar = z.unvereinbarkeit; startamt = z.startamt; if (z.wachstum != null) { eigeneWirtschaft = true; wachstum = (z.wachstum!! * 10).toInt(); inflation = ((z.inflation ?: 2.0) * 10).toInt(); alq = ((z.arbeitslosigkeit ?: 5.7) * 10).toInt(); schulden = (z.schulden ?: 2445.0).toInt() }; if (z.umfragen.isNotEmpty()) { eigeneUmfragen = true; umfragen.clear(); z.umfragen.forEach { (k, v) -> umfragen[k] = v.toInt() } } }
+    fun zufallsprofil() {
+        val z = Zufallsprofil.erzeugen()
+        vor = z.vor; nach = z.nach; geschlecht = z.geschlecht; alter = z.alter
+        gebMonat = z.gebMonat; gebTag = z.gebTag; gemeinde = z.gemeinde
+        beruf = z.beruf; bildung = z.bildung; wohnung = z.wohnung; erspartes = z.erspartes
+        staat = "deutsch"; herkunft = ""; foto = null; partei = null
+        look = (0 until 7 * 12 * 8 * 4 * 8 * 4 * 3 * 6).random()
+        z.attr.forEachIndexed { index, wert -> attr[index] = wert }
+        zuege.clear(); zuege.addAll(z.zuege); hobbys.clear(); hobbys.addAll(z.hobbys); werte.clear(); werte.addAll(z.werte)
+    }
     fun spiel() = NeuesSpiel(szenario(), seed.toLongOrNull() ?: (seed.hashCode().toLong().takeIf { seed.isNotBlank() } ?: System.nanoTime()), vor, nach, geb(), geschlecht, gemeinde, staat, herkunft, beruf, BILDUNGSWEGE[bildung], attr.toIntArray(), pos.toIntArray(), zuege.toList(), hobbys.toList(), werte.toList(), look, foto, weg, if (weg == "buerger" || weg == "gruendung") null else partei, if (weg == "gruendung") pe.entwurf() else null, beziehung != "aus", if (beziehung == "partner") part.entwurf(start()) else null, 6000.0, erspartes.toDouble(), wohnung, uuid = java.util.UUID.randomUUID().toString())
 }
 class ParteiEditor { var name by mutableStateOf(""); var kurz by mutableStateOf(""); var slogan by mutableStateOf(""); var farbe by mutableLongStateOf(PARTEIFARBEN[0]); var wappen by mutableIntStateOf(0); var logo by mutableStateOf<String?>(null); val pos = mutableStateListOf(*Array(14) { 0 }); val prio = mutableStateListOf<Int>(); var beitrag by mutableIntStateOf(8); var amtszeit by mutableIntStateOf(2); var delegierte by mutableStateOf(true); var quote by mutableStateOf(false); var entscheid by mutableStateOf(false); var sitz by mutableStateOf(""); var team by mutableStateOf(""); var profil by mutableStateOf("")
@@ -97,6 +107,11 @@ fun AussehenEditor(m: Modell, look: Int, onLook: (Int) -> Unit, foto: String?, o
 
 @Composable
 private fun FigurSchritt(m: Modell, e: Editor) {
+    var zufallBestaetigen by remember { mutableStateOf(false) }
+    Knopf("Zufallsprofil erstellen", Modifier.fillMaxWidth(), "ruhig", Sym.Neu) {
+        if (e.vor.isBlank() && e.nach.isBlank() && e.foto == null) e.zufallsprofil() else zufallBestaetigen = true
+    }
+    if (zufallBestaetigen) Bestaetigung("Neues Zufallsprofil?", "Name, Aussehen, Wohnort, Fähigkeiten und persönliche Angaben werden ersetzt. Szenario, politische Positionen und die Partnerfigur bleiben erhalten; die bisherige Parteiauswahl wird zurückgesetzt.", "Profil ersetzen", { zufallBestaetigen = false }) { e.zufallsprofil(); zufallBestaetigen = false }
     Spacer(Modifier.height(14.dp)); AussehenEditor(m, e.look, { e.look = it }, e.foto, { e.foto = it }, e.alter)
     Spacer(Modifier.height(14.dp)); Eingabe(e.vor, { e.vor = it }, "Vorname", max = 24); Spacer(Modifier.height(10.dp)); Eingabe(e.nach, { e.nach = it }, "Nachname", max = 28)
     Abschnitt("Geschlecht"); Chips { for (g in Geschlecht.entries) Chip(g.titel, e.geschlecht == g) { e.geschlecht = g } }
