@@ -1,0 +1,117 @@
+{
+ "projekt": "Politican",
+ "version": "1.0.0",
+ "hinweis": "Startwerte. Alles nach dem Startdatum ist Simulation.",
+ "datensaetze": [
+  {
+   "id": "wahlkreise",
+   "datei": "sim/src/main/resources/data/wahlkreise.json",
+   "inhalt": "299 Wahlkreise: Wahlberechtigte, Wählende, Erst- und Zweitstimmen 2021 umgerechnet auf den Zuschnitt 2025; Strukturdaten",
+   "quelle": "Die Bundeswahlleiterin, Wiesbaden",
+   "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/wahlkreiseinteilung.html",
+   "stand": "Umrechnung und Strukturdaten 2024",
+   "einheit": "Stimmen, Personen, Prozent, EUR",
+   "status": "amtlich, unverändert übernommen",
+   "lizenz": "dl-de/by-2-0"
+  },
+  {
+   "id": "karte_de",
+   "datei": "sim/src/main/resources/data/karte_de.json",
+   "inhalt": "Umrisse der Wahlkreise und Länder",
+   "quelle": "Die Bundeswahlleiterin; © GeoBasis-DE / BKG 2024",
+   "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/wahlkreiseinteilung/downloads.html",
+   "stand": "2024",
+   "einheit": "Bildkoordinaten",
+   "status": "amtlich, vereinfacht",
+   "lizenz": "dl-de/by-2-0"
+  },
+  {
+   "id": "gemeinden",
+   "datei": "sim/src/main/resources/data/gemeinden.txt",
+   "inhalt": "Auswahl spielbarer Orte mit Einwohnerzahl und Wahlkreis",
+   "quelle": "Die Bundeswahlleiterin (Zuordnung); Einwohner gerundet",
+   "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/wahlkreiseinteilung.html",
+   "stand": "Ende 2023",
+   "einheit": "Personen",
+   "status": "Zuordnung amtlich, Einwohner gerundet, Kommunalwahltermine teils modelliert",
+   "lizenz": "dl-de/by-2-0"
+  },
+  {
+   "id": "landtage",
+   "datei": "sim/src/main/resources/data/landtage.txt",
+   "inhalt": "Wahlergebnisse, Sitze, Regierungen, Wahltermine der 16 Länder",
+   "quelle": "Landeswahlleitungen, Zusammenstellung von Hand",
+   "url": "",
+   "stand": "01.01.2024 und 01.01.2025",
+   "einheit": "Prozent, Sitze",
+   "status": "historische Tatsachen, gerundet; künftige Termine nach regulärer Wahlperiode geschätzt",
+   "lizenz": "Tatsachenangaben"
+  },
+  {
+   "id": "amtsinhaber",
+   "datei": "sim/src/main/resources/data/amtsinhaber.txt",
+   "inhalt": "92 Personen mit öffentlichen Ämtern an beiden Stichtagen",
+   "quelle": "Zusammenstellung von Hand, Geburtsdaten gegen Wikidata geprüft",
+   "url": "https://www.wikidata.org/",
+   "stand": "01.01.2024 und 01.01.2025",
+   "einheit": "-",
+   "status": "historische Tatsachen; Fähigkeiten einheitlich neutral gesetzt",
+   "lizenz": "CC0 (Wikidata)"
+  },
+  {
+   "id": "parteien",
+   "datei": "sim/src/main/resources/data/parteien.txt",
+   "inhalt": "Name, Gründung, Mitgliederzahl, Umfrage, Positionen",
+   "quelle": "Zusammenstellung von Hand",
+   "url": "",
+   "stand": "Anfang 2024 und Anfang 2025",
+   "einheit": "Personen, Prozent, Skala -100..100",
+   "status": "Mitglieder und Umfragen gerundet; Kasse und Positionen Modellwerte",
+   "lizenz": "Tatsachenangaben, eigene Zusammenfassungen"
+  },
+  {
+   "id": "laender_welt",
+   "datei": "sim/src/main/resources/data/laender_welt.json",
+   "inhalt": "202 Staaten und Gebiete: Bevölkerung, BIP, Wachstum, Arbeitslosigkeit, Inflation, Schulden, Verteidigung, Hauptstadt, Regierungsspitze",
+   "quelle": "Weltbank (WDI); Wikidata; Natural Earth",
+   "url": "https://databank.worldbank.org/source/world-development-indicators",
+   "stand": "letzter verfügbarer Wert bis 2023",
+   "einheit": "Personen, Mrd. USD, Prozent",
+   "status": "amtliche Reihen, Ausreißer begrenzt; fehlende Werte durch Standardwerte ersetzt; Vertrauen und Handelsgewicht Modellwerte",
+   "lizenz": "CC BY 4.0; CC0; gemeinfrei"
+  },
+  {
+   "id": "karte_welt",
+   "datei": "sim/src/main/resources/data/karte_welt.json",
+   "inhalt": "Umrisse, 1:10 Mio.",
+   "quelle": "Natural Earth, Fassung „Germany point of view“",
+   "url": "https://www.naturalearthdata.com/",
+   "stand": "5.1.1",
+   "einheit": "Bildkoordinaten",
+   "status": "vereinfacht",
+   "lizenz": "gemeinfrei"
+  },
+  {
+   "id": "wirtschaft",
+   "datei": "sim/src/main/kotlin/de/politican/sim/Oekonomie.kt",
+   "inhalt": "BIP, Inflation, Arbeitslosigkeit, Schulden, Ressortausgaben, Wirtschaftsbereiche",
+   "quelle": "Gerundet nach Destatis, Bundesagentur für Arbeit, Bundesbank, Bundeshaushalt 2024",
+   "url": "https://www.bundeshaushalt.de/",
+   "stand": "Jahresbeginn 2024 und 2025",
+   "einheit": "Mrd. EUR, Prozent",
+   "status": "gerundete Startwerte, nicht zeilenweise mit der Quelle abgeglichen; Verlauf Modell",
+   "lizenz": "Tatsachenangaben"
+  },
+  {
+   "id": "wehr",
+   "datei": "sim/src/main/kotlin/de/politican/sim/Wehrwesen.kt",
+   "inhalt": "Personal je Organisationsbereich, Reserve",
+   "quelle": "Gerundet nach öffentlichen Angaben der Bundeswehr",
+   "url": "https://www.bundeswehr.de/",
+   "stand": "2024",
+   "einheit": "Tausend Personen",
+   "status": "gerundet; Bereitschaft, Material, Moral und Projektkosten sind Spielwerte",
+   "lizenz": "Tatsachenangaben"
+  }
+ ]
+}
