@@ -10,7 +10,7 @@ BUILD SUCCESSFUL in 6m 12s
 106 actionable tasks: 62 executed, 42 from cache, 2 up-to-date
 ```
 
-Auszug: [`docs/abnahmebau.txt`](docs/abnahmebau.txt). `:sim:test` kam dabei aus dem Gradle-Zwischenspeicher, weil sich der Quelltext der Simulation seit dem vollständigen Lauf davor nicht geändert hatte (`BUILD SUCCESSFUL in 4m 44s`, [`docs/simulationstests.txt`](docs/simulationstests.txt)). GitHub Actions führt alle Tests ohne diesen Zwischenspeicher aus.
+Auszug: [`docs/abnahmebau.txt`](docs/abnahmebau.txt). `:sim:test` kam dabei aus dem Gradle-Zwischenspeicher, weil sich der Quelltext der Simulation seit dem vollständigen Lauf davor nicht geändert hatte (`BUILD SUCCESSFUL in 4m 44s`, [`docs/simulationstests.txt`](docs/simulationstests.txt)). Der erste Lauf in GitHub Actions hat den Test selbst ausgeführt.
 
 | Testklasse | Tests | Fehler | Prüft |
 |---|---|---|---|
@@ -73,7 +73,15 @@ Die Emulatorzeiten sagen nichts über echte Telefone aus. Dort wurde nicht gemes
 
 ## Kontinuierliche Prüfung
 
-Der Workflow `Politican prüfen und bauen` führt Tests, Lint und APK-Bau aus und startet `GeraeteTest` auf Emulatoren mit Android 8.0 (API 26) und Android 14 (API 34). Lauf [51157011143](https://github.com/GoldenUnicorn24/Politican/actions/runs/51157011143) für Commit `4a356a1` war in allen drei Teilen erfolgreich. Spätere Läufe stehen unter „Actions“.
+Der Workflow `Politican prüfen und bauen` führt Tests, Lint und APK-Bau aus und startet `GeraeteTest` auf Emulatoren mit Android 8.0 (API 26) und Android 14 (API 34). Lauf [51157011143](https://github.com/GoldenUnicorn24/Politican/actions/runs/51157011143) für Commit `4a356a1` und Lauf [51166301504](https://github.com/GoldenUnicorn24/Politican/actions/runs/51166301504) für Commit `1025da2` waren in allen drei Teilen erfolgreich. Der zweite übernahm `:sim:test` aus dem Zwischenspeicher. Die APK aus GitHub Actions trägt den Debug-Schlüssel und hat deshalb eine andere Prüfsumme.
+
+## Ausgelieferte APK
+
+Gebaut aus dem Stand von `1025da2`, 11.813.266 Byte, Signaturschema v2, Zertifikat SHA-256 `6a98755a45705a82ff795044fef6242904ffb7bc40d7202bd4daad77d304e7dc`.
+
+```
+7c0152c58c2da75877a01a0ab47992a0a4c4a09e254dc0c58e0ca74973eec188  Politican-v1.0.0.apk
+```
 
 ## Nicht geprüft
 
