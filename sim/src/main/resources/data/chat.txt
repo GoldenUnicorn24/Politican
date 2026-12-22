@@ -1,0 +1,61 @@
+# absicht|kreis (* = alle)|ton|Beziehung min-max|Texte...
+smalltalk|*|f|0-100|Alles gut so weit, viel zu tun. Und bei dir?|Kann nicht klagen. Schön, von dir zu hören.|Bisschen müde, aber zufrieden. Was machst du gerade?|Heute war einer von den besseren Tagen.
+smalltalk|POLITIK|f|0-34|Danke der Nachfrage. Viel los im Moment.|Es geht. Lass uns das kurz halten, ja?
+smalltalk|POLITIK|f|35-100|Hektisch wie immer. In {ort} brodelt es gerade beim Thema {feld}.|Gut! Hast du die neuen Umfragen gesehen?|Ich sitze seit Stunden an einem Antrag. Ablenkung kommt gelegen.|Wir sollten öfter reden, nicht nur vor Sitzungen.
+smalltalk|FAMILIE|f|0-100|Uns geht es gut. Isst du auch ordentlich?|Der Garten macht Arbeit, aber schöne. Wann kommst du mal wieder?|Alles beim Alten. Schön, dass du dich meldest.
+smalltalk|PRIVAT|f|0-100|Na du! Ich dachte schon, die Politik hat dich verschluckt.|Alles bestens. Am Wochenende war ich am See, du hast gefehlt.|Läuft. Neuer Job, alter Kaffee.
+smalltalk|PARTNER|f|0-100|Besser, seit du schreibst.|Langer Tag, aber gleich habe ich Feierabend. Und du?|Ich habe gerade an dich gedacht.
+smalltalk|STAB|f|0-100|Alles unter Kontrolle. Fast alles.|Gut, danke. Zwei Rückrufe habe ich dir auf den Tisch gelegt.
+alltag|*|f|0-100|Ganz normaler Tag, ehrlich gesagt.|Viel Arbeit, wenig Pause.
+alltag|PARTNER|f|0-100|Anstrengend. Eine Besprechung nach der anderen, aber das Ergebnis stimmt.|Richtig gut! Ich erzähle dir heute Abend alles.|Mein Projekt kommt voran. Fragst du mich nachher noch mal?|Durchwachsen. Ich freue mich auf Zuhause.
+position|*|s|0-100|Bei {feld} bin ich für {linie}. Das wird manchem nicht gefallen.|Ehrlich? Beim Thema {feld} müssten wir klarer werden: {linie}.|Mir ist {feld} am wichtigsten. Meine Linie: {linie}.
+position|POLITIK|s|35-100|Im Grundsatz trage ich den Kurs mit. Bei {feld} wünsche ich mir aber: {linie}.|Die Basis erwartet bei {feld} mehr Mut. Ich stehe da für {linie}.
+thema|*|s|0-100|{feld}? Da sehe ich es so: {linie}.|Gutes Thema. Für mich zählt bei {feld} vor allem eins: {linie}.|Darüber streite ich gern. Meine Haltung bei {feld}: {linie}.
+thema|PARTNER|s|0-100|Du und {feld}. Ich höre dir gern zu, auch wenn ich eher denke: {linie}.|Da sind wir nicht ganz einer Meinung, aber genau das mag ich.
+thema|FAMILIE|s|0-100|Dein Großvater hätte dazu auch viel zu sagen gehabt. Ich finde: {linie}.|{feld}, schon wieder? Na gut: {linie}. Und jetzt erzähl von dir.
+unterstuetzung+|*|s|0-100|Ja, auf mich kannst du zählen. Ich rede auch mit zwei, drei anderen.|Du hast meine Stimme. Mach was draus.|Abgemacht. Ich erwarte aber, dass du auch zuhörst, wenn du gewählt bist.
+unterstuetzung-nein|*|s|0-100|Ich habe schon jemand anderem zugesagt. Tut mir leid.|Dafür kennen wir uns noch nicht gut genug.|Ich bin noch nicht überzeugt. Frag mich in ein paar Wochen noch einmal.
+unterstuetzung-nichts|*|s|0-100|Wobei denn? Kandidierst du für etwas?|Grundsätzlich gern. Sag Bescheid, wenn du dich bewirbst.
+unterstuetzung-partei|*|s|0-100|Ich gehöre nicht zu deiner Partei. Meine Daumen sind gedrückt, meine Stimme zählt dort nicht.|Als Freund ja, als Mitglied nein.
+unterstuetzung-schon|*|s|0-100|Darüber haben wir doch schon gesprochen.|Meine Antwort kennst du.
+treffen+|*|f|0-100|Gern! {tag} abends passt mir gut.|Ja, {tag} habe ich Zeit. Ich trage es ein.|{tag}? Abgemacht.
+treffen+|PARTNER|f|0-100|{tag} gehört uns. Ich freue mich!|Endlich! {tag}, und das Handy bleibt in der Tasche.
+treffen-nein|*|f|0-100|Gerade ist es ganz schlecht. Ein andermal.|Diese Woche schaffe ich es nicht.
+treffen-schon|*|f|0-100|Wir sind doch schon verabredet.|Steht längst im Kalender.
+termin+|*|s|0-100|{tag} abends könnte ich.|Passt, {tag}.
+termin-nein|*|s|0-100|Mein Kalender ist voll. Versuch es bitte später noch einmal.
+termin-schon|*|s|0-100|Wir haben bereits einen Termin.
+rat|*|s|0-100|Nimm dir weniger vor und mach es richtig.|Rede mit denen, die gegen dich sind. Die sagen dir die Wahrheit.|Schlaf eine Nacht darüber. Das meine ich ernst.
+rat|POLITIK|s|0-100|Wer im Kreisverband anruft, bevor er etwas braucht, gewinnt Wahlen.|Such dir ein Fachthema und lies die langweiligen Seiten. Das macht sonst niemand.|Vor der Aufstellung zählt nicht das Podium, sondern der Parkplatz danach.|Halte deine Zusagen klein und halte sie ein.
+rat|FAMILIE|s|0-100|Vergiss über alldem nicht, wer dich vorher schon mochte.|Iss etwas, schlaf dich aus, und dann entscheide.
+dank|*|f|0-100|Gern geschehen.|Das freut mich wirklich.|Jederzeit wieder.
+dank|STAB|f|0-100|Das tut gut zu hören. Weiter geht es.|Danke! Das gebe ich ans Team weiter.
+lob|*|f|0-100|Danke, das bedeutet mir viel.|Oh, da werde ich ja rot.|Nett von dir. Es war Teamarbeit.
+abschied|*|f|0-100|Bis bald!|Mach es gut.|Pass auf dich auf.
+entschuldigung|*|f|0-100|Schon gut. Danke, dass du es ansprichst.|Angenommen. Lass uns nach vorn schauen.|Das war nicht leicht für mich. Aber gut, dass du etwas sagst.
+entschuldigung|PARTNER|f|0-100|Danke. Mir geht es nicht um Blumen, sondern um Zeit mit dir.|Ich weiß, wie viel los ist. Lass es uns besser machen.
+zuneigung|*|f|0-100|Oh. Das kommt überraschend.|Lieb von dir, aber lass uns Freunde bleiben.
+zuneigung|PARTNER|f|0-100|Ich dich auch.|Du machst meinen Tag heller.|Komm bald nach Hause.|Das wollte ich gerade schreiben.
+kritik|*|s|0-100|Das trifft mich, aber ich denke darüber nach.|Sag mir das nächste Mal gleich, was los ist.|Da bin ich anderer Meinung.
+kritik|MEDIEN|s|0-100|Wir berichten, was wir belegen können. Schicken Sie mir Ihre Fassung, ich prüfe sie.|Verstanden. Ich ergänze Ihre Stellungnahme.
+angriff|*|s|0-100|So nicht. Melde dich, wenn du dich beruhigt hast.|Diesen Ton akzeptiere ich nicht.|Das war unter deinem Niveau.
+lage|*|s|0-100|Heute ist es ruhig. Genieß es.
+lage|STAB|s|0-100|Am dringendsten sind die offenen Entscheidungen. Der Rest kann warten.|Drei Anfragen zu {feld}, zwei Einladungen, ein verärgerter Brief.|Ich würde diese Woche einen freien Abend blocken. Du siehst müde aus.
+auftrag|*|s|0-100|Mache ich. Der nächste Termin ist vorbereitet: {termin}.|Unterlagen kommen heute Abend.
+presse+|*|s|0-100|Klingt spannend. Kommen Sie in die Redaktion, {feld} interessiert unsere Leser.|Gut, wir machen ein Interview daraus. Termin steht.
+presse-nein|*|s|0-100|Dafür fehlt mir gerade der Aufhänger.|Heute ist die Ausgabe voll. Bleiben Sie dran.
+offen|*|s|0-100|Verstehe. Erzähl mir mehr.|Hm, darüber muss ich nachdenken.|Wie genau meinst du das?|Interessanter Gedanke.
+offen|PARTNER|s|0-100|Erzähl mir das heute Abend in Ruhe, ja?|Du klingst nachdenklich. Alles in Ordnung?
+frage|*|s|0-100|Gute Frage. Ich weiß es ehrlich gesagt nicht genau.|Kommt darauf an. Was denkst du denn?|Lass mich kurz überlegen und später antworten.
+von_partei|POLITIK|s|0-100|{vor}, am Samstag fehlen uns Leute am Infostand. Bist du dabei?|Hast du die Tagesordnung gesehen? Punkt vier wird hitzig.|Dein Beitrag neulich war stark. Weiter so!|Im Landesverband wird über neue Gesichter geredet. Dein Name fiel.|Ein Neumitglied möchte dich kennenlernen. Kaffee nächste Woche?|Wir brauchen jemanden für die Bürgersprechstunde. Hast du Lust?|Der Bus zur Landeskonferenz ist fast voll. Soll ich dir einen Platz freihalten?|Kannst du nächste Woche zwei Sätze zu {feld} sagen? Dir hören sie zu.
+von_thema|POLITIK|s|0-100|Bei {feld} müssen wir uns bewegen. Ich bin für {linie}. Und du?|Hast du den Artikel über {feld} gelesen? Da steckt ein Antrag drin.|In {land} kocht das Thema {feld} hoch. Sollten wir etwas sagen?|Mich fragen ständig Leute nach {feld}. Haben wir eine Antwort?
+von_kritik|POLITIK|s|0-100|Man sieht dich selten in letzter Zeit. Das fällt auf.|Deine letzte Entscheidung hat hier niemand verstanden.|Ich hätte erwartet, dass du vorher mit uns redest.
+von_rivale|POLITIK|s|0-100|Nur damit du es nicht von anderen hörst: Ich trete beim nächsten Mal auch an.|Netter Auftritt. Aber mit Auftritten gewinnt man keine Mehrheiten.|Wir sollten klären, wer hier für {feld} spricht.
+von_stab|STAB|s|0-100|Ich habe den Kalender aufgeräumt. Donnerstagabend ist jetzt frei.|Die Rückmeldungen zu {feld} nehmen zu. Willst du dazu etwas machen?|Presseübersicht liegt bereit. Zwei Berichte, beide fair.|Kleiner Hinweis: Du hast seit Wochen keinen freien Sonntag gehabt.
+von_medien|MEDIEN|s|0-100|Guten Tag, wir arbeiten an einem Stück über {feld}. Hätten Sie Zeit für zwei Fragen?|Wir hören, in {partei} gibt es Diskussionen über {feld}. Möchten Sie etwas dazu sagen?|Danke für das Gespräch neulich. Der Text erscheint am Samstag.
+von_familie|FAMILIE|f|0-100|Sonntag gibt es Kuchen. Du bist eingeplant.|Hast du an den Geburtstag gedacht?|Ich habe dich im Radio gehört. Du klangst erschöpft.|Die Heizung macht wieder Geräusche. Aber erzähl, wie geht es dir?|Wir sind stolz auf dich. Das sagen wir zu selten.
+von_freund|PRIVAT|f|0-100|Lebst du noch? Freitag wäre ein Tisch frei.|Ich habe Karten für das Spiel. Lust?|Du musst dir diese Serie ansehen. Sie handelt von einer Politikerin.|Kannst du mir beim Regal helfen? Es gibt Pizza.|Rate mal, wen ich heute getroffen habe!|Wir grillen am Wochenende. Ohne Politik, versprochen.
+von_partner|PARTNER|f|0-100|Ich habe eingekauft. Es gibt heute etwas Gutes.|Kurze Frage: Lieber Meer oder Berge im Sommer?|Bin im Büro und denke an dich.|Meine Präsentation lief super!|Bringst du Brot mit? Und dich, pünktlich?|Ich habe unser Foto vom letzten Ausflug gefunden. Wir sahen glücklich aus.|Heute Abend Film oder Spaziergang?
+von_partner_kritisch|PARTNER|f|0-100|Ich esse heute wieder allein, oder?|Wir müssen reden. Nicht streiten, reden.|Ich vermisse uns.|Dein Kalender kennt dich besser als ich.
+von_partner_sorge|PARTNER|f|0-100|Du hast letzte Nacht kaum geschlafen. Bitte mach langsamer.|Ich habe dir einen Termin zum Durchatmen eingetragen. Er ist nicht verhandelbar.|Du musst nicht alles allein schaffen.
+von_kennenlernen|PRIVAT|f|0-100|Ich musste gerade über deinen Witz von neulich lachen.|Kennst du das kleine Café am Kanal? Ich könnte es dir zeigen.|Wie war deine Woche?|Ich habe das Buch angefangen, von dem du erzählt hast.|Ich gehe morgen laufen. Falls du Gesellschaft magst …

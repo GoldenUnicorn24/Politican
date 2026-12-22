@@ -1,0 +1,48 @@
+    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.27 größter Spielstand=273 KB
+    LANGLAUF Inflation min=0.24 max=3.7 Mittel=1.73 | Schuldenquote Ende min=41.8 max=54.4 Mittel=48.8 | vorgezogene Wahlen=98
+    LANGLAUF stärkste Partei am Ende: {cdu=40, spd=45, p_bnw=9, gru=4, afd=2}
+    LANGLAUF erreichte Ämter: [Mitglied im Bundesvorstand=80, Landesvorsitzende=80, Mitglied im Ortsvorstand=80, Kreisvorsitzende=80, Mitglied im Landesvorstand=80, Mitglied des Bundestages=72, Bundesvorsitzende=70, Bundesministerin=38, Sprecherin=37, Ausschussvorsitz=32, Bundeskanzlerin=29, Mitglied des Landtags=29, Kommunales Mandat=27, Fraktionsvorstand=25, Landesministerin=16, Mitglied des Abgeordnetenhauses=12]
+LanglaufTest > Hundert Seeds ueber mehrere Jahrzehnte und Karrierepfade PASSED
+DatenTest > Weltdaten sind plausibel PASSED
+DatenTest > Ereignisse sind verschieden, gueltig und folgenreich PASSED
+DatenTest > Bilder Flaggen und Nachweise sind vollstaendig PASSED
+DatenTest > Politische Daten sind konsistent PASSED
+DatenTest > Gespraeche und Glossar PASSED
+DatenTest > Massnahmen sind vollstaendig und eindeutig PASSED
+RegelTest > Terminkonflikt zwingt zur Wahl PASSED
+RegelTest > Sperrklausel und Ausnahmen PASSED
+RegelTest > Vollstaendige Karriere bis ins Bundeskanzleramt ueber regulaere Befehle PASSED
+RegelTest > Aeltere Schemaversion wird migriert PASSED
+RegelTest > Haushalt beachtet Schuldenregel PASSED
+RegelTest > Unberechtigte Befehle werden abgewiesen und veraendern nichts PASSED
+RegelTest > Partnerin oder Partner entscheidet mit PASSED
+RegelTest > Eigene Partei braucht Gruendung Unterlagen und Unterschriften PASSED
+RegelTest > Kassen sind getrennt PASSED
+RegelTest > Koalitionen haben Mehrheit und achten Ausschluesse PASSED
+RegelTest > Sainte-Lague verteilt exakt PASSED
+RegelTest > Tag fuer Tag und Zeitsprung liefern denselben Zustand PASSED
+RegelTest > Beschaffung braucht den Bundestag und wirkt verzoegert PASSED
+RegelTest > Reale Amtstraeger antworten nur ueber ein gekennzeichnetes Buero PASSED
+RegelTest > Speichern und Laden mitten im Lauf aendert nichts PASSED
+RegelTest > Ruhestand und neuer Lebenslauf PASSED
+RegelTest > Editor lehnt Minderjaehrige und leere Namen ab PASSED
+RegelTest > Szenario und Parteivorlage lassen sich austauschen PASSED
+RegelTest > Bundestagswahl erfuellt alle Summen PASSED
+RegelTest > Koalitionsverhandlung kann scheitern und gelingen PASSED
+RegelTest > Individueller Starttag laeuft die Welt vor PASSED
+RegelTest > Alle Landtagswahlen ergeben Regelgroesse PASSED
+RegelTest > Gesetz durchlaeuft alle Stufen und wirkt zeitversetzt PASSED
+RegelTest > Parteivorsitz gibt keinen Zugriff auf Staatsmittel PASSED
+RegelTest > Beitritt ist ein Verfahren und kein sofortiger Aufstieg PASSED
+RegelTest > Freitext wird lokal gedeutet PASSED
+RegelTest > Schwankungen bleiben bei Extremstart begrenzt PASSED
+RegelTest > Startdaten 2024 und 2025 sind datiert und vollstaendig PASSED
+RegelTest > Fiktive Welt enthaelt keine realen Personen oder Parteien PASSED
+RegelTest > NPCs erinnern sich und melden sich selbst PASSED
+RegelTest > Freies Startjahr verschiebt Termine und Alter PASSED
+RegelTest > Koalitionspartner koennen auch die Regierungschefin stoppen PASSED
+RegelTest > CSU und CDU sind regional getrennt PASSED
+RegelTest > Beschaedigte und fremde Dateien werden erklaert PASSED
+RegelTest > Romantik ist abschaltbar PASSED
+RegelTest > Parteiwechsel erhaelt Mandat Kontakte und Privatleben PASSED
+BUILD SUCCESSFUL in 3m 37s

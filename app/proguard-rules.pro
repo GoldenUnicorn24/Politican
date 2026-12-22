@@ -1,0 +1,2 @@
+-keepattributes *Annotation*, InnerClasses
+-dontwarn org.slf4j.**

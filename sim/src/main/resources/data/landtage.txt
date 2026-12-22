@@ -1,0 +1,21 @@
+# Land|Name|Hauptstadt|Bundesratsstimmen|Regelgröße|Wahlperiode|Szenario|Wahltag|nächste Wahl|Zweitstimmen %|Sitze|Regierung|geplanter Regierungswechsel
+BW|Baden-Württemberg|Stuttgart|6|120|5|24,25|2021-03-14|2026-03-08|gru 32.6,cdu 24.1,spd 11.0,fdp 10.5,afd 9.7,lin 3.6,fw 3.0|gru 58,cdu 42,spd 19,fdp 18,afd 17|gru,cdu|
+BY|Bayern|München|6|180|5|24,25|2023-10-08|2028-10-08|csu 37.0,fw 15.8,afd 14.6,gru 14.4,spd 8.4,fdp 3.0,lin 1.5|csu 85,fw 37,afd 32,gru 32,spd 17|csu,fw|
+BE|Berlin|Berlin|4|130|5|24,25|2023-02-12|2026-09-20|cdu 28.2,spd 18.4,gru 18.4,lin 12.2,afd 9.1,fdp 4.6|cdu 52,spd 34,gru 34,lin 22,afd 17|cdu,spd|
+BB|Brandenburg|Potsdam|4|88|5|24|2019-09-01|2024-09-22|spd 26.2,afd 23.5,cdu 15.6,gru 10.8,lin 10.7,fw 5.0,fdp 4.1|spd 25,afd 23,cdu 15,gru 10,lin 10,fw 5|spd,cdu,gru|
+BB|Brandenburg|Potsdam|4|88|5|25|2024-09-22|2029-09-23|spd 30.9,afd 29.2,bsw 13.5,cdu 12.1,gru 4.1,lin 3.0,fw 2.6,fdp 0.8|spd 32,afd 30,bsw 14,cdu 12|spd,bsw|
+HB|Bremen|Bremen|3|87|4|24,25|2023-05-14|2027-05-09|spd 29.8,cdu 26.2,gru 11.9,lin 10.9,fdp 5.1|spd 27,cdu 24,gru 11,lin 10,fdp 5,son 10|spd,gru,lin|
+HH|Hamburg|Hamburg|3|121|5|24,25|2020-02-23|2025-03-02|spd 39.2,gru 24.2,cdu 11.2,lin 9.1,afd 5.3,fdp 5.0|spd 54,gru 33,cdu 15,lin 13,afd 7,fdp 1|spd,gru|
+HE|Hessen|Wiesbaden|5|110|5|24|2023-10-08|2028-10-08|cdu 34.6,afd 18.4,spd 15.1,gru 14.8,fdp 5.0,fw 3.5,lin 3.1|cdu 52,afd 28,spd 23,gru 22,fdp 8|cdu,gru|2024-01-18:cdu,spd
+HE|Hessen|Wiesbaden|5|110|5|25|2023-10-08|2028-10-08|cdu 34.6,afd 18.4,spd 15.1,gru 14.8,fdp 5.0,fw 3.5,lin 3.1|cdu 52,afd 28,spd 23,gru 22,fdp 8|cdu,spd|
+MV|Mecklenburg-Vorpommern|Schwerin|3|71|5|24,25|2021-09-26|2026-09-20|spd 39.6,afd 16.7,cdu 13.3,lin 9.9,gru 6.3,fdp 5.8,fw 1.1|spd 34,afd 14,cdu 12,lin 9,gru 5,fdp 5|spd,lin|
+NI|Niedersachsen|Hannover|6|135|5|24,25|2022-10-09|2027-09-12|spd 33.4,cdu 28.1,gru 14.5,afd 11.0,fdp 4.7,lin 2.7|spd 57,cdu 47,gru 24,afd 18|spd,gru|
+NW|Nordrhein-Westfalen|Düsseldorf|6|181|5|24,25|2022-05-15|2027-04-18|cdu 35.7,spd 26.7,gru 18.2,fdp 5.9,afd 5.4,lin 2.1|cdu 76,spd 56,gru 39,fdp 12,afd 12|cdu,gru|
+RP|Rheinland-Pfalz|Mainz|4|101|5|24,25|2021-03-14|2026-03-22|spd 35.7,cdu 27.7,gru 9.3,afd 8.3,fdp 5.5,fw 5.4,lin 2.5|spd 39,cdu 31,gru 10,afd 9,fdp 6,fw 6|spd,gru,fdp|
+SL|Saarland|Saarbrücken|3|51|5|24,25|2022-03-27|2027-03-28|spd 43.5,cdu 28.5,afd 5.7,gru 5.0,fdp 4.8,lin 2.6,fw 1.7|spd 29,cdu 19,afd 3|spd|
+SN|Sachsen|Dresden|4|120|5|24|2019-09-01|2024-09-01|cdu 32.1,afd 27.5,lin 10.4,gru 8.6,spd 7.7,fdp 4.5,fw 3.4|cdu 45,afd 38,lin 14,gru 12,spd 10|cdu,gru,spd|
+SN|Sachsen|Dresden|4|120|5|25|2024-09-01|2029-09-02|cdu 31.9,afd 30.6,bsw 11.8,spd 7.3,gru 5.1,lin 4.5,fw 2.3,fdp 0.9|cdu 41,afd 40,bsw 15,spd 10,gru 7,lin 6,fw 1|cdu,spd|
+ST|Sachsen-Anhalt|Magdeburg|4|83|5|24,25|2021-06-06|2026-09-06|cdu 37.1,afd 20.8,lin 11.0,spd 8.4,fdp 6.4,gru 5.9,fw 3.1|cdu 40,afd 23,lin 12,spd 9,fdp 7,gru 6|cdu,spd,fdp|
+SH|Schleswig-Holstein|Kiel|4|69|5|24,25|2022-05-08|2027-04-18|cdu 43.4,gru 18.3,spd 16.0,fdp 6.4,ssw 5.7,afd 4.4,lin 1.7|cdu 34,gru 14,spd 12,fdp 5,ssw 4|cdu,gru|
+TH|Thüringen|Erfurt|4|88|5|24|2019-10-27|2024-09-01|lin 31.0,afd 23.4,cdu 21.7,spd 8.2,gru 5.2,fdp 5.0|lin 29,afd 22,cdu 21,spd 8,gru 5,fdp 5|lin,spd,gru|
+TH|Thüringen|Erfurt|4|88|5|25|2024-09-01|2029-09-02|afd 32.8,cdu 23.6,bsw 15.8,lin 13.1,spd 6.1,gru 3.2,fw 1.3,fdp 1.1|afd 32,cdu 23,bsw 15,lin 12,spd 6|cdu,bsw,spd|

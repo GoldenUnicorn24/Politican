@@ -1,0 +1,293 @@
+# Wirtschaft, Gesellschaft, Sicherheit, Diplomatie, Krisen
+@ krise_wirtschaft | wirtschaft | 0 | 0 | krise rolle>=4 #news #bild:boerse
+Antwort auf die Krise
+Unternehmen kündigen Kurzarbeit an. Verbände, Gewerkschaften und Länder verlangen eine Reaktion.
+> Gezieltes Hilfspaket fordern | reg+1.5;staat-6;thema:wirtschaft+2;kette:krise_paket@45 | Die Eckpunkte stehen nach einer langen Nacht.
+> Auf Stabilisatoren vertrauen | glaub+1;reg-0.5;kette:krise_abwarten@60 | Kurzarbeitergeld und Mindereinnahmen wirken von selbst.
+> Investitionen vorziehen | staat-4;ind:INFRASTRUKTUR+0.6;thema:infrastruktur+1 | Baufirmen melden erste Aufträge.
+@ krise_paket | wirtschaft | 0 | 0 | rolle>=4 #news #bild:stahl
+Wer bekommt das Geld?
+Das Hilfspaket wirkt, aber große Konzerne schöpfen den größten Teil ab.
+> Regeln nachschärfen | glaub+3;reg+0.5;staat+1.5 | Kleinere Betriebe kommen besser zum Zug.
+> Schnell weiter auszahlen | reg-0.5;glaub-2 | Tempo vor Zielgenauigkeit.
+@ krise_abwarten | wirtschaft | 0 | 0 | rolle>=4 #bild:auto
+War Abwarten richtig?
+Die Zahlen des Quartals liegen vor. Ein Werk in {land} schließt trotzdem.
+> Zum Werk fahren | glaub+3;bek+2;en-10 | Du hast keine Lösung dabei, aber du bist da.
+> Transfergesellschaft vermitteln ?verhandlung 58 | glaub+4;umf+1 | Zwei Drittel finden eine neue Stelle. || str+5;umf-0.5 | Die Gespräche scheitern am Geld.
+@ boom_wirtschaft | wirtschaft | 0 | 0 | rolle>=4 #bild:hafen
+Volle Auftragsbücher
+Die Konjunktur zieht an. Was tun mit den Mehreinnahmen?
+> Schulden tilgen | staat+4;glaub+2;thema:steuern+1 | Die Haushälter sind zufrieden.
+> In Schulen und Schienen stecken | ind:BILDUNG+0.5;ind:INFRASTRUKTUR+0.5;staat-2;reg+1 | Die Länder melden sofort Bedarf an.
+> Entlastung für Haushalte | staat-3;reg+1.5;infl+0.1 | Ein kleiner Betrag auf jedem Konto.
+@ ges_streik | wirtschaft | 1.1 | 420 | rolle>=1 #news #bild:bahn
+Streik im Nahverkehr
+Busse und Bahnen in {land} stehen still. Es geht um Lohn und Schichtpläne.
+> Streikende besuchen | bek+1;umf+0.4;thema:soziales+1 | Heißer Tee, klare Worte.
+> Schlichtung anregen ?verhandlung 50 | glaub+3;netz+2 | Beide Seiten greifen den Vorschlag auf. || str+2 | Beide Seiten winken ab.
+> Betroffene Pendler vertreten | bek+1;umf+0.3 | Du sammelst Fahrgemeinschaften.
+@ ges_werk | wirtschaft | 1.0 | 560 | rolle>=1 alq>5.5 #news #bild:auto
+Werk vor dem Aus
+Ein Zulieferer bei {ort} will schließen, 400 Stellen sind in Gefahr.
+> Runden Tisch organisieren ?organisation 52 | bek+3;netz+3;glaub+2 | Ein Investor übernimmt die Hälfte der Belegschaft. || str+4;glaub+1 | Das Werk schließt, der Tisch bleibt für den Übergang.
+> Umschulung fordern | thema:bildung+1;glaub+1 | Die Arbeitsagentur stellt ein Programm auf.
+> Standortpolitik kritisieren | umf+0.6;bek+1 | Ein starkes Zitat, kein neuer Arbeitsplatz.
+@ ges_miete | gesellschaft | 1.1 | 480 | ind:WOHNEN<44 rolle>=1 #news #bild:altbau
+Mieterversammlung
+Eine Hausgemeinschaft in {ort} erhält Schreiben über 24 Prozent mehr Miete.
+> Rechtsberatung vermitteln | glaub+3;netz+1 | In sechs Fällen war die Erhöhung unzulässig.
+> Eigentümer an den Tisch holen ?verhandlung 52 | bek+2;glaub+3 | Die Erhöhung wird gestreckt. || str+3 | Der Eigentümer schickt nur seinen Anwalt.
+> Gesetzesänderung fordern | umf+0.5;thema:soziales+1 | Dein Vorschlag findet Unterstützer.
+@ ges_kita | gesellschaft | 1.0 | 520 | rolle>=1 #bild:park
+Kita schließt früher
+Wegen Personalmangels endet die Betreuung schon um 14 Uhr. Eltern sind verzweifelt.
+> Notgruppe mit Freiwilligen | en-9;glaub+2;netz+2 | Eine Großmutter aus dem Viertel wird zur Heldin.
+> Träger und Stadt zusammenbringen | ind:FAMILIE+0.1;xp:organisation+5 | Nach sechs Wochen gibt es zwei neue Stellen.
+> Zuständigkeit klären | glaub-1 | Korrekt, aber niemandem geholfen.
+@ ges_pflege | gesellschaft | 0.9 | 560 | rolle>=1 #bild:krankenhaus
+Eine Nacht auf Station
+Pflegekräfte laden dich zu einer Nachtschicht ein.
+> Mitgehen | en-18;glaub+4;xp:empathie+7;thema:soziales+1 | Um vier Uhr morgens verstehst du mehr als aus zehn Studien.
+> Morgens vorbeikommen | glaub+1;xp:empathie+3 | Übergabegespräch, müde Gesichter.
+> Termin verschieben | glaub-1 | Der Aushang mit deinem Namen wird abgehängt.
+@ ges_hitze | gesellschaft | 1.0 | 340 | monat=6-8 #news #bild:park
+Hitzewelle
+In {ort} werden 38 Grad erwartet. Ältere Menschen sind gefährdet.
+> Kühle Räume öffnen | glaub+2;netz+1;en-6 | Gemeindehaus und Bibliothek machen mit.
+> Hitzeplan fordern | thema:umwelt+1;bek+1 | Die Verwaltung legt ein Konzept vor.
+> Nachbarn anrufen | xp:empathie+3;zuf+2 | Frau Kessler freut sich über Wasser und Gesellschaft.
+@ ges_schnee | gesellschaft | 0.8 | 340 | monat=12-12
+Wintereinbruch
+Ein halber Meter Schnee legt {ort} lahm.
+> Mit anpacken | en-10;bek+1;glaub+2;zuf+3 | Muskelkater und Glühwein mit der halben Straße.
+> Krisentelefon organisieren | xp:organisation+5;netz+1 | 60 Anrufe, viele kleine Lösungen.
+> Zu Hause bleiben | str-4;part+3 | Tee, Decke, Fenster.
+@ ges_hochwasser | krise | 0.8 | 700 | rolle>=1 #news #bild:flut
+Hochwasser in {land}
+Pegel steigen schneller als angekündigt. Helferinnen und Helfer werden gesucht.
+> Selbst Sandsäcke füllen | en-22;glaub+4;bek+2;kette:flut_danach@30 | Um Mitternacht hält der Deich.
+> Spenden koordinieren | netz+4;xp:organisation+6;kette:flut_danach@30 | Zwei Lagerhallen voll mit Hilfsgütern.
+> Lage beobachten | glaub-2;kette:flut_danach@30 | Du verfolgst die Bilder im Fernsehen.
+@ flut_danach | gesellschaft | 0 | 0 | rolle>=1 #bild:flut
+Nach dem Hochwasser
+Die Kameras sind weg, der Schlamm ist noch da. Betroffene warten auf Geld.
+> Anträge gemeinsam ausfüllen | en-10;glaub+4;xp:empathie+5 | 34 Anträge an zwei Tagen.
+> Schnellere Auszahlung fordern | umf+0.6;thema:umwelt+2;ind:VERWALTUNG+0.1 | Das Verfahren wird vereinfacht.
+> Vorsorge zum Thema machen | thema:umwelt+2;glaub+1 | Unpopulär, bis der nächste Regen kommt.
+@ ges_schulprojekt | gesellschaft | 0.8 | 420 | rolle>=1 #bild:schule
+Fragestunde in Klasse neun
+28 Jugendliche haben Fragen vorbereitet. Die erste lautet: „Warum lügen Politiker?“
+> Ehrlich über Fehler reden ?glaubwuerdigkeit 45 | glaub+4;zuf+3 | Es wird die beste Diskussion des Monats. || glaub+0;str+2 | Die Klasse durchschaut Floskeln sofort.
+> Planspiel anbieten | xp:rhetorik+4;netz+1;en-6 | Die Regierung der 9b scheitert an der Pausenregelung.
+@ ges_ehrenamt | gesellschaft | 0.8 | 460 | rolle>=0 #bild:marktplatz
+Der Sportverein sucht einen Vorstand
+Niemand will das Amt. Alle schauen dich an.
+> Für ein Jahr übernehmen | netz+6;bek+2;str+6;xp:organisation+9 | Du lernst mehr über Kompromisse als in jedem Seminar.
+> Beim Finden helfen | netz+3;xp:empathie+3 | Zwei Leute teilen sich die Aufgabe.
+> Ablehnen | str-1 | Der Verein findet nach vier Wochen jemanden.
+@ ges_integration | gesellschaft | 0.9 | 600 | rolle>=1 #bild:marktplatz
+Unterkunft im Viertel
+In {ort} soll eine Unterkunft für Geflüchtete entstehen. Der Saal ist voll, die Stimmung angespannt.
+> Moderieren ?empathie 54 | glaub+5;netz+2;ind:INTEGRATION+0.1 | Am Ende steht eine Liste mit Ansprechpersonen und Regeln. || str+6;glaub+1 | Es wird geschrien, aber alle bleiben.
+> Mehr Mittel für die Gemeinde fordern | umf+0.5;thema:foederalismus+1 | Eine Forderung, die beide Seiten teilen.
+> Kleinere Standorte vorschlagen | glaub+2;xp:strategie+4 | Der Vorschlag wird geprüft.
+@ ges_digitalamt | gesellschaft | 0.9 | 520 | ind:VERWALTUNG<52 #bild:rathaus
+Termin im Bürgeramt: in elf Wochen
+Du brauchst einen neuen Ausweis und erlebst die Verwaltung aus Bürgersicht.
+> Erfahrung veröffentlichen | bek+2;thema:digitales+1 | Hunderte teilen ihre eigenen Geschichten.
+> Beschäftigte fragen, was fehlt | glaub+2;xp:fachwissen+5 | Drei Programme, die nicht miteinander sprechen.
+> Geduldig warten | str+1 | Nummer 217, bitte.
+@ ges_kultur | gesellschaft | 0.7 | 520 | stadt #bild:altbau
+Das kleine Theater
+Nach vierzig Jahren droht dem Theater in {ort} die Schließung.
+> Benefizabend organisieren ?organisation 48 | netz+3;bek+2;zuf+3 | Ausverkauft, sogar die Garderobe. || str+4;netz+1 | Der Abend deckt gerade die Kosten.
+> Förderung beantragen | glaub+1;xp:fachwissen+3 | Ein Jahr Aufschub.
+> Bedauern äußern | glaub-1 | Der Vorhang fällt.
+@ ges_energiearmut | gesellschaft | 0.9 | 520 | energiepreis>108 #news #bild:strom
+Abgestellter Strom
+Eine Familie in {ort} sitzt im Dunkeln, weil die Nachzahlung zu hoch war.
+> Härtefallfonds anstoßen | glaub+4;netz+2;ind:SOZIALES+0.1 | Stadtwerke und Kirchen legen zusammen.
+> Preispolitik kritisieren | umf+0.7;thema:energie+1 | Viel Zustimmung, wenig Wärme.
+> Beratung vermitteln | glaub+2 | Eine Ratenzahlung löst das Problem.
+@ ges_inflation | wirtschaft | 1.0 | 420 | infl>3.5 #news #bild:marktplatz
+Butter, Brot, Benzin
+An jedem Infostand dasselbe Thema: Alles ist teurer geworden.
+> Einkaufswagen-Vergleich vorstellen | bek+2;umf+0.6;xp:medien+3 | Das Bild sagt mehr als jede Statistik.
+> Ursachen erklären ?fachwissen 52 | glaub+4 | Erstaunlich viele hören zu. || glaub-1;str+2 | Beim dritten Diagramm leert sich der Platz.
+> Entlastung fordern | umf+0.8;thema:steuern+1 | Die Forderung ist populär, die Finanzierung offen.
+@ ges_jugendzentrum | gesellschaft | 0.7 | 600 | rolle<=3
+Lärm oder Leben?
+Anwohner beschweren sich über das Jugendzentrum. Die Jugendlichen beschweren sich über die Anwohner.
+> Gemeinsames Grillen | netz+2;xp:empathie+5;en-6 | Am Ende spielt ein Rentner Bass.
+> Feste Ruhezeiten vermitteln | glaub+2;xp:verhandlung+5 | Schriftlich, mit Unterschriften beider Seiten.
+@ sich_einbruch | sicherheit | 0.8 | 600 | rolle<=4 #bild:polizei
+Einbrüche im Viertel
+In {ort} häufen sich Einbrüche. Nachbarn gründen eine Chatgruppe, der Ton wird rau.
+> Polizei zu einer Sprechstunde einladen | glaub+3;netz+2;thema:sicherheit+1 | Sachliche Tipps, weniger Gerüchte.
+> Mehr Streifen fordern | umf+0.5;thema:sicherheit+1 | Zwei Wochen lang fährt öfter jemand vorbei.
+> Chatgruppe moderieren | str+3;xp:empathie+4 | Du löschst mehr, als du schreibst.
+@ sich_cyber | sicherheit | 0.9 | 600 | rolle>=2 #news #bild:rechenzentrum
+Landkreis offline
+Nach einem Angriff auf die IT kann eine Verwaltung in {land} keine Sozialleistungen auszahlen.
+> Notauszahlung organisieren ?organisation 55 | glaub+5;netz+2 | Schecks aus dem Keller der Sparkasse retten das Wochenende. || str+5;glaub+1 | Es dauert drei Tage zu lang.
+> Investitionen in Sicherheit fordern | thema:digitales+2;umf+0.4 | Plötzlich ist Geld für neue Server da.
+> Verantwortliche suchen | bek+1;netz-2 | Viele Finger, viele Richtungen.
+@ sich_min_lage | krise | 1.0 | 520 | minister:inneres #news #bild:polizei
+Ausfall kritischer Netze
+Ein Brand legt in einer Großstadt Strom und Mobilfunk lahm. Der Krisenstab wartet auf dich.
+> Bund und Länder koordinieren ?fuehrung 58 | glaub+6;reg+2;ind:SICHERHEIT+0.6;en-15 | Nach 19 Stunden leuchten die Ampeln wieder. || reg-2;str+9;en-15 | Zuständigkeiten bleiben zu lange unklar.
+> Technisches Hilfswerk verstärken | glaub+3;reg+1;staat-0.1 | Notstrom für Kliniken hat Vorrang.
+> Länder machen lassen | reg-1.5;glaub-2 | Rechtlich sauber, politisch blass.
+@ sich_min_reform | sicherheit | 0.9 | 700 | minister:inneres
+Neue Befugnisse gefordert
+Die Länder drängen auf erweiterte Ermittlungsbefugnisse, Datenschützer warnen.
+> Enge Grenzen und Kontrolle | glaub+3;ind:JUSTIZ+0.4;koal+1 | Beide Seiten sind halb zufrieden.
+> Den Ländern folgen | ind:SICHERHEIT+0.5;ind:JUSTIZ-0.5;umf+0.4 | Eine Klage ist so gut wie sicher.
+> Unabhängiges Gutachten | glaub+1;reg-0.5 | Zeitgewinn mit Substanz.
+@ wehr_besuch | sicherheit | 1.0 | 420 | minister:verteidigung #bild:heer
+Truppenbesuch
+Soldatinnen und Soldaten berichten von fehlenden Ersatzteilen und undichten Dächern.
+> Sofortprogramm für Unterkünfte | wehr+1;staat-0.3;glaub+3 | Die ersten Handwerker kommen noch im selben Quartal.
+> Beschaffungswege kürzen ?fachwissen 58 | wehr+1.5;xp:fuehrung+6 | Ein Formular ersetzt elf. || str+4;wehr+0.3 | Die Bürokratie ist hartnäckig.
+> Zuhören und mitnehmen | glaub+1;xp:empathie+4 | Sie haben schon viele Besuche erlebt.
+@ wehr_verzug | sicherheit | 1.0 | 520 | minister:verteidigung #news #bild:transport
+Lieferverzug
+Ein Großprojekt verzögert sich und wird teurer. Der Haushaltsausschuss will Antworten.
+> Vertrag nachverhandeln ?verhandlung 60 | staat+0.5;glaub+3 | Der Hersteller übernimmt einen Teil der Kosten. || staat-0.4;reg-1 | Die Vertragsstrafe war schlecht formuliert.
+> Übergangslösung kaufen | wehr+1;staat-0.8 | Teuer, aber sofort verfügbar.
+> Projekt überprüfen | glaub+2;wehr-0.5 | Vielleicht das ehrlichste Ergebnis seit Jahren.
+@ wehr_debatte | sicherheit | 0.8 | 600 | rolle>=2 #news #bild:verteidigung
+Debatte über Verteidigungsausgaben
+Partner im Bündnis verlangen mehr. In {ort} fragen Menschen, was das für Schulen und Straßen heißt.
+> Höhere Ausgaben begründen | umf+0.2;thema:verteidigung+2;glaub+1 | Du bekommst Applaus und Gegenwind.
+> Auf Diplomatie setzen | umf+0.2;thema:verteidigung+1;glaub+1 | Du bekommst Gegenwind und Applaus.
+> Beides zusammen denken ?rhetorik 55 | glaub+4;bek+2 | Eine Antwort ohne Schlagwort, die hängen bleibt. || glaub-1 | Es klingt nach Ausweichen.
+@ wehr_reserve | sicherheit | 0.7 | 700 | rolle>=1 #bild:hubschrauber
+Bundeswehr hilft bei Waldbrand
+Hubschrauber mit Löschbehältern sind über {land} im Einsatz.
+> Einsatzkräften danken | glaub+1;netz+1 | Eine Kuchentheke für 200 Leute.
+> Bessere Ausstattung des Katastrophenschutzes fordern | thema:sicherheit+1;umf+0.4 | Ein Thema, das alle Fraktionen eint.
+@ welt_krise | krise | 0 | 0 | weltkrise rolle>=5 #bild:uno
+Krise im Ausland
+Eine internationale Notlage verlangt eine deutsche Haltung.
+> Humanitäre Hilfe zusagen | ansehen+2;staat-0.3;reg+0.5;spannung-1 | Hilfsflüge starten innerhalb von zwei Tagen.
+> Gemeinsame Linie der EU suchen ?verhandlung 58 | ansehen+3;spannung-2;reg+1 | 27 Staaten, eine Erklärung. || ansehen-1;str+4 | Die Runde vertagt sich zweimal.
+> Zunächst beobachten | ansehen-1 | Die Partner registrieren die Zurückhaltung.
+@ welt_gipfel | welt | 1.0 | 420 | kanzler #news #bild:diplomatie
+Gipfeltreffen
+Drei Tage, zwanzig Regierungen, ein Abschlusstext ohne Einigung beim Klima.
+> Nachtsitzung anführen ?verhandlung 62 | ansehen+5;bek+3;en-20;ind:KLIMA+0.3 | Um 4:40 Uhr steht der Kompromiss. || ansehen-1;en-20;str+6 | Am Ende bleibt eine Fußnote.
+> Kleine Allianz bilden | ansehen+2;ind:KLIMA+0.2 | Zwölf Staaten gehen voran.
+> Minimaltext akzeptieren | ansehen-0.5 | Das Gruppenfoto ist gelungen.
+@ welt_handel | welt | 0.9 | 560 | minister:aussen #news #bild:hafen
+Strafzölle angedroht
+Ein wichtiger Handelspartner droht mit Zöllen auf Fahrzeuge.
+> Über Brüssel verhandeln | ansehen+2;reg+0.5 | Geschlossenheit verschafft Zeit.
+> Direkt anrufen ?verhandlung 62 | ansehen+3;reg+1.5 | Ein persönliches Gespräch entschärft die Lage. || ansehen-2;reg-1 | Der Alleingang verärgert die EU-Partner.
+> Gegenmaßnahmen vorbereiten | spannung+2;reg+0.5 | Eine Liste mit 400 Warengruppen.
+@ welt_partnerstadt | welt | 0.8 | 700 | rolle<=4 #bild:marktplatz
+Besuch aus der Partnerstadt
+Eine Delegation kommt nach {ort}. Es fehlt jemand, der sie begleitet.
+> Übernehmen | netz+3;xp:verhandlung+4;en-8;zuf+3 | Freundschaften, die länger halten als Koalitionen.
+> Diskussionsabend organisieren | netz+2;glaub+1;thema:europa+1 | Europa zum Anfassen.
+> Keine Zeit | str-1 | Vielleicht nächstes Mal.
+@ welt_austausch | welt | 0.7 | 800 | rolle>=1
+Einladung nach Brüssel
+Eine europäische Stiftung lädt junge und erfahrene Politiktalente zu einem Seminar ein.
+> Hinfahren | en-10;netz+4;xp:fachwissen+7;geld-140;thema:europa+1 | Drei Tage, neun Nationen, eine sehr lange Liste neuer Kontakte.
+> Online dabei sein | xp:fachwissen+3 | Gute Vorträge, schlechter Ton.
+> Ablehnen | str-1 | Der Platz geht an jemand anderen.
+@ welt_eu_streit | welt | 0.9 | 520 | rolle>=5 #news #bild:eu_kommission
+Vertragsverletzung?
+Die Kommission rügt Deutschland, weil eine Richtlinie nicht umgesetzt wurde.
+> Schnell umsetzen | ansehen+2;ind:VERWALTUNG-0.2;koal-1 | Drei Ministerien machen Überstunden.
+> Fristverlängerung verhandeln ?verhandlung 54 | ansehen+0.5;koal+1 | Sechs Monate Luft. || ansehen-2;staat-0.2 | Das Verfahren geht weiter.
+@ staat_haushaltsloch | krise | 1.0 | 420 | rolle>=5 saldo<-38 #news #bild:ministerium
+Loch im Haushalt
+Die Steuerschätzung fällt schlechter aus als erwartet.
+> Alle Ressorts sparen | staat+4;koal-3;reg-1;ind:INFRASTRUKTUR-0.3 | Niemand jubelt, die Zahlen stimmen.
+> Subventionen kürzen | staat+3;umf-0.6;glaub+2 | Die Verbände rufen im Stundentakt an.
+> Kreditrahmen ausschöpfen | staat-3;koal+1;thema:steuern+1 | Die Debatte über die Schuldenregel beginnt von vorn.
+@ staat_bahn | gesellschaft | 0.9 | 480 | ind:INFRASTRUKTUR<52 rolle>=1 #news #bild:bahn
+Zug fällt aus
+Du stehst mit 200 Menschen auf einem Bahnsteig in {land}. Der dritte Zug in Folge entfällt.
+> Vom Bahnsteig aus berichten | bek+3;thema:infrastruktur+1;xp:medien+3 | Das Video sammelt tausende Kommentare.
+> Mit den Wartenden reden | xp:empathie+4;glaub+2 | Eine Krankenschwester, ein Azubi, ein Trauergast.
+> Mietwagen nehmen | geld-140;str-2 | Pünktlich, aber teuer.
+@ staat_bruecke | gesellschaft | 0.8 | 700 | ind:INFRASTRUKTUR<50 rolle>=2 #news #bild:autobahn
+Brücke gesperrt
+Nach einer Prüfung wird eine wichtige Brücke in {land} über Nacht geschlossen.
+> Umleitungskonzept durchsetzen ?organisation 54 | glaub+3;ans+2 | Schulbusse fahren ab Montag wieder. || str+4 | Der Verkehr sucht sich seinen eigenen Weg.
+> Sanierungsprogramm fordern | umf+0.7;thema:infrastruktur+2 | Das Thema bleibt wochenlang oben.
+@ staat_klinik | gesellschaft | 0.9 | 640 | rolle>=2 #news #bild:krankenhaus
+Geburtsstation schließt
+In {land} soll eine Geburtsstation schließen. Die nächste liegt 48 Kilometer entfernt.
+> Für den Erhalt kämpfen | bek+3;umf+0.6;ind:GESUNDHEIT-0.1 | Ein Jahr Aufschub, dann neue Verhandlungen.
+> Ersatzangebot aushandeln ?verhandlung 54 | glaub+4;ind:LAND+0.2 | Hebammenzentrum und Rettungswagen rund um die Uhr. || str+3 | Niemand will zuständig sein.
+> Fachliche Gründe erklären | glaub+1;umf-0.5 | Richtig, aber bitter.
+@ staat_wolf | gesellschaft | 0.7 | 800 | rolle>=1 #bild:wald
+Der Wolf ist da
+In {land} wurden Schafe gerissen. Weidetierhalter und Naturschützer reden nicht mehr miteinander.
+> Herdenschutz fördern | glaub+2;thema:umwelt+1 | Zäune, Hunde, Zuschüsse.
+> Leichteren Abschuss fordern | umf+0.4;thema:umwelt+1 | Beifall auf dem Land, Protest in der Stadt.
+> Beide Seiten auf eine Weide einladen ?empathie 52 | glaub+4;netz+2 | Im Nieselregen wird erstaunlich viel geklärt. || str+3 | Nach zehn Minuten fährt der erste Traktor weg.
+@ staat_windpark | gesellschaft | 0.9 | 620 | rolle>=1 #news #bild:wind
+Bürgerentscheid Windpark
+Bei {ort} stimmen die Menschen über acht Windräder ab.
+> Für den Windpark werben | thema:energie+1;ind:ENERGIE+0.1;bek+1 | 54 Prozent stimmen zu.
+> Beteiligung der Anwohner fordern | glaub+3;xp:strategie+4 | Wer mitverdient, stimmt eher zu.
+> Dagegen werben | thema:energie+1;umf+0.3 | Das Vorhaben scheitert knapp.
+@ staat_tech | wirtschaft | 0.8 | 700 | rolle>=2 #news #bild:rechenzentrum
+Durchbruch im Labor
+Ein Forschungsteam aus {land} entwickelt einen günstigeren Energiespeicher. Investoren aus Übersee klopfen an.
+> Standortpaket fordern | thema:digitales+1;ind:INNOVATION+0.3;umf+0.3 | Die Pilotfabrik entsteht im Land.
+> Hochschule vernetzen | netz+3;ind:INNOVATION+0.2 | Leise, aber nachhaltig.
+> Dem Markt überlassen | glaub+0 | Die Fabrik entsteht woanders.
+@ staat_bauern | gesellschaft | 0.9 | 560 | ind:LAND<52 rolle>=1 #news #bild:acker
+Traktoren vor dem Rathaus
+Landwirte protestieren in {ort} gegen neue Auflagen.
+> Auf den Anhänger steigen ?rhetorik 54 | bek+4;umf+0.8;thema:umwelt+1 | Erst Pfiffe, dann Applaus. || bek+2;str+5 | Die Pfiffe bleiben.
+> Hofbesuch vereinbaren | en-8;glaub+3;xp:fachwissen+4 | Um fünf Uhr im Stall lernst du viel über Milchpreise.
+> Naturschutz verteidigen | glaub+2;umf-0.2 | Du bleibst bei deiner Linie.
+@ staat_fachkraft | wirtschaft | 0.8 | 600 | rolle>=1 #bild:marktplatz
+Der Bäcker findet niemanden
+Nach 90 Jahren schließt die Bäckerei in {ort}, weil Personal fehlt.
+> Ausbildungsbörse starten ?organisation 50 | netz+3;bek+2;glaub+2 | Eine junge Frau aus Marokko übernimmt den Betrieb mit. || str+2;netz+1 | Drei Bewerber, zwei Absagen.
+> Einwanderung erleichtern | thema:migration+1;umf+0.2 | Deine Forderung löst Diskussionen aus.
+> Letzte Brötchen kaufen | zuf-1;geld-9 | Mohn, wie immer.
+@ staat_rente | gesellschaft | 0.8 | 700 | rolle>=3 #news #bild:park
+Generationenfrage
+Eine Studie zeigt, wie stark die Ausgaben für Renten steigen. Jung und Alt blicken auf dich.
+> Reform offen ansprechen ?glaubwuerdigkeit 56 | glaub+5;thema:soziales+1;umf-0.2 | Unbequem, aber respektiert. || umf-1.2;glaub-1 | „Will uns die Rente kürzen“, heißt es am Abend.
+> Sicherheit versprechen | umf+0.8;glaub-2 | Beruhigend, ohne Rechnung.
+> Kommission vorschlagen | glaub+0;xp:strategie+3 | In zwei Jahren liegt ein Bericht vor.
+@ staat_volksbegehren | gesellschaft | 0.7 | 900 | rolle>=2
+Volksbegehren in {land}
+Eine Initiative sammelt Unterschriften zu {feld}. Beide Lager wollen dich auf ihrer Bühne.
+> Unterstützen | bek+3;umf+0.4 | Du stehst mit Klemmbrett in der Fußgängerzone.
+> Neutral informieren | glaub+3 | Dein Faktenblatt wird von beiden Seiten verlinkt.
+> Ablehnen | bek+2;umf+0.1 | Repräsentation braucht auch Verteidiger.
+@ staat_jubilaeum | gesellschaft | 0.6 | 900 | rolle>=1 #bild:rathaus
+Festrede zum Stadtjubiläum
+{ort} feiert, und die Hauptrednerin ist krank. Ob du einspringst?
+> Zusagen ?rhetorik 50 | bek+4;glaub+2;netz+2 | Eine Rede über Zugezogene und Zurückgekehrte. Viele wischen sich die Augen. || bek+2;str+4 | Du verwechselst zwei Jahrhunderte.
+> Beim Aufbau helfen | netz+3;en-8 | Biertische verbinden.
+@ staat_petition | politik | 0.8 | 480 | rolle>=2
+100.000 Unterschriften
+Eine Petition zu {feld} landet auf deinem Tisch.
+> Initiatorin einladen | glaub+3;xp:empathie+4 | Sie ist 19 und besser vorbereitet als mancher Ausschuss.
+> Ins Parlament tragen | bek+2;ans+1;thema:buergerrechte+1 | Eine Debatte zur besten Zeit.
+> Formal beantworten | glaub-2 | Die Antwort wird ausgedruckt und geteilt.
+@ staat_skandal_behoerde | krise | 0.7 | 900 | rolle>=4 #news #bild:ministerium
+Fehler in einer Behörde
+Eine fiktive Bundesbehörde hat jahrelang falsche Bescheide verschickt. Tausende sind betroffen.
+> Aufklärung und Entschädigung fordern | glaub+4;staat-0.4;vertrauen+0.5 | Ein Fonds zahlt nach vier Monaten aus.
+> Untersuchungsausschuss unterstützen | bek+3;koal-2;reg-1 | Protokolle, Zeugen, lange Nächte.
+> Strukturreform vorschlagen ?fachwissen 58 | glaub+4;ind:VERWALTUNG+0.4 | Zum ersten Mal reden Fachleute über Lösungen. || glaub-1 | Dein Vorschlag war schon einmal gescheitert.
+@ staat_stromausfall | krise | 0.7 | 900 | rolle>=3 ind:ENERGIE<58 #news #bild:strom
+Engpass im Stromnetz
+Eine windstille, eiskalte Woche bringt das Netz an seine Grenzen.
+> Betriebe zu Lastverschiebung bewegen ?verhandlung 56 | glaub+4;ind:ENERGIE+0.3 | Zwei Dutzend Werke verlagern ihre Schichten. || ind:ENERGIE-0.3;str+4 | Die Appelle verhallen.
+> Reservekraftwerke anfahren | ind:KLIMA-0.2;ind:ENERGIE+0.3;staat-0.3 | Teuer und schmutzig, aber es bleibt hell.
+> Offen kommunizieren | vertrauen+0.4;glaub+2 | Viele schalten freiwillig etwas ab.

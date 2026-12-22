@@ -1,0 +1,12 @@
+# realeVorlage|id|Kürzel|Name|Farbe
+cdu|bvp|BVP|Bürgerliche Volkspartei|34425A
+csu|avu|AVU|Alpenländische Volksunion|2F7FB0
+spd|sda|SDA|Soziale Arbeitspartei|C23B2E
+gru|oek|ÖKO|Ökologischer Aufbruch|4C8F3A
+fdp|lfd|LFD|Liberales Forum|BF9B12
+afd|nsf|DNF|Nationale Sammlung|2D93B8
+lin|slb|SLB|Solidarischer Bund|A21C62
+bsw|vfg|VFG|Vernunft und Gemeinwohl|7D3B60
+fw|kwg|KWG|Kommunale Wählergemeinschaft|D9822B
+ssw|nfw|NFW|Nordfriesischer Wahlverband|2A559A
+son|son|Sonstige|Sonstige Parteien und Wählergruppen|8A93A3

@@ -1,0 +1,287 @@
+# Privatleben, Beruf, Freundschaft, Partnerschaft, Familie
+@ priv_nachbar | alltag | 1.0 | 420 |
+Post für die Nachbarin
+Zum vierten Mal in dieser Woche nimmst du Pakete an. Heute steht die Nachbarin mit Kuchen vor der Tür.
+> Hereinbitten | zuf+4;netz+1;en-2 | Sie kennt das ganze Viertel und die besten Geschichten.
+> Danke sagen, weiterarbeiten | zuf+1 | Der Kuchen reicht für zwei Tage.
+@ priv_umzug | freunde | 1.0 | 520 |
+Umzugshilfe
+{nvor} zieht am Samstag um. Vierter Stock, kein Aufzug.
+> Mithelfen | en-20;rel+10;vert+6;zuf+3 | Rücken kaputt, Freundschaft gestärkt.
+> Transporter bezahlen | geld-90;rel+6 | Ein praktischer Beitrag.
+> Absagen | rel-6 | {nvor} schafft es auch ohne dich.
+@ priv_geburtstag | freunde | 1.1 | 330 |
+Runder Geburtstag
+{nvor} feiert groß. Am selben Abend tagt der Ortsverband.
+> Zur Feier | rel+10;zuf+5;ans-1;en-6 | Du bist der Überraschungsgast des Abends.
+> Erst Sitzung, dann Feier | rel+4;ans+1;en-14 | Um Mitternacht schneidest du das letzte Stück Torte an.
+> Zur Sitzung | rel-7;ans+1 | Du schickst eine Nachricht. {nvor} antwortet mit einem Daumen.
+@ priv_kredit | freunde | 0.8 | 800 | konto>1500
+Kannst du mir etwas leihen?
+{nvor} braucht 800 Euro für eine Reparatur und ist sichtlich verlegen.
+> Leihen | geld-800;rel+8;vert+8;kette:kredit_zurueck@120 | {nvor} schreibt dir sofort einen Schuldschein.
+> 300 Euro schenken | geld-300;rel+7 | „Das vergesse ich dir nie.“
+> Freundlich ablehnen | rel-4 | Es bleibt eine kurze Stille.
+@ kredit_zurueck | freunde | 0 | 0 |
+Geld zurück
+{nvor} steht mit einem Umschlag und einer Flasche Saft vom eigenen Baum vor der Tür.
+> Annehmen | geld+800;rel+4;vert+6 | Abgemacht ist abgemacht.
+> Die Hälfte erlassen | geld+400;rel+9;zuf+3 | Der Saft schmeckt hervorragend.
+@ priv_politikstreit | freunde | 1.0 | 460 | partei
+Streit am Küchentisch
+{nvor} hält deine Partei für einen Irrweg und sagt das vor allen.
+> Nachfragen statt kontern | rel+4;resp+4;xp:empathie+5 | Ihr redet bis zwei Uhr und bleibt Freunde.
+> Dagegenhalten ?rhetorik 48 | resp+5;xp:rhetorik+5 | {nvor} gibt in einem Punkt nach. || rel-6;str+3 | Der Abend endet früh.
+> Thema wechseln | rel+1 | Der Nachtisch rettet die Stimmung.
+@ priv_hobbyclub | alltag | 0.9 | 520 |
+Probetraining
+Eine Gruppe trifft sich jeden Donnerstag für {hobby}. Jemand hat dich angemeldet.
+> Regelmäßig hingehen | zuf+6;ges+2;str-5;netz+1 | Ein fester Abend ohne Tagesordnung.
+> Einmal ausprobieren | zuf+3;str-2 | Schön war es.
+> Keine Zeit | str+1 | Vielleicht im Frühjahr.
+@ priv_auto | alltag | 0.8 | 700 | auto
+Ein Geräusch im Motor
+Das Auto klingt wie eine Kaffeemühle.
+> Werkstatt | geld-620;str+1 | Zahnriemen, Glück gehabt.
+> Selbst reparieren ?organisation 55 | geld-90;zuf+4 | Mit Anleitung und Nachbar geschafft. || geld-900;str+5 | Jetzt klingt es wie zwei Kaffeemühlen.
+> Verschieben | str+2;kette:auto_panne@35 | Du drehst das Radio lauter.
+@ auto_panne | alltag | 0 | 0 | auto #bild:autobahn
+Liegengeblieben
+Kurz vor einem wichtigen Termin rollst du auf den Standstreifen.
+> Pannendienst und Taxi | geld-1150;str+4 | Mit einer halben Stunde Verspätung kommst du an.
+> Absagen und durchatmen | geld-950;ans-1;str+1 | Die Leitplanke hat eine schöne Aussicht.
+@ priv_rohrbruch | alltag | 0.8 | 800 |
+Wasser in der Wohnung
+Ein Rohrbruch über dir. Der Flur steht unter Wasser.
+> Nachbarn zusammentrommeln | en-10;netz+2;zuf+1 | Sechs Menschen, vier Eimer, eine neue Hausgemeinschaft.
+> Notdienst rufen | geld-280;str+3 | In zwei Stunden ist alles trocken.
+@ priv_schlaflos | alltag | 1.1 | 200 | stress>55
+Drei Uhr nachts
+Du liegst wach und schreibst in Gedanken Mails.
+> Aufstehen, Tee, Notizen | str-6;en-4 | Auf Papier sieht vieles kleiner aus.
+> Morgen freinehmen | str-10;en+10;ans-0.5 | Der Vormittag gehört dir.
+> Weiter grübeln | str+4;en-8 | Um sechs klingelt der Wecker.
+@ priv_warnsignal | krise | 1.0 | 420 | stress>74
+Der Körper meldet sich
+Herzklopfen, Schwindel, zittrige Hände. Die Ärztin sagt: Es ist kein Notfall, aber ein Warnsignal.
+> Eine Woche Pause | str-28;ges+6;ans-1;part+6;kind+5 | Die Welt dreht sich ohne dich weiter. Das ist die gute Nachricht.
+> Termine halbieren | str-14;ges+3 | Du lernst ein neues Wort: Nein.
+> Weitermachen | ges-10;str+3;kette:priv_zusammenbruch@50 | Zwei Schmerztabletten und los.
+@ priv_zusammenbruch | krise | 0 | 0 | stress>55
+Zusammenbruch
+Mitten im Gespräch wird dir schwarz vor Augen. Du wachst in der Klinik auf.
+> Hilfe annehmen | str-35;ges+4;ans-2;part+8;zuf-3 | Zwei Wochen Klinik, viele ehrliche Gespräche.
+> Öffentlich darüber sprechen | str-25;glaub+6;bek+3 | Hunderte schreiben dir, dass es ihnen genauso ging.
+@ priv_fitness | alltag | 0.8 | 500 | gesundheit<72
+Treppe statt Aufzug
+Nach zwei Etagen brauchst du eine Pause. Früher war das anders.
+> Laufgruppe beitreten | ges+7;en-6;str-5;netz+1 | Jeden Dienstag um sieben. Es wird leichter.
+> Ernährung umstellen | ges+4;geld-60 | Weniger Fraktionskekse.
+> Aufzug nehmen | ges-1 | Dritter Stock, Ding.
+@ priv_erbschaft | familie | 0.4 | 3000 | alter>30
+Post vom Nachlassgericht
+Eine Großtante, die du kaum kanntest, hat dir etwas hinterlassen: 6.500 Euro und eine Kiste Briefe.
+> Briefe lesen | geld+6500;zuf+4;xp:empathie+4 | Sie war 1949 Stadträtin.
+> Einen Teil spenden | geld+4500;glaub+2;zuf+4 | Der Hospizverein schreibt einen langen Dankesbrief.
+@ priv_haustier | alltag | 0.6 | 2500 |
+Der Hund vom Tierheim
+Beim Besuch im Tierheim schaut dich ein älterer Mischling an.
+> Mitnehmen | geld-420;zuf+9;ges+3;str-4;part+2 | Er heißt jetzt Referent und schläft unter dem Schreibtisch.
+> Pate werden | geld-60;zuf+3 | Sonntags geht ihr spazieren.
+> Vernünftig bleiben | zuf-2 | Er schaut dir nach.
+@ priv_fotokiste | familie | 0.9 | 900 |
+Eine Kiste voller Fotos
+{nvor} bringt alte Bilder mit. Auf einem trägst du eine viel zu große Krawatte.
+> Den Abend damit verbringen | rel+8;zuf+5;str-4 | Geschichten, die du noch nie gehört hast.
+> Bilder einscannen | rel+5;en-4 | Jetzt hat sie die ganze Familie.
+@ fam_pflege | familie | 0.9 | 1200 | alter>34
+Sorge um {nvor}
+{nvor} ist gestürzt und braucht für einige Wochen Hilfe.
+> Selbst einspringen | en-16;str+6;rel+14;vert+10;ans-1 | Anstrengende Wochen, die euch näherbringen.
+> Pflegedienst organisieren | geld-700;rel+7;str+2 | Gute Leute, klare Absprachen.
+> Geschwister bitten | rel-3;str+1 | Es klappt, aber es bleibt etwas offen.
+@ fam_feier | familie | 1.0 | 330 | monat=12-12
+Weihnachten in der Familie
+Alle kommen, und alle haben eine Meinung zu deiner Politik.
+> Politikfreie Zone ausrufen | zuf+6;rel+6;str-8 | Es hält bis zum Dessert.
+> Diskutieren | xp:rhetorik+4;rel-1;zuf+2 | Onkel Heinz ist unbelehrbar, aber charmant.
+> Arbeiten | rel-10;zuf-6;part-6;kind-6 | Das leere Büro ist sehr still.
+@ fam_stolz | familie | 0.9 | 900 | rolle>=2
+Ausgeschnitten
+Bei {nvor} hängt ein Zeitungsartikel über dich am Kühlschrank.
+> Gerührt sein | rel+7;zuf+6 | Ihr macht ein Foto davon.
+> Abwinken | rel+2;zuf+2 | „Der Magnet hält auch was anderes.“
+@ fam_rat | familie | 0.8 | 700 | stress>40
+Klare Worte
+{nvor} sagt: „Du bist da, aber du bist nicht da.“
+> Handy weglegen | rel+8;str-6;zuf+3 | Es gibt Eintopf und zum ersten Mal seit Wochen Ruhe.
+> Erklären, was los ist | rel+4;vert+5 | Verstehen heißt nicht gutheißen, aber es hilft.
+> Auf später verschieben | rel-6 | Später ist ein dehnbares Wort.
+@ beruf_chef | beruf | 1.0 | 520 | job partei
+Politik am Arbeitsplatz
+Deine Vorgesetzte bittet dich, dein Engagement „nicht so sichtbar“ zu machen.
+> Rechte freundlich benennen | glaub+3;str+2 | Sie wusste das nicht und entschuldigt sich.
+> Kompromiss suchen | rel+3;str+1 | Keine Flugblätter in der Teeküche.
+> Stunden reduzieren | geld-250;str-6 | Weniger Geld, mehr Luft.
+@ beruf_befoerderung | beruf | 0.8 | 1100 | job
+Eine Beförderung
+Mehr Verantwortung, 6 Prozent mehr Gehalt, weniger freie Abende.
+> Annehmen | geld+900;str+7;xp:fuehrung+8 | Neues Türschild.
+> Ablehnen | str-3;glaub+1 | {nvor} bekommt die Stelle und lädt dich zum Essen ein.
+@ beruf_kollege | beruf | 1.0 | 480 | job
+Ausfall im Team
+{nvor} ist krank. Jemand muss die Schicht übernehmen.
+> Einspringen | en-14;rel+9;geld+120;str+3 | Das spricht sich herum.
+> Aufteilen | rel+4;en-5 | Fair für alle.
+> Nein sagen | rel-3 | Auch das muss gehen.
+@ beruf_projekt | beruf | 0.9 | 700 | job
+Das Projekt deines Lebens
+Du könntest im Beruf etwas Großes leiten, sechs Monate lang.
+> Übernehmen | geld+1800;str+10;xp:organisation+14;ans-1 | Du lernst, was Führung kostet.
+> Als Stellvertretung | geld+600;str+4;xp:organisation+7 | Ein guter Mittelweg.
+> Verzichten | str-1 | Deine Abende bleiben dir.
+@ single_party | alltag | 1.3 | 200 | single romantik #bild:cafe
+Ein Abend ohne Tagesordnung
+Freunde schleppen dich auf eine Dachterrasse. Jemand lacht über denselben schlechten Witz wie du.
+> Ansprechen | begegnung;zuf+3;en-4 | Ihr redet, bis die Musik ausgeht.
+> Bei den Freunden bleiben | zuf+4;str-4 | Auch ein guter Abend.
+@ single_zug | alltag | 1.0 | 320 | single romantik #bild:bahn
+Sitzplatzreservierung
+Im überfüllten Zug sitzt jemand auf deinem Platz und liest ausgerechnet dein Lieblingsbuch.
+> Über das Buch reden | begegnung;zuf+3 | Ihr verpasst beide euren Ausstieg.
+> Höflich stehen bleiben | glaub+0;zuf-1 | Ein Lächeln, ein Bahnhof, vorbei.
+@ single_kurs | alltag | 1.0 | 380 | single romantik
+Kochkurs für Anfänger
+Du landest an der Station mit der Person, die auch keine Zwiebeln schneiden kann.
+> Gemeinsam scheitern | begegnung;geld-55;zuf+4 | Das Risotto ist ungenießbar. Ihr bestellt Pizza.
+> Konzentriert kochen | geld-55;zuf+3 | Du kannst jetzt drei Gerichte.
+@ kenn_spaziergang | partner | 1.4 | 60 | bekanntschaft romantik #bild:park
+Eine Nachricht am Abend
+{nvor} fragt, ob du morgen eine Runde im Park drehen magst.
+> Gern | part+10;zuf+4;str-3 | Aus einer Runde werden vier.
+> Lieber am Wochenende | part+4 | Ihr findet einen Termin.
+> Gerade nicht | part-6 | „Kein Problem“, schreibt {nvor}.
+@ kenn_ehrlich | partner | 1.2 | 120 | bekanntschaft romantik naehe>30
+Was machst du eigentlich genau?
+{nvor} möchte wissen, wie viel Platz in deinem Leben neben der Politik ist.
+> Ehrlich antworten | part+9;glaub+1 | „Danke, dass du nichts schönredest.“
+> Versprechen, dass alles ruhiger wird | part+4;str+2 | Ein Satz, der dich noch einholen kann.
+> Ausweichen | part-7 | Das Gespräch bleibt freundlich und flach.
+@ kenn_freunde | partner | 1.0 | 200 | bekanntschaft romantik naehe>45
+Den Freunden vorgestellt
+{nvor} nimmt dich mit zu einem Spieleabend.
+> Mitspielen | part+9;zuf+4 | Du verlierst haushoch und gewinnst alle für dich.
+> Früh gehen | part-3;en+4 | Morgen ist ein langer Tag.
+@ par_kollision | partner | 1.5 | 150 | partner partei
+Zwei Termine, ein Abend
+{nvor} hat Karten für euer Lieblingskonzert. Gleichzeitig ist eine wichtige Parteisitzung.
+> Konzert | part+12;ans-1.5;str-6;zuf+5 | Beim zweiten Lied vergisst du die Sitzung.
+> Sitzung | part-9;ans+1 | {nvor} geht mit einer Freundin.
+> Gemeinsam nach einer Lösung suchen ?empathie 45 | part+7;ans+0.5 | Du kommst zur zweiten Hälfte. Das zählt. || part-3;str+3 | Du bist bei beidem nur halb da.
+@ par_haushalt | partner | 1.1 | 220 | partner
+Wer kauft eigentlich ein?
+{nvor} hat eine Liste gemacht. Sie ist lang und sie ist fair.
+> Aufgaben neu teilen | part+8;en-4;str+1 | Mittwochs kochst du.
+> Haushaltshilfe bezahlen | geld-240;part+5;str-2 | Gut investiertes Geld.
+> Auf die Arbeit verweisen | part-9 | Die Liste hängt noch lange am Kühlschrank.
+@ par_karriere | partner | 1.0 | 500 | partner
+{nvor} hat ein Angebot
+Eine spannende Stelle, aber mit vielen Reisen.
+> Bestärken | part+12;zuf+2 | „Danke, dass du nicht gezögert hast.“
+> Gemeinsam rechnen und planen | part+8;xp:empathie+4 | Ein Kalender mit zwei Farben.
+> Bedenken äußern | part-6 | {nvor} sagt ab und ist lange still.
+@ par_kritik | partner | 1.0 | 360 | partner rolle>=2
+Schlagzeilen beim Frühstück
+{nvor} liest einen bösen Kommentar über dich und ist wütender als du.
+> Zusammen darüber lachen | part+6;str-5 | Ihr lest ihn mit verstellten Stimmen vor.
+> Um Zurückhaltung bitten | part+1;str+1 | {nvor} löscht den Entwurf der Antwort.
+> Allein nachdenken | part-3;str+3 | Der Kaffee wird kalt.
+@ par_oeffentlich | partner | 0.9 | 700 | partner bekannt>15
+Fotografen vor der Tür
+Eine Zeitschrift möchte eine Homestory. {nvor} möchte das nicht.
+> Absagen | part+10;glaub+2 | Die Tür bleibt zu.
+> Nur ein gemeinsames Foto | bek+3;part-3 | Es ist ein schönes Foto. Trotzdem.
+> Zusagen | bek+7;part-18;glaub-2 | {nvor} spricht drei Tage kaum mit dir.
+@ par_jahreszeiten | partner | 1.0 | 300 | partner monat=5-9 #bild:ostsee
+Ein Wochenende am Meer
+Ein Freund bietet euch spontan seine Ferienwohnung an.
+> Losfahren | part+14;str-14;geld-180;zuf+7;ans-0.5 | Sand in den Schuhen, Handy im Flugmodus.
+> Nur eine Nacht | part+7;str-6;geld-90 | Kurz, aber gut.
+> Verschieben | part-5 | Die Wohnung ist nächstes Mal vergeben.
+@ par_streit | partner | 1.1 | 260 | partner stress>45
+Ein Satz zu viel
+Du bist gereizt, {nvor} auch. Ein Wort gibt das andere.
+> Entschuldigen | part+7;str-3;xp:empathie+4 | „Ich auch“, sagt {nvor}.
+> Spazieren und abkühlen | part+3;str-4 | Danach klingt alles vernünftiger.
+> Recht behalten | part-12;str+4 | Recht haben ist eine einsame Sache.
+@ par_unterstuetzung | partner | 1.0 | 320 | partner kandidat
+{nvor} hat eine Idee
+{nvor} schlägt vor, beim Infostand Waffeln zu backen.
+> Unbedingt | part+7;kampagne+3;bek+1 | Die längste Schlange der Fußgängerzone.
+> Privates trennen | part-1;glaub+1 | {nvor} zuckt mit den Schultern und backt für euch zwei.
+@ par_ueberraschung | partner | 0.9 | 420 | partner
+Überraschung
+Zu Hause brennen Kerzen. {nvor} hat gekocht, einfach so.
+> Den Abend genießen | part+9;zuf+6;str-7 | Ihr redet über alles außer Arbeit.
+> Eine Stunde, dann noch Akten | part-4;zuf+1;str+2 | Die Kerzen sind schneller heruntergebrannt als gedacht.
+@ par_krankheit | partner | 0.8 | 600 | partner
+{nvor} liegt flach
+Fieber, Husten, schlechte Laune.
+> Zu Hause bleiben und Suppe kochen | part+10;en-6;ans-0.5 | Suppe hilft immer.
+> Einkaufen und loseilen | part+2 | Medizin auf dem Nachttisch, Zettel daneben.
+> Weiter wie geplant | part-8 | Abends ist der Tee kalt.
+@ kind_ersteschritte | familie | 1.4 | 900 | kleinkind
+Erste Schritte
+{kind} lässt das Tischbein los, genau als dein Telefon klingelt.
+> Nicht rangehen | kind+10;zuf+8;str-4 | Drei Schritte, ein Plumps, großer Jubel.
+> Kurz rangehen | kind-5;ans+0.5;zuf-4 | Du siehst es später auf Video.
+@ kind_theater | familie | 1.2 | 420 | schulkind
+Schulaufführung
+{kind} spielt einen Baum mit zwei Sätzen. Um dieselbe Zeit tagt der Ausschuss.
+> In der ersten Reihe sitzen | kind+12;part+5;ans-1;zuf+6 | „Ich bin die alte Eiche.“ Tosender Beifall.
+> Vertretung schicken und zur zweiten Hälfte kommen | kind+4;en-5 | Der Baum entdeckt dich und winkt.
+> Zum Ausschuss | kind-10;part-4 | Der Baum hat vergeblich gesucht.
+@ kind_frage | familie | 1.0 | 500 | schulkind
+Warum mögen dich manche nicht?
+{kind} hat in der Schule einen Spruch über dich gehört.
+> Ruhig erklären | kind+7;xp:empathie+5 | „Also wie beim Fußball?“ – „Ein bisschen.“
+> Mit der Lehrkraft sprechen | kind+4;str+2 | Ein gutes Gespräch, ein Projekt über Streitkultur.
+@ kind_krank | familie | 1.0 | 420 | kleinkind
+38,9 Grad
+{kind} ist krank, die Kita ruft an.
+> Sofort hinfahren | kind+8;en-8;ans-0.5;part+4 | Wadenwickel und Hörspiele.
+> {partner} bitten | part-4;kind+1 | {partner} seufzt und fährt los.
+> Großeltern fragen | kind+2 | Omas Zwieback wirkt Wunder.
+@ alt_klassentreffen | alltag | 0.7 | 2500 | alter>28
+Klassentreffen
+Die Einladung liegt seit Wochen da. Wer bist du geworden?
+> Hingehen | zuf+5;netz+3;en-6 | Der schlimmste Rüpel ist jetzt Hebamme.
+> Absagen | zuf-1 | Du schaust dir später die Fotos an.
+@ alt_lernen | alltag | 0.8 | 700 |
+Ein Sprachkurs im Angebot
+Zwölf Abende, kleine Gruppe, gute Lehrerin.
+> Anmelden | geld-190;xp:verhandlung+8;zuf+4;str+2 | Du bestellst im Urlaub fehlerfrei Kaffee.
+> App herunterladen | xp:verhandlung+2 | Elf Tage in Folge, dann nie wieder.
+> Kein Bedarf | str-1 | Auch gut.
+@ alt_blutspende | alltag | 0.7 | 500 | gesundheit>60
+Blutspende
+Der Bus steht vor dem Rathaus.
+> Spenden | glaub+1;zuf+3;en-6 | Ein halber Liter, zwei Käsebrote.
+> Andere mitbringen | netz+2;glaub+2;en-8 | Fünf neue Spender.
+> Weitergehen | en+0 | Nächstes Mal.
+@ alt_trauer | freunde | 0.6 | 1500 | alter>40
+Eine traurige Nachricht
+Eine gemeinsame Freundin ist gestorben. {nvor} ruft an und sagt lange nichts.
+> Sofort hinfahren | rel+14;vert+12;en-10;zuf-4 | Ihr sitzt nebeneinander. Das genügt.
+> Lange telefonieren | rel+8;zuf-3 | Manchmal hilft eine vertraute Stimme.
+@ alt_ausstellung | alltag | 0.7 | 600 | stadt
+Freier Sonntag
+Im Museum läuft eine Ausstellung über die Anfänge der Demokratie.
+> Allein hingehen | zuf+4;str-6;geld-14 | Eine Wahlurne von 1919 berührt dich mehr als erwartet.
+> {nvor} mitnehmen | rel+6;zuf+4;geld-28 | Danach Pommes am Fluss.
+> Ausschlafen | en+14;str-4 | Ein guter Plan.
+@ alt_sabbat | alltag | 0.6 | 1800 | konto>12000 politik
+Zeit für einen Tapetenwechsel
+Eine Freundin schwärmt von zwei Wochen Wandern ohne Netz.
+> Buchen | geld-1600;str-25;zuf+10;ges+4;part+6 | Blasen an den Füßen, Ruhe im Kopf.
+> Irgendwann | str+1 | Der Prospekt liegt unter den Akten.

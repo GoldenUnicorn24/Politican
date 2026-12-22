@@ -1,0 +1,335 @@
+# Format: docs/INHALTE.md
+@ ort_streit_radweg | kommune | 1.2 | 500 | partei rolle<=3 #bild:marktplatz
+Streit um den Radweg
+In {ort} soll ein Parkstreifen einem Radweg weichen. Die Ladeninhaber protestieren, der Radclub jubelt. {ort} schaut auf euren Ortsverband.
+> Radweg unterstützen | ans+1;bek+1;thema:infrastruktur+1;umf+0.5 | Du stellst dich hinter den Umbau und erklärst ihn an drei Abenden geduldig.
+> Kompromiss mit Lieferzonen vorschlagen ?verhandlung 45 | ans+2;netz+1;xp:verhandlung+4 | Beide Seiten nehmen den Vorschlag an. || str+3;xp:verhandlung+6 | Beide Seiten finden den Vorschlag halbgar.
+> Parkplätze erhalten | bek+1;umf+0.5;thema:infrastruktur+1 | Die Ladeninhaber danken dir, der Radclub nicht.
+@ ort_saal | partei | 1.0 | 420 | partei rolle<=2 #bild:rathaus
+Kein Raum für das Treffen
+Der Wirt sagt den Saal für die Ortsversammlung kurzfristig ab. {name} ruft dich an: Hast du eine Idee?
+> Im Vereinsheim fragen ?organisation 40 | ans+2;netz+1;rel+4 | Zwei Anrufe später steht der neue Ort. || str+3;ans-1 | Das Vereinsheim ist belegt, das Treffen fällt aus.
+> Bei dir zu Hause | ans+2;str+3;rel+5;en-6 | Zwölf Leute, neun Stühle, gute Stimmung.
+> Online durchführen | ans+0;xp:medien+3 | Technisch holprig, aber alle kommen zu Wort.
+@ ort_neumitglied | partei | 1.0 | 300 | partei
+Ein neues Gesicht
+Eine junge Frau kommt zum ersten Mal und stellt viele kritische Fragen. {name} verdreht die Augen.
+> Ihr Zeit nehmen | netz+1;ans+1;xp:empathie+4;mitglieder+1 | Sie tritt noch am selben Abend ein.
+> Sie um einen Beitrag bitten | ans+1;mitglieder+1;xp:fuehrung+4 | Beim nächsten Treffen hält sie den besten Vortrag seit Monaten.
+> Weiter in der Tagesordnung | ans-1 | Sie kommt nicht wieder.
+@ partei_fluegel | partei | 1.1 | 380 | etabliert rolle>=1
+Flügelstreit
+Zwei Lager in {partei} streiten offen über {feld}. {name} will wissen, auf welcher Seite du stehst.
+> Klar Position beziehen | ans+2;riv+8;xp:rhetorik+4;treue+2 | Die einen nicken, die anderen merken sich das.
+> Vermitteln ?verhandlung 52 | ans+3;netz+2;rel+4 | Ihr findet eine Formel, mit der alle leben können. || str+4;ans-1 | Am Ende sind beide Lager unzufrieden mit dir.
+> Heraushalten | glaub-1 | Niemand ist dir böse, niemand erinnert sich an dich.
+@ partei_kasse | partei | 0.9 | 500 | vorstand #bild:kongress
+Lücke in der Parteikasse
+Bei der Prüfung fehlen Belege über 380 Euro. {name} schlägt vor, das still auszugleichen.
+> Offen in der Versammlung ansprechen | glaub+4;ans+1;rel-4;str+3 | Unangenehm, aber sauber. Die Belege tauchen später auf.
+> Belege nachfordern | glaub+1;rel-1 | Nach zwei Wochen sind sie da.
+> Den Betrag selbst auslegen | geld-380;glaub-2;kette:kasse_folge@60 | Die Sache scheint erledigt.
+@ kasse_folge | krise | 0 | 0 | partei #news
+Rückfrage zur Kasse
+Die Rechnungsprüfung hat bemerkt, dass jemand privat Geld eingezahlt hat. Ein Lokalreporter fragt nach.
+> Alles offenlegen | glaub+2;ans-1;str+4 | Du erklärst den Ablauf. Der Artikel bleibt klein.
+> Auf den Vorstand verweisen | glaub-4;ans-2;bek+1 | Die Überschrift lautet: Niemand will es gewesen sein.
+@ partei_plakat | partei | 0.8 | 420 | partei #bild:marktplatz
+Beschmierte Plakate
+Über Nacht wurden Plakate von {partei} und einer Konkurrenzpartei zerstört.
+> Gemeinsam mit der anderen Partei aufräumen | glaub+3;bek+1;netz+1 | Das Foto mit zwei Leitern und zwei Parteifarben macht die Runde.
+> Anzeige erstatten | str+1;ans+1 | Die Polizei nimmt den Vorgang auf.
+> Neue Plakate drucken | kasse-300;umf+0.3 | Zwei Tage später hängt alles wieder.
+@ partei_antrag | partei | 1.0 | 360 | partei
+Dein Name unter einem Antrag
+{name} bittet dich, einen Antrag zu {feld} mitzuzeichnen. Ganz überzeugt bist du nicht.
+> Unterschreiben | rel+6;ans+1;glaub-1;thema:bildung+1 | Der Antrag geht knapp durch.
+> Änderungen aushandeln ?fachwissen 48 | ans+3;rel+3;xp:fachwissen+5 | Dein Absatz rettet den Antrag. || rel-2;str+2 | Ihr redet aneinander vorbei.
+> Ablehnen | glaub+2;rel-5 | Ehrlich, aber der Abend ist gelaufen.
+@ partei_mentor | partei | 0.9 | 900 | partei rolle<=3
+Ein erfahrener Rat
+{name} ist seit Jahrzehnten dabei und bietet an, dich bei den ersten Schritten zu begleiten.
+> Dankbar annehmen | netz+3;xp:strategie+8;rel+8;vert+6 | Ab jetzt hast du jemanden, der ans Telefon geht.
+> Auf Augenhöhe zusammenarbeiten | netz+2;resp+6;xp:fuehrung+5 | Ihr lernt voneinander.
+> Lieber unabhängig bleiben | glaub+1;rel-3 | Das wird respektiert.
+@ partei_intrige | partei | 0.8 | 600 | partei rolle>=2
+Gerüchte im Kreisverband
+Jemand verbreitet, du wolltest nur Karriere machen. {name} warnt dich.
+> Offen ansprechen ?rhetorik 50 | ans+3;glaub+2 | Der Applaus ist deutlich lauter als das Getuschel. || ans-2;str+5 | Es wirkt, als hättest du etwas zu verbergen.
+> Einzelgespräche führen | netz+1;en-8;ans+1;str+2 | Mühsam, aber wirksam.
+> Ignorieren | ans-1;str+3 | Das Gerücht verliert langsam an Fahrt.
+@ partei_jugend | partei | 0.8 | 500 | partei
+Die Jungen machen Druck
+Die Nachwuchsorganisation fordert mehr Plätze auf aussichtsreichen Listen.
+> Unterstützen | ans+1;netz+2;xp:fuehrung+3 | Du gewinnst Verbündete mit Zukunft.
+> Paten für Kandidaturen vorschlagen | ans+2;xp:organisation+4 | Ein Vorschlag, der bleibt.
+> Auf Erfahrung pochen | ans+1;netz-1 | Die Älteren nicken zufrieden.
+@ partei_wechselwerber | partei | 0.6 | 900 | partei rolle>=2 bekannt>8
+Ein Angebot von der Konkurrenz
+Bei einem Kaffee deutet jemand aus einer anderen Partei an, dass man dich dort gern sähe.
+> Freundlich ablehnen | glaub+2;netz+1;treue+3 | Ihr bleibt in Kontakt.
+> Das Gespräch öffentlich machen | bek+2;glaub-1;treue+4;netz-1 | Schlagzeile für einen Tag, verbrannte Brücke für länger.
+> Bedenkzeit erbitten | kette:wechsel_leck@12;str+3 | Du sagst nichts zu und nichts ab.
+@ wechsel_leck | krise | 0 | 0 | partei #news
+Wechselgerüchte
+PULS berichtet über Gespräche mit der Konkurrenz. Deine Leute wollen Klarheit.
+> Klares Bekenntnis zu {partei} | glaub+1;treue+5;ans-1;bek+2 | Es bleibt ein kleiner Kratzer.
+> Dementieren ?medien 55 | bek+2;ans+0 | Die Meldung verschwindet nach zwei Tagen. || glaub-6;ans-4;bek+2 | Ein Foto beweist das Gegenteil.
+@ parteitag_rede | partei | 1.0 | 420 | partei rolle>=2 #bild:kongress
+Drei Minuten auf dem Parteitag
+Die Redeliste ist lang, aber plötzlich wird dein Name aufgerufen.
+> Frei sprechen ?rhetorik 55 | ans+5;bek+3;xp:rhetorik+8 | Der Saal steht. {name} klopft dir auf die Schulter. || ans-1;str+5;xp:rhetorik+8 | Nach einer Minute verlierst du den Faden.
+> Vorbereiteten Text lesen | ans+2;xp:rhetorik+4 | Solide und auf den Punkt.
+> Verzichten | str-1 | Du klatschst für andere.
+@ partei_leitantrag | partei | 0.8 | 600 | partei rolle>=3 #bild:kongress
+Änderung am Leitantrag
+Der Vorstand will eine Formulierung zu {feld} streichen, die dir wichtig ist.
+> Kampfabstimmung wagen ?strategie 55 | ans+5;bek+2;riv+6 | 53 Prozent stimmen dir zu. || ans-3;riv+8;treue-3 | Du verlierst deutlich.
+> Hinter den Kulissen verhandeln | ans+2;netz+1;en-8 | Ein halber Satz bleibt stehen. Immerhin.
+> Mittragen | treue+4;glaub-1 | Geschlossenheit hat ihren Preis.
+@ partei_austrittswelle | partei | 0.6 | 700 | vorstand etabliert
+Mitglieder treten aus
+Nach einer umstrittenen Entscheidung der Bundespartei liegen mehrere Austritte auf dem Tisch.
+> Jedes Mitglied anrufen | en-12;ans+2;mitglieder+3;xp:empathie+6 | Drei bleiben, weil jemand zugehört hat.
+> Offenen Brief an die Spitze schreiben | bek+3;ans+1;treue-6;glaub+2 | Der Brief wird bundesweit zitiert.
+> Abwarten | mitglieder-6;ans-1 | Es wird ruhiger, auch bei euren Treffen.
+@ eigene_programm | partei | 1.3 | 260 | eigene #bild:sitzung
+Wofür stehen wir?
+Zwei Gründungsmitglieder streiten, ob eure Partei sich auf ein Thema konzentrieren soll.
+> Ein klares Kernthema | umf+1;mitglieder+4;xp:strategie+5 | Plötzlich kann jeder in einem Satz erklären, wer ihr seid.
+> Breites Programm | xp:fachwissen+6;ans+1 | Mehr Arbeit, mehr Anknüpfungspunkte.
+> Mitglieder abstimmen lassen | ans+2;mitglieder+2;glaub+1 | Die Beteiligung überrascht euch.
+@ eigene_presse | medien | 1.2 | 300 | eigene #bild:zeitung
+Kleine Partei, große Fragen
+{name} fragt, warum das Land noch eine Partei braucht.
+> Mit einer Geschichte antworten ?medien 48 | bek+4;mitglieder+10;umf+1 | Das Porträt wird tausendfach geteilt. || bek+2;glaub-1 | Der Artikel klingt spöttisch.
+> Mit Zahlen und Programm | glaub+2;bek+1;xp:fachwissen+4 | Trocken, aber seriös.
+@ eigene_unterwanderung | partei | 0.9 | 700 | eigene mitglieder>60
+Wer tritt da ein?
+Ein ganzer Freundeskreis mit fragwürdigen Ansichten beantragt die Mitgliedschaft.
+> Anträge ablehnen | glaub+3;str+2 | Eine klare Grenze. Es gibt böse Mails.
+> Gespräche mit jedem führen | en-10;glaub+2;xp:empathie+4;mitglieder+3 | Einige sind harmlos, andere ziehen zurück.
+> Alle aufnehmen | mitglieder+18;kette:eigene_skandal@75;glaub-2 | Die Mitgliederzahl macht einen Sprung.
+@ eigene_skandal | krise | 0 | 0 | eigene #news #bild:zeitung
+Hetze im Chat
+Screenshots aus einer internen Gruppe zeigen menschenfeindliche Sprüche neuer Mitglieder.
+> Sofort ausschließen und Fehler eingestehen | glaub+2;mitglieder-20;umf-1;str+6 | Schmerzhaft, aber eure Haltung ist klar.
+> Interne Prüfung ankündigen | glaub-4;umf-2;str+4 | Die Fragen reißen nicht ab.
+> Als Einzelfälle abtun | glaub-9;umf-4;mitglieder-30 | Gründungsmitglieder treten aus.
+@ eigene_buero | partei | 1.0 | 600 | eigene kasse>6000 #bild:altbau
+Ein eigenes Büro
+Ein Ladenlokal mit Schaufenster wird frei, günstig für zwei Jahre.
+> Mieten | kasse-3200;mitglieder+8;bek+1;umf+0.5 | Der erste Besucher will eigentlich ein Paket abgeben und bleibt eine Stunde.
+> Mit einem Verein teilen | kasse-1500;netz+2;mitglieder+4 | Dienstags Nähkurs, donnerstags Politik.
+> Geld sparen | kasse+0 | Das Wohnzimmer reicht vorerst.
+@ eigene_spende | partei | 1.0 | 500 | eigene
+Großspende mit Erwartungen
+Ein Unternehmer bietet 15.000 Euro. Er hätte gern ein Gespräch über eure Haltung zu {feld}.
+> Annehmen und veröffentlichen | kasse+15000;glaub-1;kette:spende_folge@50 | Alles steht transparent auf der Website.
+> Nur ohne Gespräch annehmen | kasse+4000;glaub+3 | Er spendet weniger, aber mit Respekt.
+> Ablehnen | glaub+4;bek+1 | Die Geschichte bringt euch zwei neue Kleinspender.
+@ spende_folge | politik | 0 | 0 | eigene
+Der Spender ruft an
+Der Unternehmer erinnert an seine Spende und bittet um eine kleine Änderung im Programm.
+> Deutlich ablehnen | glaub+4;xp:glaubwuerdigkeit+6 | Er legt auf. Du schläfst gut.
+> Spende zurückgeben | kasse-15000;glaub+7;bek+2 | Eine Schlagzeile, die euch hilft.
+> Formulierung anpassen | glaub-8;umf-1 | Es merkt fast niemand. Fast.
+@ eigene_erstwahl | partei | 1.0 | 900 | eigene marke:partei_anerkannt
+Anfrage aus einem anderen Land
+Eine Gruppe engagierter Menschen möchte dort einen Landesverband gründen.
+> Hinfahren und helfen | en-14;geld-120;mitglieder+22;xp:organisation+7 | Aus zehn Leuten in einer Küche wird ein Verband.
+> Material schicken | kasse-250;mitglieder+9 | Sie starten allein, etwas holprig.
+> Erst die Heimat festigen | ans+1 | Sie verstehen das, sind aber enttäuscht.
+@ medien_zitat | medien | 1.2 | 300 | partei bekannt>4 #bild:zeitung
+Aus dem Zusammenhang
+{name} hat deinen Satz über {feld} verkürzt. Nun kursiert er im Netz.
+> Vollständiges Zitat veröffentlichen | glaub+2;bek+1;xp:medien+4 | Wer es wissen will, liest nach.
+> Anrufen und um Korrektur bitten ?verhandlung 48 | rel+4;glaub+2 | Die Redaktion ergänzt den Text. || rel-5;str+3 | Das Gespräch wird laut.
+> Mit Humor antworten ?rhetorik 52 | bek+4;umf+0.5 | Deine Antwort erreicht mehr Menschen als das Zitat. || glaub-3;bek+2 | Der Witz zündet nicht.
+@ medien_portrait | medien | 0.9 | 700 | bekannt>12 #bild:zeitung
+Ein Porträt über dich
+{name} möchte dich eine Woche lang begleiten.
+> Zustimmen ?glaubwuerdigkeit 50 | bek+6;glaub+3 | Der Text zeigt einen Menschen, keinen Apparat. || bek+4;glaub-3 | Ausgerechnet dein schlechtester Tag steht im Mittelpunkt.
+> Nur politische Termine | bek+3 | Ein nüchternes Porträt.
+> Ablehnen | str-1 | Vielleicht später einmal.
+@ medien_talkshow | medien | 1.0 | 420 | bekannt>22 rolle>=3 #bild:studio
+Einladung in die Talkrunde
+Fünf Gäste, 75 Minuten, ein Millionenpublikum. Thema: {feld}.
+> Hingehen ?rhetorik 60 | bek+7;umf+1.5;xp:medien+8 | Dein Schlusssatz ist am Morgen überall. || bek+4;umf-1;glaub-2;xp:medien+8 | Du kommst kaum zu Wort und wirkst gereizt.
+> Fachlich vorbereitet hingehen ?fachwissen 58 | bek+5;glaub+3 | Ruhig, präzise, überzeugend. || bek+3;str+3 | Viele Zahlen, wenig Wirkung.
+> Eine Kollegin vorschlagen | netz+2;ans+1 | Sie macht das hervorragend und vergisst dir das nicht.
+@ medien_podcast | medien | 0.9 | 500 | bekannt>5
+Zwei Stunden im Podcast
+Ein beliebter Podcast lädt dich zu einem persönlichen Gespräch ein.
+> Persönlich werden | bek+3;glaub+2;part-2;xp:medien+5 | Viele schreiben dir. {partner} hätte gern vorher davon gewusst.
+> Über Politik reden | bek+2;xp:medien+4 | Ein gutes Gespräch für ein interessiertes Publikum.
+> Absagen | str-1 | Manchmal ist weniger mehr.
+@ medien_falschmeldung | medien | 0.9 | 500 | bekannt>10 #news
+Falschmeldung im Umlauf
+Ein erfundenes Zitat mit deinem Namen verbreitet sich rasch.
+> Richtigstellen mit Quellen | glaub+2;bek+2;str+2 | Faktenprüfer greifen deine Darstellung auf.
+> Rechtlich vorgehen | geld-600;glaub+1;str+4 | Es dauert, aber die Seite löscht den Beitrag.
+> Nicht reagieren | glaub-3 | Einige glauben es bis heute.
+@ medien_social | medien | 0.9 | 350 | partei
+Ein Video geht herum
+Ein Clip deiner spontanen Antwort an einem Infostand wird ungewöhnlich oft geteilt.
+> Nachlegen | bek+4;str+3;xp:medien+5 | Drei weitere Videos folgen, eins davon richtig gut.
+> Zum Mitmachen aufrufen | mitglieder+6;bek+2 | Einige melden sich tatsächlich.
+> Genießen und weiterarbeiten | bek+2 | Nächste Woche redet das Netz über etwas anderes.
+@ mandat_lobby | politik | 1.0 | 400 | mandat #bild:cafe
+Gespräch mit einem Verband
+Eine Verbandsvertreterin bringt gute Argumente und einen fertig formulierten Änderungsantrag mit.
+> Anhören, dann Gegenseite einladen | glaub+3;xp:fachwissen+5;en-5 | Mit beiden Sichtweisen wird dein Urteil sicherer.
+> Text teilweise übernehmen | netz+2;glaub-2 | Fachlich sauber, politisch angreifbar.
+> Ablehnen | glaub+1;netz-1 | Sie bedankt sich höflich.
+@ mandat_gewissen | politik | 1.0 | 500 | mdb #bild:plenarsaal
+Gewissensfrage
+Die Fraktion gibt eine Abstimmung frei. Beide Seiten bitten dich um deine Stimme.
+> Nach eigener Überzeugung | glaub+4;treue-1;ans+1 | Du begründest dein Votum persönlich. Es wird still im Saal.
+> Mit der Fraktionsspitze stimmen | treue+4;netz+1 | Man merkt sich Verlässlichkeit.
+> Enthalten | glaub-2 | Keine Seite dankt es dir.
+@ mandat_reise | politik | 0.8 | 600 | mdb #bild:diplomatie
+Delegationsreise
+Dein Ausschuss reist fünf Tage zu Gesprächen in ein Partnerland. Zu Hause steht einiges an.
+> Mitreisen | xp:fachwissen+9;netz+3;part-5;kind-4;en-10;ansehen+0.5 | Gute Gespräche, wenig Schlaf.
+> Digital teilnehmen | xp:fachwissen+4 | Die wichtigen Dinge werden in den Pausen besprochen.
+> Zu Hause bleiben | part+5;kind+4;ans-1 | Der Wahlkreis freut sich auch.
+@ mandat_buero | stab | 0.9 | 500 | stab
+Überlastung im Büro
+{name} arbeitet seit Wochen bis in die Nacht. Die Stimmung im Team kippt.
+> Aufgaben neu verteilen | xp:fuehrung+6;rel+8;en-5 | Danach läuft vieles besser.
+> Zwei freie Tage geben | rel+6;str+3 | Das Telefon klingelt trotzdem, nur bei dir.
+> Durchhalten bis zur Pause | rel-8;str+2;kette:buero_kuendigung@40 | Alle nicken, niemand lächelt.
+@ buero_kuendigung | stab | 0 | 0 | stab
+Kündigung im Team
+{name} legt dir ein Schreiben auf den Tisch: neue Stelle, ruhigere Zeiten.
+> Verabschieden und Danke sagen | rel+4;netz+1;str+4 | Ihr trennt euch im Guten.
+> Um Bleiben bitten ?empathie 58 | rel+6;xp:fuehrung+6 | Mit klaren Zusagen bleibt das Team zusammen. || str+6 | Die Entscheidung steht.
+@ rat_haushalt | kommune | 1.2 | 380 | rat #bild:rathaus
+Haushaltssitzung im Rat
+Das Freibad oder die Bibliothek: Für beide reicht das Geld in {ort} nicht.
+> Freibad retten | bek+2;umfland+0.4;ind:GESUNDHEIT+0.1 | Die Kinder malen dir ein Plakat.
+> Bibliothek retten | glaub+2;bek+1;ind:BILDUNG+0.1 | Der Lesekreis applaudiert.
+> Sponsoren suchen ?organisation 52 | bek+3;netz+3;ans+3 | Ein Förderverein rettet beides für ein Jahr. || str+5;ans-1 | Es fehlt die Zeit, der Rat kürzt bei beiden.
+@ rat_baugebiet | kommune | 1.0 | 500 | rat #bild:wohnbau
+Neues Baugebiet
+Dringend nötige Wohnungen oder die letzte große Wiese am Stadtrand.
+> Für den Bau stimmen | ind:WOHNEN+0.2;bek+1;umfland-0.2;thema:umwelt+1 | Der Beschluss fällt nach fünf Stunden.
+> Nachverdichtung fordern ?fachwissen 50 | glaub+3;ind:WOHNEN+0.1;ans+2 | Dein Konzept überzeugt sogar die Verwaltung. || ans-1 | Die Zahlen halten der Prüfung nicht stand.
+> Wiese schützen | umfland+0.2;thema:umwelt+1 | Die Initiative feiert, die Wohnungssuchenden nicht.
+@ rat_fraktion | kommune | 0.9 | 500 | rat
+Mehrheit hängt an dir
+Bei einer Abstimmung im Rat fehlt überraschend jemand. Deine Stimme entscheidet.
+> Mit der eigenen Fraktion | treue+3;ans+1 | Erwartbar und verlässlich.
+> Vertagung beantragen | glaub+1;xp:strategie+4 | Alle gewinnen Zeit.
+> Nach Sachlage entscheiden | glaub+3;treue-3 | Der Lokalteil widmet dir eine Spalte.
+@ bm_katastrophe | krise | 0.9 | 700 | bm #news #bild:flut
+Starkregen in {ort}
+Keller laufen voll, eine Straße ist unterspült. Die Einsatzkräfte bitten um Entscheidungen.
+> Selbst in den Krisenstab ?fuehrung 50 | glaub+6;bek+5;umfland+1.5;en-20 | Ruhig, klar, ansprechbar. Das bleibt in Erinnerung. || bek+2;glaub-3;str+8;en-20 | Widersprüchliche Anweisungen kosten Zeit.
+> Leitung den Fachleuten überlassen | glaub+3;bek+2;en-10 | Du hältst ihnen den Rücken frei.
+> Nachbarstädte um Hilfe bitten | netz+4;glaub+3;en-12 | Am Abend pumpen drei Feuerwehren.
+@ bm_investor | kommune | 0.9 | 700 | bm #bild:altbau
+Ein Investor für die Innenstadt
+Er will bauen, verlangt aber weniger Auflagen.
+> Hart verhandeln ?verhandlung 56 | glaub+3;ind:WOHNEN+0.2;bek+2 | Er stimmt einem Drittel geförderter Wohnungen zu. || bek+1;str+3 | Er baut in der Nachbarstadt.
+> Auflagen lockern | ind:WOHNEN+0.2;glaub-3;umfland-0.3 | Die Bagger rollen, die Kritik auch.
+> Absagen | glaub+1 | Die Lücke in der Fußgängerzone bleibt.
+@ mdl_schule | land | 1.0 | 500 | mdl #bild:schule
+Unterrichtsausfall
+Eltern aus {land} übergeben dir eine Liste ausgefallener Stunden.
+> Kleine Anfrage stellen | bek+2;ans+2;thema:bildung+1 | Die Zahlen des Ministeriums sind noch schlechter.
+> Schulen besuchen | en-10;glaub+3;xp:empathie+5 | Fünf Schulen in zwei Tagen verändern deinen Blick.
+> Ministerium intern ansprechen | netz+2;ind:BILDUNG+0.1 | Still, aber wirksam.
+@ mdl_untersuchung | land | 0.8 | 900 | mdl
+Untersuchungsausschuss
+Bei einem Förderprogramm verschwanden Akten. Du könntest Mitglied des Ausschusses werden.
+> Übernehmen | xp:fachwissen+12;bek+4;str+7;en-10;glaub+2 | Monate voller Akten, am Ende ein klarer Bericht.
+> Ablehnen | str-2 | Jemand anderes macht sich einen Namen.
+@ kampagne_dirty | krise | 1.3 | 260 | wk
+Angriff im Wahlkampf
+Ein Flugblatt der Gegenseite stellt eine deiner Aussagen falsch dar.
+> Sachlich richtigstellen | glaub+3;kampagne+2 | Die Lokalzeitung druckt beide Fassungen nebeneinander.
+> Zurückschlagen ?strategie 55 | umf+1;kampagne+5;riv+5 | Der Gegenangriff sitzt. || glaub-5;umf-1 | Jetzt sieht es aus, als wärt ihr beide gleich.
+> Ignorieren | kampagne-2 | Einige fragen am Infostand nach.
+@ kampagne_helfer | partei | 1.3 | 200 | wk
+Dem Team geht die Luft aus
+Nach drei Wochen Dauerregen kommen weniger Freiwillige.
+> Selbst Kaffee und Brötchen bringen | geld-60;kampagne+3;rel+5;en-6 | Am Samstag sind alle wieder da.
+> Schichten kürzen | kampagne+1;xp:organisation+4 | Weniger Stunden, bessere Laune.
+> Appell per Rundmail | kampagne-1 | Zwei Antworten, eine davon Abwesenheitsnotiz.
+@ kampagne_verein | kommune | 1.1 | 240 | wk #bild:marktplatz
+Schützenfest, Grillfest, Flohmarkt
+Drei Einladungen für denselben Samstag in {ort}.
+> Alle drei | en-20;bek+3;kampagne+4;str+4 | Du kennst jetzt sehr viele Bratwürste.
+> Das größte Fest | bek+2;kampagne+2;en-8 | Zwei Stunden, hundert Hände.
+> Den Tag mit der Familie | part+6;kind+6;zuf+4;kampagne-1 | Der Wahlkampf läuft auch einen Tag ohne dich.
+@ kampagne_debattenpanne | medien | 1.0 | 300 | wk kandidat
+Mikrofon noch an
+Ein genervter Satz nach der Diskussion war für alle zu hören.
+> Entschuldigen | glaub+2;bek+1 | Menschlich, sagen die meisten.
+> Dazu stehen ?rhetorik 58 | bek+4;umf+0.5 | Viele denken offenbar genauso. || glaub-4;bek+3 | Der Satz wird zum Aufkleber der Gegenseite.
+@ min_leak | krise | 1.0 | 450 | minister #news #bild:ministerium
+Entwurf durchgestochen
+Ein unfertiges Papier aus deinem Haus steht in der Zeitung.
+> Entwurf erklären | glaub+2;reg-0.5;str+4 | Du nimmst der Sache die Spitze.
+> Leck suchen lassen | str+5;xp:fuehrung+3;glaub-1 | Die Suche verunsichert das Haus.
+> Als Diskussionsgrundlage verkaufen ?medien 58 | bek+3;reg+0.5 | Aus der Panne wird eine Debatte. || glaub-4;reg-1.5 | Niemand nimmt dir das ab.
+@ min_beamte | politik | 1.0 | 420 | minister #bild:sitzung
+Bedenken aus dem Haus
+Deine Fachabteilung hält ein Prestigeprojekt für nicht umsetzbar.
+> Zuhören und umplanen | xp:fachwissen+7;glaub+2;koal+1 | Ein Jahr später bist du froh darüber.
+> Auf Umsetzung bestehen ?fuehrung 60 | bek+2;reg+1;ans+2 | Es geht, wenn alle ziehen. || reg-2;glaub-3;str+7 | Das Projekt stockt öffentlich.
+> Externe Beratung holen | staat-0.1;glaub-1 | Viele Folien, wenig Neues.
+@ min_koalition | politik | 1.1 | 320 | reg rolle>=4 #bild:kabinett
+Der Partner blockiert
+Ein Koalitionspartner hält deine Vorlage seit Wochen zurück.
+> Paketlösung schnüren ?verhandlung 60 | koal+4;ans+3 | Jeder bekommt etwas, niemand alles. || koal-3;str+4 | Das Paket fällt auseinander.
+> Öffentlich Druck machen | bek+3;koal-6;umf+0.5 | Die Schlagzeilen helfen dir, das Klima nicht.
+> Vorlage zurückziehen | koal+3;ans-2 | Frieden, vorerst.
+@ kanzler_richtlinie | krise | 1.1 | 420 | kanzler #news #bild:kanzleramt
+Machtwort gefragt
+Zwei Ministerien streiten öffentlich. Alle warten auf dich.
+> Richtlinienkompetenz nutzen | koal-4;reg+1.5;glaub+2;xp:fuehrung+6 | Ein Brief, zwei Sätze, Ruhe im Kabinett.
+> Beide zum Abendessen laden ?empathie 55 | koal+5;reg+0.5 | Kurz vor Mitternacht gibt es eine Lösung. || koal-3;str+5 | Das Dessert bleibt unberührt.
+> Laufen lassen | reg-2.5;koal-3 | Die Kommentare schreiben sich von selbst.
+@ kanzler_ansprache | politik | 0.9 | 700 | kanzler zustimmung<38 #bild:studio
+Eine Ansprache?
+Die Umfragen sind schlecht. Dein Team rät zu einer Fernsehansprache.
+> Fehler eingestehen ?glaubwuerdigkeit 58 | reg+4;glaub+4;bek+2 | So hat man dich noch nicht gehört. || reg-2;glaub-1 | Es klingt nach Pflichtübung.
+> Erfolge aufzählen | reg+0.5;glaub-1 | Die Quote ist hoch, die Wirkung gering.
+> Lieber Bürgergespräche | reg+1.5;en-14;glaub+2 | Vier Städte, vier ehrliche Abende.
+@ kanzler_umbildung | politik | 0.8 | 800 | kanzler
+Schwaches Glied im Kabinett
+Ein Ressort kommt nicht voran. Die Presse zählt schon die Tage.
+> Rückendeckung geben | koal+3;reg-1 | Loyalität zahlt sich manchmal später aus.
+> Klares Ziel mit Frist setzen | xp:fuehrung+6;koal-1;reg+0.5 | Drei Monate, drei Vorhaben.
+> Wechsel vorbereiten | koal-3;xp:strategie+4 | Unter Regierung kannst du das Ressort neu besetzen.
+@ opp_angebot | politik | 1.0 | 500 | opp mdb #bild:ausschuss
+Angebot der Regierung
+Für ein Vorhaben braucht die Regierung Stimmen aus der Opposition.
+> Eigene Punkte hineinverhandeln ?verhandlung 58 | ans+4;glaub+3;thema:soziales+1 | Dein Absatz steht im Gesetz. || ans-2 | Die Regierung findet andere Stimmen.
+> Ablehnen und Alternativen zeigen | umf+0.8;ans+2 | Klare Kante für die eigenen Leute.
+> Zustimmen aus Verantwortung | glaub+4;ans-1 | Ungewohntes Lob von der anderen Seite.
+@ opp_schatten | politik | 0.9 | 700 | opp rolle>=4
+Schattenkabinett
+{partei} will zeigen, dass sie bereit ist zu regieren, und fragt nach deinem Thema.
+> Zuständigkeit übernehmen | bek+4;ans+3;xp:fachwissen+6;str+3 | Ab jetzt fragen Redaktionen direkt bei dir an.
+> Jemanden vorschlagen | netz+3 | Großzügigkeit wird gesehen.
+@ politik_volksfest | politik | 0.8 | 340 | rolle>=2 monat=6-9
+Zwischen Blasmusik und Bürgerfragen
+Auf einem Fest in {land} spricht dich ein aufgebrachter Mann auf {feld} an.
+> Hinsetzen und zuhören | glaub+3;xp:empathie+5 | Nach einer Stunde seid ihr nicht einer Meinung, aber per Du.
+> Kurz und freundlich erklären ?rhetorik 48 | bek+2;umf+0.3 | Der halbe Tisch hört zu. || bek+1;str+2 | Es wird laut.
+@ politik_drohung | krise | 0.7 | 900 | bekannt>15 rolle>=2 #bild:polizei
+Drohung im Briefkasten
+Ein anonymer Brief liegt zwischen den Rechnungen. Du wirst persönlich bedroht.
+> Polizei einschalten | str+6;glaub+1;part+2 | Es wird ermittelt. Freunde begleiten dich zu Terminen.
+> Öffentlich machen | str+5;bek+3;glaub+3;vertrauen+0.3 | Kolleginnen und Kollegen aller Fraktionen stellen sich hinter dich.
+> Eine Pause einlegen | str-3;ans-1;part+4 | Ein paar ruhige Tage helfen.
+@ politik_buergerbrief | politik | 1.0 | 260 | rolle>=1
+Ein Brief von Hand
+Eine ältere Dame aus {ort} beschreibt auf vier Seiten, was sich ändern müsste.
+> Handschriftlich antworten | glaub+2;xp:empathie+4;en-3 | Sie heftet den Brief an ihren Kühlschrank.
+> Besuchen | glaub+3;bek+1;en-6 | Es gibt Streuselkuchen und drei gute Ideen.
+> Standardantwort senden | glaub-1 | Sie erkennt den Vordruck.

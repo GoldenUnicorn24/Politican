@@ -1,0 +1,63 @@
+package de.politican.sim
+
+/** Spielt ausschließlich über reguläre Befehle. Keine Zustandsmanipulation. */
+class Bot(val g: Spiel, val stil: String = "karriere") {
+    val s get() = g.s
+    val log = LinkedHashMap<String, Int>()
+    private fun tu(b: Befehl) = g.fuehreAus(b)
+    fun entscheidungen() {
+        for (d in s.entscheidungen.toList()) {
+            if (s.entscheidungen.none { it.id == d.id }) continue
+            when (d.art) {
+                "koalition" -> koalition(d)
+                "koalitionspartner" -> tu(Befehl.Entscheide(d.id, 0))
+                "regierungskrise" -> tu(Befehl.Entscheide(d.id, 2))
+                else -> tu(Befehl.Entscheide(d.id, 0))
+            }
+        }
+    }
+    private fun koalition(d: Entscheidung) {
+        val pl = s.parlamente.getValue(d.ref); val b = s.bildungen.firstOrNull { it.parlament == d.ref } ?: return
+        for (k in Regieren.koalitionen(s, pl).filter { b.fuehrung in it.first }.take(4)) {
+            tu(Befehl.KoalitionPartner(d.ref, k.first))
+            for (versuch in 0..3) {
+                val r = tu(Befehl.KoalitionVorlegen(d.ref)); if (r.ok) { log.merge("koalition", 1, Int::plus); return }
+                if (b.partner.isEmpty()) break
+                b.punkte.getOrNull(versuch)?.let { tu(Befehl.KoalitionPunkt(d.ref, it.feld, 0)) }
+                b.ressorts.entries.firstOrNull { it.value == b.fuehrung && it.key != "kanzleramt" }?.let { tu(Befehl.KoalitionRessort(d.ref, it.key, b.partner[versuch % b.partner.size])) }
+            }
+        }
+        tu(Befehl.Entscheide(d.id, 1))
+    }
+    fun tag() {
+        entscheidungen()
+        s.termine.filter { it.tag == s.tag && it.status == "offen" }.forEach { tu(Befehl.TerminAntwort(it.id, true)) }
+        val i = s.ich
+        if (s.tag % 7 == 0) {
+            if (stil == "karriere") {
+                for (t in listOf(AmtTyp.PARTEIVORSITZ, AmtTyp.BUNDESVORSTAND, AmtTyp.LANDESVORSITZ, AmtTyp.LANDESVORSTAND, AmtTyp.KREISVORSITZ, AmtTyp.ORTSVORSTAND)) if (Parteiwesen.kannBewerben(s, t) == null && !(t == AmtTyp.PARTEIVORSITZ && i.ansehen < 60)) { tu(Befehl.BewerbeAmt(t)); break }
+                for (w in s.wahltermine.toList()) if (w.art in (if (s.hat(AmtTyp.MDB)) setOf("BT") else setOf("KO", "LT", "BT")) && Wahlen.kannKandidieren(s, w) == null && !(w.art == "LT" && s.hat(AmtTyp.MDB)) && s.kandidaturen.none { it.status in setOf("angemeldet", "aufgestellt") && !it.art.startsWith("P") }) { tu(Befehl.Kandidiere(w.id)); break }
+                if (s.parlamente.getValue("BT").naechste - s.tag in 40..200) tu(Befehl.Kanzlerkandidatur)
+            }
+            if (s.darf(Recht.GESETZ_BUND) || s.darf(Recht.GESETZ_LAND) || s.darf(Recht.ANTRAG_KOMMUNE)) { val e = if (s.darf(Recht.GESETZ_BUND)) Ebene.BUND else if (s.darf(Recht.GESETZ_LAND)) Ebene.LAND else Ebene.KOMMUNE; Inhalt.massnahmen.filter { e in it.ebenen && s.vorlagen.none { v -> v.massnahme == it.id } }.maxByOrNull { it.naehe(s.meinePartei?.pos ?: s.spieler.pos) - it.kosten }?.let { if (tu(Befehl.BringeEin(it.id, e, 60)).ok) log.merge("vorlage", 1, Int::plus) } }
+        }
+        val plan = buildList {
+            if (i.stress > 55) { add("ausruhen"); add("sport") }
+            if (s.meinePartei?.eigene == true) { if (s.story.marken["partei_anerkannt"] == null) add("unterlagen"); add("werben"); if (s.tag % 3 == 0) add("struktur"); if (s.tag % 4 == 0) add("unterschriften"); if (s.tag % 5 == 0) add("spenden") }
+            if (s.kandidaturen.any { it.status == "angemeldet" }) add("delegierte")
+            if (s.kampagne != null) { add("haustuer"); add("kundgebung"); add("debatte") }
+            if (s.aemterVon(ICH).any { it.typ.art == "mandat" }) { add("ausschuss"); add("rede") }
+            if (s.rangstufe() >= 5) { add("koalitionsrunde"); add("pressekonferenz") }
+            addAll(listOf("infostand", "gespraeche", "arbeitskreis", "interview", "sport"))
+        }
+        var n = 0; for (a in plan) { if (n >= 2 || i.energie < 25) break; if (tu(Befehl.Tun(a, if (a in Aktionen.MIT_LAND) (if (s.tag % 4 == 0) s.spieler.land else Waehler.laender[(s.tag / 9) % 16]) else "0")).ok) n++ }
+    }
+    fun jahre(j: Int) { val ende = s.tag + (j * 365.25).toInt(); while (s.tag < ende && !s.beendet) { tag(); entscheidungen(); g.blockiert()?.let { throw AssertionError("Sackgasse: ${it.art} ${it.titel}") }; g.tagBeenden() } }
+}
+
+object Neu {
+    fun spiel(seed: Long = 1, partei: String? = "spd", weg: String = "mitglied", ort: String = "HH-hamburgaltona", modus: Modus = Modus.HISTORISCH, ds: Int = 2024, start: Tag = tag(ds, 1, 1), eigene: ParteiEntwurf? = null, partner: PartnerEntwurf? = null, startamt: String = "", schwer: Schwierigkeit = Schwierigkeit.NORMAL, attr: Int = 50): Spiel =
+        Spiel(Start.neu(NeuesSpiel(Szenario(modus, start, ds, schwer, startamt = startamt), seed, "Mara", "Lindholm", tag(1990, 5, 4), Geschlecht.W, ort, attr = IntArray(10) { attr }, pos = Inhalt.parteien.firstOrNull { it.id == partei }?.pos ?: IntArray(14), startweg = weg, partei = partei, eigenePartei = eigene, partner = partner, interessen = listOf("Laufen"))))
+    fun entwurf() = ParteiEntwurf("Bündnis Neue Wege", "BNW", "Zuhören. Handeln.", 0xFF2A7F62, intArrayOf(5, -25, -5, -20, -20, 5, 5, 40, -30, 20, -25, -20, 10, -15), listOf(4, 7, 0), 8, Satzung(), "Hamburg")
+    fun partner() = PartnerEntwurf("Jonas", "Petersen", tag(1989, 3, 2), Geschlecht.M, "Architekt/in", listOf("herzlich"), listOf("Laufen", "Kochen"), listOf("Toleranz"), "beziehung", "Wir trafen uns im Regen am Hafen.")
+}

@@ -1,0 +1,26 @@
+Zweitstimme|Mit der Zweitstimme wählst du die Landesliste einer Partei. Sie bestimmt, wie viele Sitze die Partei im Bundestag bekommt.
+Erststimme|Mit der Erststimme wählst du eine Person im Wahlkreis. Der Sieg allein garantiert seit der Reform von 2023 keinen Sitz.
+Zweitstimmendeckung|Ein Wahlkreissieg führt nur dann zu einem Mandat, wenn der Partei in diesem Land genügend Sitze nach Zweitstimmen zustehen.
+Grundmandatsklausel|Eine Partei mit mindestens drei Wahlkreissiegen nimmt auch unter fünf Prozent an der Sitzverteilung teil.
+Fünf-Prozent-Hürde|Parteien unter fünf Prozent erhalten im Regelfall keine Sitze. Ausnahmen gelten für nationale Minderheiten und nach der Grundmandatsklausel.
+Koalition|Zusammenschluss von Parteien, die gemeinsam eine Regierung tragen und Ziele in einem Vertrag festhalten.
+Kanzlermehrheit|Mehrheit der Mitglieder des Bundestages, nicht nur der Anwesenden. Bei 630 Sitzen sind das 316 Stimmen.
+Zustimmungsgesetz|Greift ein Gesetz stark in Belange der Länder ein, muss der Bundesrat mit 35 von 69 Stimmen zustimmen.
+Einspruchsgesetz|Der Bundesrat kann Einspruch erheben. Der Bundestag kann ihn mit Kanzlermehrheit zurückweisen.
+Vermittlungsausschuss|Gremium aus Bundestag und Bundesrat, das bei Streit über ein Gesetz Kompromisse sucht.
+Vertrauensfrage|Der Bundeskanzler fragt den Bundestag, ob er noch eine Mehrheit hat (Art. 68 GG). Scheitert sie, kann der Bundespräsident den Bundestag auflösen.
+Konstruktives Misstrauensvotum|Der Bundestag kann den Kanzler nur abwählen, wenn er zugleich eine Nachfolge wählt (Art. 67 GG).
+Richtlinienkompetenz|Der Bundeskanzler bestimmt die Grundlinien der Politik. Innerhalb davon leiten Minister ihre Ressorts selbstständig.
+Schuldenbremse|Begrenzt neue Kredite des Bundes. Das Spiel nutzt 0,35 Prozent des BIP plus eine Konjunkturkomponente.
+Nettokreditaufnahme|Neue Schulden eines Jahres, mit denen die Lücke zwischen Einnahmen und Ausgaben geschlossen wird.
+Vorläufige Haushaltsführung|Ohne beschlossenen Haushalt darf der Bund nur nötige Ausgaben leisten (Art. 111 GG).
+Fraktion|Zusammenschluss von Abgeordneten einer Partei im Parlament. CDU und CSU bilden im Bundestag eine gemeinsame Fraktion.
+Delegierte|Von Mitgliedern gewählte Vertreter, die auf Parteitagen über Personal und Programm abstimmen.
+Listenplatz|Platz auf der Landesliste. Je weiter oben, desto wahrscheinlicher der Einzug ins Parlament.
+Direktkandidatur|Bewerbung um die Erststimmen in einem Wahlkreis.
+Diskontinuität|Mit dem Ende der Wahlperiode verfallen alle nicht beschlossenen Gesetzentwürfe.
+Unterstützungsunterschriften|Neue Parteien müssen Unterschriften von Wahlberechtigten sammeln, bevor sie auf dem Stimmzettel stehen.
+Bundesversammlung|Wählt den Bundespräsidenten. Sie besteht aus dem Bundestag und gleich vielen von den Ländern gewählten Mitgliedern.
+Qualifizierte Mehrheit|Im Rat der EU: mindestens 55 Prozent der Staaten mit 65 Prozent der Bevölkerung.
+Parlamentsvorbehalt|Bewaffnete Einsätze der Bundeswehr brauchen die Zustimmung des Bundestages.
+Produktionslücke|Abstand der Wirtschaft von ihrer normalen Auslastung. Negativ bedeutet Unterauslastung.
