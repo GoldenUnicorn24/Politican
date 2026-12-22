@@ -226,7 +226,11 @@ object Start {
             "PARTEIVORSITZ" -> p.partei?.let { x -> s.aemter.removeAll { it.typ == AmtTyp.PARTEIVORSITZ && it.ref == x }; s.aemter += Amt(AmtTyp.PARTEIVORSITZ, x, ICH, s.tag) }
             "KANZLER" -> { p.partei?.let { x ->
                 s.aemter.removeAll { it.typ == AmtTyp.KANZLER }; s.aemter += Amt(AmtTyp.MDB, "BT", ICH, s.tag); s.aemter += Amt(AmtTyp.KANZLER, "", ICH, s.tag)
-                val r = s.regierungen.getValue("BT"); if (x !in r.parteien) { r.parteien.clear(); r.parteien += x; r.vertrauen.clear(); r.vertrauen[x] = 70 }; Regieren.kabinettFuellen(s) } }
+                val r = s.regierungen.getValue("BT"); val pl = s.parlamente.getValue("BT"); val alt = r.parteien.toList()
+                if (x !in r.parteien) { val k = Regieren.koalitionen(s, pl).firstOrNull { x in it.first }?.first ?: fraktionsparteien(s.fraktion(x)).filter { (pl.sitze[it] ?: 0) > 0 }.ifEmpty { listOf(x) }; r.parteien.clear(); r.parteien += x; r.parteien += k.filter { it != x } }
+                else { r.parteien.remove(x); r.parteien.add(0, x) }
+                r.seit = s.tag; r.geschaeftsfuehrend = false; r.ziele.clear(); r.vertragsname = ""; r.vertrauen.clear(); r.parteien.forEach { r.vertrauen[it] = 68 }
+                s.aemter.removeAll { it.typ == AmtTyp.VIZEKANZLER || it.typ == AmtTyp.STAATSSEKRETAER || it.typ == AmtTyp.MINISTER && (s.personen[it.person]?.partei !in r.parteien || alt != r.parteien.toList()) }; Regieren.kabinettFuellen(s) } }
         }
         if (s.szenario.startamt.isNotBlank()) { ich.bekannt = 45.0; ich.ansehen = 60.0; ich.netzwerk = 45.0; ich.arbeitszeit = 0; ich.beruf = "politik" }
     }

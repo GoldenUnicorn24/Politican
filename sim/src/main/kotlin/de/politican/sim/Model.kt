@@ -90,6 +90,7 @@ class Person(
     var ressource: Int = 50, var woche: String = "",
 ) {
     val name get() = "$vor $nach"
+    val berufText get() = berufstitel(geschlecht, beruf)
     fun alter(t: Tag): Int = java.time.Period.between(geb.datum, t.datum).years
     fun merke(t: Tag, text: String, wert: Int) {
         gedaechtnis.add(0, Erinnerung(t, text, wert))

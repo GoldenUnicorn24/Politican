@@ -124,4 +124,4 @@ fun Spielstand.amtstitel(a: Amt): String {
 }
 fun landname(l: String): String = Inhalt.landtage.firstOrNull { it.land == l }?.name ?: l
 fun Spielstand.hauptamt(id: String): Amt? = aemterVon(id).maxByOrNull { it.typ.rang }
-fun Spielstand.titel(id: String): String = hauptamt(id)?.let { amtstitel(it) } ?: personen[id]?.let { p -> p.partei?.let { "Mitglied · " + (parteien[it]?.kurz ?: "") } ?: p.beruf } ?: ""
+fun Spielstand.titel(id: String): String = hauptamt(id)?.let { amtstitel(it) } ?: personen[id]?.let { p -> p.partei?.let { "Mitglied · " + (parteien[it]?.kurz ?: "") } ?: p.berufText } ?: ""

@@ -90,6 +90,7 @@ object Oekonomie {
         messen(w, s.tag)
         if (s.tag.datum.monthValue == 1) jahreswechsel(s)
         if (s.tag.datum.monthValue == 9) haushaltsverfahren(s)
+        nachholen(s)
     }
 
     private fun schock(s: Spielstand) {
@@ -113,6 +114,12 @@ object Oekonomie {
         val rahmen = kreditrahmen(s); val fehl = -e.saldo - rahmen
         if (fehl > 0) { val sum = neu.values.sum(); for (r in neu.keys) neu[r] = neu.getValue(r) * (1 - fehl / sum) } else if (fehl < -8) { val sum = neu.values.sum(); for (r in neu.keys) neu[r] = neu.getValue(r) * (1 + (-fehl - 4) * 0.7 / sum) }
         for (r in neu.keys) neu[r] = neu.getValue(r).r1(); e.nka = (-e.saldo).r1(); return e
+    }
+    /** Vorläufige Haushaltsführung endet, sobald der Bundestag den laufenden Haushalt nachträglich beschließt. */
+    private fun nachholen(s: Spielstand) {
+        val h = s.wirtschaft.haushalt; val r = s.regierungen.getValue("BT"); if (s.wirtschaft.haushaltsstatus == "beschlossen" || h.jahr != s.tag.datum.year || r.geschaeftsfuehrend || s.parlamente.getValue("BT").aufgeloest) return
+        if (s.vorlagen.any { it.haushalt?.jahr == h.jahr && !it.stufe.beendet } || s.tag - (s.story.marken["nachtrag"] ?: -999) < 120) return
+        s.story.marken["nachtrag"] = s.tag; Parlamente.einbringen(s, "haushalt", Ebene.BUND, "BT", 100, "", s.inhaber(AmtTyp.MINISTER, "finanzen")?.id ?: "", r.parteien.first(), "Bundeshaushalt ${h.jahr}", haushalt = Haushalt(h.jahr, h.ausgaben.toMutableMap(), h.zinsen, h.steuern, h.sonstige, h.nka))
     }
     private fun haushaltsverfahren(s: Spielstand) {
         if (s.parlamente.getValue("BT").aufgeloest || s.regierungen.getValue("BT").geschaeftsfuehrend) return

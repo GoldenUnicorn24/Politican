@@ -29,4 +29,22 @@ class DatenTest {
         Inhalt.massnahmen.forEach { assertTrue(Medien.bildFuer(it.ressort) in img) }
     }
     @Test fun `Gespraeche und Glossar`() { assertTrue(Inhalt.chat.sumOf { it.texte.size } >= 170); assertTrue(Inhalt.glossar.size >= 25); for (a in listOf("smalltalk", "alltag", "position", "thema", "unterstuetzung+", "unterstuetzung-nein", "treffen+", "treffen-nein", "rat", "dank", "lob", "entschuldigung", "zuneigung", "kritik", "angriff", "lage", "auftrag", "presse+", "presse-nein", "offen", "frage", "abschied")) assertTrue(a, Inhalt.chat.any { it.absicht == a && it.kreis == "*" }) }
+
+    @Test fun laendernamenGehoerenZumMutterland() {
+        for ((iso, n) in mapOf("FRA" to "Frankreich", "AUS" to "Australien", "BRA" to "Brasilien", "USA" to "USA", "GBR" to "Großbritannien", "NLD" to "Niederlande", "DNK" to "Dänemark", "ESP" to "Spanien", "NZL" to "Neuseeland", "PRT" to "Portugal", "NOR" to "Norwegen", "CHL" to "Chile", "IND" to "Indien")) assertEquals(n, Inhalt.weltNachIso.getValue(iso).name)
+        // Umriss des Mutterlands muss auf der Karte liegen, nicht nur ein Außengebiet.
+        fun breite(iso: String): Int { val x = Inhalt.karteWelt.laender.getValue(iso).flatMap { r -> r.split(' ').map { it.substringBefore(',').toInt() } }; return x.max() - x.min() }
+        assertTrue(breite("FRA") > 60); assertTrue(breite("AUS") > 300); assertTrue(breite("BRA") > 300)
+    }
+    @Test fun feiertage() {
+        assertEquals(tag(2024, 3, 31), ostern(2024)); assertEquals(tag(2025, 4, 20), ostern(2025)); assertEquals(tag(2038, 4, 25), ostern(2038))
+        assertEquals("Neujahr", tag(2024, 1, 1).feiertag()); assertEquals("Christi Himmelfahrt", tag(2024, 5, 9).feiertag()); assertFalse(tag(2024, 1, 1).arbeitstag); assertTrue(tag(2024, 1, 2).arbeitstag)
+    }
+    @Test fun zahlenformat() { assertEquals("−0,3", (-0.3).zahl()); assertEquals("0,0", (-0.01).zahl()); assertEquals("−1.250 €", (-1250.0).euro()) }
+    @Test fun sandboxKanzleramtHatPassendesKabinett() {
+        for (x in listOf("cdu", "spd", "gru", "fdp")) { val s = Neu.spiel(4, partei = x, modus = Modus.SANDBOX, startamt = "KANZLER").s; val r = s.regierungen.getValue("BT"); assertEquals(x, r.parteien.first()); assertEquals(ICH, s.kanzler()!!.id)
+            for (k in RESSORTS.keys - "kanzleramt") assertTrue("$x $k", s.inhaber(AmtTyp.MINISTER, k)!!.partei in r.parteien)
+            assertTrue(x, r.parteien.sumOf { s.parlamente.getValue("BT").sitze[it] ?: 0 } >= s.parlamente.getValue("BT").mehrheit) }
+    }
+    @Test fun vorlaeufigeHaushaltsfuehrungEndet() { val g = Neu.spiel(8); val b = Bot(g); b.jahre(1); assertEquals(g.s.tag.toString(), "beschlossen", g.s.wirtschaft.haushaltsstatus.takeIf { it == "beschlossen" } ?: g.s.vorlagen.filter { it.haushalt != null }.joinToString { "${it.haushalt!!.jahr} ${it.stufe}" }) }
 }

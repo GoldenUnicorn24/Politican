@@ -155,17 +155,31 @@ fun <T> Spielstand.waehle(l: List<T>): T = l[zufall(l.size)]
 
 fun Double.r1() = kotlin.math.round(this * 10) / 10
 fun Double.r2() = kotlin.math.round(this * 100) / 100
-fun Double.zahl(st: Int = 1): String = String.format(java.util.Locale.GERMANY, "%,.${st}f", this)
+fun Double.zahl(st: Int = 1): String = String.format(java.util.Locale.GERMANY, "%,.${st}f", this).let { if (it.startsWith("-")) (if (it.any { c -> c in '1'..'9' }) "−" else "") + it.drop(1) else it }
 fun Double.vz(st: Int = 1): String = (if (this >= 0) "+" else "−") + kotlin.math.abs(this).zahl(st)
-fun Int.punkt(): String = String.format(java.util.Locale.GERMANY, "%,d", this)
+fun Int.punkt(): String = String.format(java.util.Locale.GERMANY, "%,d", this).replace("-", "−")
 fun Double.euro(): String = if (kotlin.math.abs(this) >= 1e6) "${(this / 1e6).zahl(1)} Mio. €" else "${this.toLong().toInt().punkt()} €"
 private val MONATE = listOf("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember")
 private val WTAGE = listOf("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
+/** „Erzieher/in“ passend zur Person; bei „divers“ bleibt die neutrale Schreibweise. */
+fun berufstitel(g: Geschlecht, t: String): String = when (g) {
+    Geschlecht.D -> t
+    Geschlecht.W -> when (t) { "Ärztin/Arzt" -> "Ärztin"; "Juristin / Jurist" -> "Juristin"; else -> t.replace("eamter/-beamtin", "eamtin").replace("mann/-frau", "frau").replace("/in", "in") }
+    Geschlecht.M -> when (t) { "Ärztin/Arzt" -> "Arzt"; "Juristin / Jurist" -> "Jurist"; else -> t.replace("/-beamtin", "").replace("/-frau", "").replace("/in", "") }
+}
 val WOCHENTAGE = listOf("Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag")
 fun Tag.text(): String = datum.let { "${it.dayOfMonth}. ${MONATE[it.monthValue - 1]} ${it.year}" }
 fun Tag.kurz(): String = datum.let { "%02d.%02d.%d".format(it.dayOfMonth, it.monthValue, it.year) }
 fun Tag.mitWochentag(): String = "${WTAGE[wochentag]}, ${text()}"
 /** 0 = Montag … 6 = Sonntag */
+/** Bundesweite gesetzliche Feiertage. Regionale Feiertage sind nicht abgebildet. */
+fun Tag.feiertag(): String? {
+    val d = datum; when (d.monthValue * 100 + d.dayOfMonth) { 101 -> return "Neujahr"; 501 -> return "Tag der Arbeit"; 1003 -> return "Tag der Deutschen Einheit"; 1225 -> return "Erster Weihnachtstag"; 1226 -> return "Zweiter Weihnachtstag" }
+    return when (this - ostern(d.year)) { -2 -> "Karfreitag"; 1 -> "Ostermontag"; 39 -> "Christi Himmelfahrt"; 50 -> "Pfingstmontag"; else -> null }
+}
+/** Ostersonntag nach der gregorianischen Osterformel. */
+fun ostern(j: Int): Tag { val a = j % 19; val b = j / 100; val c = j % 100; val h = (19 * a + b - b / 4 - (b - (b + 8) / 25 + 1) / 3 + 15) % 30; val l = (32 + 2 * (b % 4) + 2 * (c / 4) - h - c % 4) % 7; val m = (a + 11 * h + 22 * l) / 451; val x = h + l - 7 * m + 114; return tag(j, x / 31, x % 31 + 1) }
+val Tag.arbeitstag: Boolean get() = wochentag < 5 && feiertag() == null
 val Tag.wochentag: Int get() = Math.floorMod(this + 3, 7)
 fun Tag.monatsname(): String = MONATE[datum.monthValue - 1]
 fun Tag.naechsterSonntag(): Tag { var t = this; while (t.wochentag != 6) t++; return t }

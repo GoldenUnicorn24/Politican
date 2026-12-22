@@ -117,7 +117,7 @@ object Leben {
         val i = s.ich; val k = s.szenario.schwierigkeit.knapp; val urlaub = i.urlaubBis > s.tag; val krank = i.krankBis > s.tag
         val erholung = (37 + (i.gesundheit - 60) * 0.18 - i.stress * 0.14 + i.wohnung.komfort * 0.06 + (if (urlaub) 25 else 0) - (if (krank) 12 else 0)) / k
         i.energie = (i.energie + erholung.toInt()).coerceIn(5, 100 - (if (krank) 45 else 0)); i.belegt = 0
-        if (!urlaub && !krank && s.tag.wochentag < 5) when (i.arbeitszeit) { 2 -> { i.belegt = 3; i.energie = (i.energie - 17).coerceAtLeast(5) }; 1 -> { val voll = i.beruf == "politik" && s.rangstufe() >= 5; i.belegt = if (voll) 3 else 1; i.energie = (i.energie - (if (voll) 22 else if (i.beruf == "politik") 13 else 8) + (if (i.stab.size > 3) 4 else 0)).coerceAtLeast(5) } }
+        if (!urlaub && !krank && s.tag.arbeitstag) when (i.arbeitszeit) { 2 -> { i.belegt = 3; i.energie = (i.energie - 17).coerceAtLeast(5) }; 1 -> { val voll = i.beruf == "politik" && s.rangstufe() >= 5; i.belegt = if (voll) 3 else 1; i.energie = (i.energie - (if (voll) 22 else if (i.beruf == "politik") 13 else 8) + (if (i.stab.size > 3) 4 else 0)).coerceAtLeast(5) } }
         val last = (s.rangstufe() * 0.45 + i.arbeitszeit * 0.7) * (if (i.stab.isNotEmpty()) 0.75 else 1.0)
         val zielStress = (14 + last * 6.5 + (if (i.schulden > 20000) 8 else 0) + (if (i.konto < 500 && i.erspartes < 1000) 7 else 0) - (paar(s)?.let { (it.zufrieden - 50) / 9 } ?: 0) - (s.spieler.attr[Attr.BELASTBARKEIT.ordinal] - 45) / 6).coerceIn(4.0, 72.0)
         i.stress = (i.stress + kotlin.math.round((zielStress - i.stress) * 0.07 - (if (urlaub) 5 else 0)).toInt()).coerceIn(0, 100)

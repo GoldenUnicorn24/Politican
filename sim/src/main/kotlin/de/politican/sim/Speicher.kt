@@ -60,3 +60,6 @@ object Pruefung {
         return m
     }
 }
+
+/** Kopie eines Spielstands unter neuer Kennung. */
+fun Speicher.kopieMit(s: Spielstand, uuid: String, titel: String): Spielstand { val o = Inhalt.json.encodeToJsonElement(Spielstand.serializer(), s).jsonObject.toMutableMap(); o["uuid"] = JsonPrimitive(uuid); o["titel"] = JsonPrimitive(titel); return Inhalt.json.decodeFromJsonElement(Spielstand.serializer(), JsonObject(o)) }

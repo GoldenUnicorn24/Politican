@@ -57,7 +57,7 @@ class Bot(val g: Spiel, val stil: String = "karriere") {
 
 object Neu {
     fun spiel(seed: Long = 1, partei: String? = "spd", weg: String = "mitglied", ort: String = "HH-hamburgaltona", modus: Modus = Modus.HISTORISCH, ds: Int = 2024, start: Tag = tag(ds, 1, 1), eigene: ParteiEntwurf? = null, partner: PartnerEntwurf? = null, startamt: String = "", schwer: Schwierigkeit = Schwierigkeit.NORMAL, attr: Int = 50): Spiel =
-        Spiel(Start.neu(NeuesSpiel(Szenario(modus, start, ds, schwer, startamt = startamt), seed, "Mara", "Lindholm", tag(1990, 5, 4), Geschlecht.W, ort, attr = IntArray(10) { attr }, pos = Inhalt.parteien.firstOrNull { it.id == partei }?.pos ?: IntArray(14), startweg = weg, partei = partei, eigenePartei = eigene, partner = partner, interessen = listOf("Laufen"))))
+        Spiel(Start.neu(NeuesSpiel(Szenario(modus, start, ds, schwer, startamt = startamt), seed, "Mara", "Lindholm", tag(1990, 5, 4), Geschlecht.W, ort, attr = IntArray(10) { attr }, pos = Inhalt.parteien.firstOrNull { it.id == partei }?.pos ?: IntArray(14), startweg = weg, partei = partei, eigenePartei = eigene, partner = partner, look = 2 + 7 * (7 + 12 * 1), interessen = listOf("Laufen"))))
     fun entwurf() = ParteiEntwurf("Bündnis Neue Wege", "BNW", "Zuhören. Handeln.", 0xFF2A7F62, intArrayOf(5, -25, -5, -20, -20, 5, 5, 40, -30, 20, -25, -20, 10, -15), listOf(4, 7, 0), 8, Satzung(), "Hamburg")
     fun partner() = PartnerEntwurf("Jonas", "Petersen", tag(1989, 3, 2), Geschlecht.M, "Architekt/in", listOf("herzlich"), listOf("Laufen", "Kochen"), listOf("Toleranz"), "beziehung", "Wir trafen uns im Regen am Hafen.")
 }

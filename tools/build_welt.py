@@ -100,7 +100,10 @@ for sr in rd.shapeRecords():
     if iso == "ATA": continue
     g = shapely.make_valid(shape(sr.shape.__geo_interface__)).intersection(cut)
     if g.is_empty: continue
-    geo[iso] = shapely.segmentize(g, 2); names[iso] = d
+    # Gleiches Kürzel für Mutterland und Außengebiete (z. B. FRA, AUS): Flächen vereinen, Namen des größten Teils behalten.
+    g = shapely.segmentize(g, 2)
+    if iso not in geo or g.area > geo[iso].area: names[iso] = d
+    geo[iso] = shapely.union(geo[iso], g) if iso in geo else g
 isos = sorted(geo); arr = shapely.transform(np.array([geo[i] for i in isos], dtype=object), pj)
 arr = shapely.coverage_simplify(arr, 22000)
 b = shapely.total_bounds(arr); W = 4000; sc = W/(b[2]-b[0]); H = round((b[3]-b[1])*sc)
