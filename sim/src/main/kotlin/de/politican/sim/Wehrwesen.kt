@@ -12,10 +12,13 @@ object Wehrwesen {
         Projekt("funk", "Digitale Führung und Funk", "Einheitliche Kommunikation der Verbände.", 5.2, 42, "cir", 9.0), Projekt("kasernen", "Kasernen und Ausbildungsstätten", "Sanierung von Unterkünften, Küchen und Werkstätten.", 4.0, 32, "stuetz", 8.0), Projekt("sanitaet", "Sanitätsdienst und Lazarette", "Auch für zivile Notlagen.", 1.9, 28, "stuetz", 7.0), Projekt("logistik", "Logistik und Instandsetzung", "Mehr einsatzbereites Material durch schnellere Wartung.", 2.6, 24, "stuetz", 9.0),
     )
     val ZWEIGE = linkedMapOf("heer" to "Heer", "luftwaffe" to "Luftwaffe", "marine" to "Marine", "cir" to "Cyber- und Informationsraum", "stuetz" to "Unterstützung und Sanitätsdienst")
-    fun start(ds: Int) = Wehr(mutableListOf(
-        Teilstreitkraft("heer", "Heer", 62.8, 48.0, 46.0, 60.0, 56.0), Teilstreitkraft("luftwaffe", "Luftwaffe", 27.4, 54.0, 52.0, 64.0, 59.0), Teilstreitkraft("marine", "Marine", 15.8, 50.0, 48.0, 62.0, 57.0),
-        Teilstreitkraft("cir", "Cyber- und Informationsraum", 14.6, 52.0, 50.0, 60.0, 60.0), Teilstreitkraft("stuetz", "Unterstützung und Sanitätsdienst", 60.9, 51.0, 49.0, 60.0, 57.0)), if (ds == 2024) 44.0 else 49.0, 47.0, 88.0, 55.0, 42.0).also {
+    fun start(ds: Int): Wehr {
+        fun p(z: String) = Daten.wert("personal:$z", ds)
+        return Wehr(mutableListOf(
+        Teilstreitkraft("heer", "Heer", p("heer"), 48.0, 46.0, 60.0, 56.0), Teilstreitkraft("luftwaffe", "Luftwaffe", p("luftwaffe"), 54.0, 52.0, 64.0, 59.0), Teilstreitkraft("marine", "Marine", p("marine"), 50.0, 48.0, 62.0, 57.0),
+        Teilstreitkraft("cir", "Cyber- und Informationsraum", p("cir"), 52.0, 50.0, 60.0, 60.0), Teilstreitkraft("stuetz", "Unterstützung und Sanitätsdienst", p("stuetz"), 51.0, 49.0, 60.0, 57.0)), if (ds == 2024) 44.0 else 49.0, 47.0, 88.0, 55.0, 42.0).also {
         it.einsaetze += Einsatz("e1", "Bündnispräsenz im Baltikum", "LTU", 850, 180.0, 0, 99999999, true, "Bündnis"); it.einsaetze += Einsatz("e2", "Sicherung des Friedens im Kosovo", "XKX", 80, 20.0, 0, 99999999, true, "Mandat"); it.einsaetze += Einsatz("e3", "Seesicherung im Mittelmeer", "ITA", 300, 45.0, 0, 99999999, true, "Mandat")
+        }
     }
     fun quote(s: Spielstand): Double = ((s.wirtschaft.haushalt.ausgaben["verteidigung"] ?: 0.0) + (s.wirtschaft.sondervermoegen["bundeswehr"] ?: 0.0).coerceAtMost(20.0) + 13.0) / s.wirtschaft.bipNominal * 100
     fun projektkapazitaet(s: Spielstand) = 4 + ((s.wirtschaft.haushalt.ausgaben["verteidigung"] ?: 50.0) / 25).toInt()

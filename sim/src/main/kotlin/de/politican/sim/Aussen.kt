@@ -1,15 +1,15 @@
 package de.politican.sim
 
 object Aussen {
-    fun start(ds: Int, sz: Szenario): Welt {
-        val y = tag(sz.start.datum.year, 1, 1); val m = LinkedHashMap<String, Staat>()
-        val ges = Inhalt.welt.filter { it.iso != "DEU" }.sumOf { it.bip.coerceAtLeast(0.1) }
+    fun start(ds: Int, sz: Szenario, y: Tag): Welt {
+        val m = LinkedHashMap<String, Staat>()
+        val werte = Inhalt.welt.associate { it.iso to Daten.land(it, ds) }; val ges = Inhalt.welt.filter { it.iso != "DEU" }.sumOf { (werte.getValue(it.iso).bip ?: it.bip).coerceAtLeast(0.1) }
         for (d in Inhalt.welt) if (d.iso != "DEU") {
             val v = if (d.kern) d.vertrauen.toDouble() else 46.0 + (d.iso.hashCode().mod(17) - 8)
-            val h = if (d.kern) d.handelsgewicht * 115 else d.bip / ges * 700
-            m[d.iso] = Staat(d.iso, if (!d.kern) "" else if (sz.modus == Modus.FIKTIV) "" else if (ds == 2024) d.spitze24 else d.spitze25, v, v, if (d.kern) 40 + v * 0.45 else 48.0, d.bip, d.wachstum.coerceIn(-3.0, 7.0), if (d.iso in setOf("RUS", "BLR", "IRN", "CHN", "PRK")) -60 else if (d.eu || d.nato) 60 else 0,
-                y + 120 + (d.iso.hashCode()).mod(1300), handel = h.r1(), eu = d.eu, nato = d.nato || (d.iso == "SWE" && ds == 2025), sanktion = d.iso in setOf("RUS", "BLR", "IRN", "PRK", "SYR"), ruestung = d.wehr)
-            if (d.eu) m.getValue(d.iso).vertraege += "Europäische Union"; if (d.nato || d.iso == "SWE" && ds == 2025) m.getValue(d.iso).vertraege += "NATO"
+            val x = werte.getValue(d.iso); val bip = x.bip ?: d.bip; val h = if (d.kern) d.handelsgewicht * 115 else bip / ges * 700
+            m[d.iso] = Staat(d.iso, if (!d.kern) "" else if (sz.modus == Modus.FIKTIV) "" else Daten.spitze(d, ds), v, v, if (d.kern) 40 + v * 0.45 else 48.0, bip, (x.wachstum ?: d.wachstum).coerceIn(-3.0, 7.0), if (d.iso in setOf("RUS", "BLR", "IRN", "CHN", "PRK")) -60 else if (d.eu || d.nato) 60 else 0,
+                y + 120 + (d.iso.hashCode()).mod(1300), handel = h.r1(), eu = d.eu, nato = d.nato || (d.iso == "SWE" && ds >= 2025), sanktion = d.iso in setOf("RUS", "BLR", "IRN", "PRK", "SYR"), ruestung = x.wehr ?: d.wehr)
+            if (d.eu) m.getValue(d.iso).vertraege += "Europäische Union"; if (d.nato || d.iso == "SWE" && ds >= 2025) m.getValue(d.iso).vertraege += "NATO"
         }
         m["RUS"]?.konflikt = "Krieg gegen die Ukraine"; m["UKR"]?.konflikt = "Verteidigung gegen den russischen Angriff"; m["UKR"]?.vertraege?.add("EU-Beitrittskandidat"); m["FRA"]?.vertraege?.add("Vertrag von Aachen")
         val ziele = listOf("stabile Energieversorgung", "mehr Exporte", "Sicherheit an den Grenzen", "Investitionen anziehen", "regionaler Einfluss", "Klimaanpassung", "Schuldenabbau", "technologische Eigenständigkeit")

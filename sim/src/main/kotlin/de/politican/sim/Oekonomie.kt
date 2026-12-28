@@ -5,28 +5,32 @@ import kotlin.math.tanh
 
 /** Monatliches Makromodell. Einheiten: Mrd. EUR, Prozent pro Jahr, Mio. Personen. Formeln in docs/FORMULAS.md. */
 object Oekonomie {
-    val RESSORT24 = mapOf("arbeit" to 175.7, "verteidigung" to 52.0, "verkehr" to 44.1, "finanzen" to 9.7, "bildung" to 21.5, "gesundheit" to 16.7, "familie" to 13.9, "inneres" to 13.3, "wirtschaft" to 11.1, "entwicklung" to 11.2, "aussen" to 6.7, "landwirtschaft" to 6.9, "bauen" to 6.7, "umwelt" to 2.4, "kanzleramt" to 3.9, "justiz" to 1.0, "allgemein" to 42.6)
     val INDSTART = mapOf("WOHNEN" to 38.0, "BILDUNG" to 52.0, "GESUNDHEIT" to 60.0, "SICHERHEIT" to 62.0, "INFRASTRUKTUR" to 46.0, "DIGITAL" to 42.0, "KLIMA" to 44.0, "INTEGRATION" to 46.0, "SOZIALES" to 60.0, "INNOVATION" to 62.0, "VERWALTUNG" to 44.0, "ENERGIE" to 55.0, "FAMILIE" to 54.0, "JUSTIZ" to 58.0, "LAND" to 48.0)
     val SEKTOREN = linkedMapOf("Industrie" to 20.4, "Öffentliches, Bildung, Gesundheit" to 18.7, "Handel, Verkehr, Gastgewerbe" to 15.9, "Unternehmensdienste" to 11.5, "Immobilien" to 10.0, "Bau" to 6.1, "Information" to 5.0, "Energie und Wasser" to 4.3, "Finanzen" to 4.0, "Sonstige Dienste" to 3.3, "Landwirtschaft" to 0.8)
 
-    fun start(ds: Int, sz: Szenario): Wirtschaft {
-        val y24 = ds == 2024
-        val h = Haushalt(sz.start.datum.year, RESSORT24.mapValues { if (y24) it.value else (it.value * 1.022).r1() }.toMutableMap(), if (y24) 37.4 else 33.4, if (y24) 375.3 else 387.0, if (y24) 62.5 else 52.0, if (y24) 39.0 else 0.0)
-        if (!y24) h.nka = -h.saldo
-        val w = Wirtschaft(if (y24) 4186.0 else 4305.0, 100.0, sz.wachstum ?: if (y24) -0.3 else -0.2, 0.6, if (y24) -1.0 else -1.4, sz.inflation ?: if (y24) 3.7 else 2.6, 100.0, sz.arbeitslosigkeit ?: if (y24) 5.7 else 6.0, if (y24) 46.0 else 46.1, 4.5, 100.0,
-            if (y24) 2205.0 else 2280.0, if (y24) 880.0 else 895.0, if (y24) 1590.0 else 1560.0, if (y24) 1469.0 else 1385.0, if (y24) 4.0 else 3.0, 100.0, sz.schulden?.times(0.69) ?: if (y24) 1696.0 else 1733.0, sz.schulden ?: if (y24) 2445.0 else 2509.0, 1.7, if (y24) 83.5 else 83.6, if (y24) 22.3 else 22.7, if (y24) 480.0 else 400.0, 0.0,
-            LinkedHashMap(SEKTOREN), INDSTART.toMutableMap(), h, mutableMapOf("bundeswehr" to if (y24) 78.0 else 58.0), haushaltsstatus = "vorläufige Haushaltsführung")
+    /** Volkswirtschaft und Bundeshaushalt zum Stichtag. Alle Zahlen stehen mit Quelle und Einordnung in `wirtschaft.txt`. */
+    fun start(ds: Int, sz: Szenario, tag: Tag): Wirtschaft {
+        fun k(id: String) = Daten.wert(id, ds)
+        val ausgaben = Daten.kennzahlen.keys.filter { it.startsWith("haushalt:") }.map { it.drop(9) }.filter { it !in setOf("zinsen", "steuern", "sonstige") }.associateWith { k("haushalt:$it") }.filterValues { it > 0 }
+        val h = Haushalt(tag.datum.year, ausgaben.toMutableMap(), k("haushalt:zinsen"), k("haushalt:steuern"), k("haushalt:sonstige"), 0.0); h.nka = (-h.saldo).r1()
+        val gesamt = sz.schulden ?: k("schuldenGesamt"); val bund = if (sz.schulden == null) k("schuldenBund") else gesamt * 0.69
+        val w = Wirtschaft(k("bip"), 100.0, sz.wachstum ?: k("wachstum"), k("potenzial"), k("luecke"), sz.inflation ?: k("inflation"), 100.0, sz.arbeitslosigkeit ?: k("arbeitslosigkeit"), k("erwerbstaetige"), 4.5, 100.0,
+            k("konsum"), k("investition"), k("export"), k("import"), k("leitzins"), 100.0, bund, gesamt, k("zinssatz"), k("bevoelkerung"), k("alterUeber65"), k("zuwanderung"), 0.0,
+            LinkedHashMap(SEKTOREN), INDSTART.toMutableMap(), h, mutableMapOf("bundeswehr" to k("sondervermoegen")), haushaltsstatus = if (ds == 202612) "beschlossen" else "vorläufige Haushaltsführung")
         w.steuersatz.putAll(mapOf("Einkommensteuer Spitzensatz" to 42.0, "Umsatzsteuer" to 19.0, "Körperschaftsteuer" to 15.0))
         for ((r, v) in h.ausgaben) w.strukturell["basis:$r"] = v / w.bipNominal * 100
         for ((i, v) in w.ind) w.strukturell["ind:$i"] = v
-        messen(w, sz.start.let { tag(it.datum.year, 1, 1) }); return w
+        w.strukturell["restschuld"] = gesamt - bund; w.strukturell["ausnahme"] = k("ausnahme")
+        if (ds >= 202505) { w.strukturell["neutral"] = h.nka; w.strukturell["bereichsausnahme"] = 1.0 }
+        val monate = tag.datum.monthValue - 1; w.ausgegeben = h.summeAusgaben * monate / 12; w.eingenommen = (h.steuern + h.sonstige) * monate / 12
+        messen(w, tag); return w
     }
 
-    fun land(l: LandtagDaten): LandStand {
-        val ks = Inhalt.wahlkreise.filter { it.land == l.land }; val ew = ks.sumOf { it.ew }.toDouble(); val bip = ks.sumOf { it.bip.toDouble() * it.ew } / 1e9 * 1.16; val alq = ks.sumOf { it.alq * it.ew } / ew
-        val d = ew / ks.size; val eink = ks.sumOf { it.einkommen.toDouble() * it.ew } / ew; val dichte = ks.sumOf { kotlin.math.ln(it.dichte + 1) * it.ew } / ew
-        val sens = mapOf("WOHNEN" to (-(dichte - 5.8) * 7).r1(), "LAND" to ((dichte - 5.8) * 3).r1(), "INNOVATION" to ((bip * 1e9 / ew - 42000) / 2600).r1().coerceIn(-9.0, 10.0), "SOZIALES" to (-(alq - 6) * 1.6).r1(), "GESUNDHEIT" to ((eink - 23500) / 900).r1().coerceIn(-5.0, 5.0), "INFRASTRUKTUR" to ((l.land.hashCode()).mod(9) - 4).toDouble(), "BILDUNG" to ((l.land.hashCode() / 7).mod(11) - 5).toDouble(), "DIGITAL" to ((dichte - 5.8) * 3).r1())
-        return LandStand(l.land, l.name, l.hauptstadt, l.stimmen, ew, bip, alq.r1(), INDSTART.mapValues { (it.value + (sens[it.key] ?: 0.0)).coerceIn(12.0, 92.0) }.toMutableMap(), (d / 1000).let { ew / 1e6 * 7.3 }, sens)
+    fun land(l: LandtagDaten, ds: Int): LandStand {
+        val ks = Daten.wahlkreise(ds).filter { it.land == l.land }; val wkEw = ks.sumOf { it.ew }.toDouble(); val amtlich = Daten.laender.getValue(l.land to ds); val ew = amtlich.ew; val bip = amtlich.bip; val alq = ks.sumOf { it.alq * it.ew } / wkEw
+        val eink = ks.sumOf { it.einkommen.toDouble() * it.ew } / wkEw; val dichte = ks.sumOf { kotlin.math.ln(it.dichte + 1) * it.ew } / wkEw
+        val sens = mapOf("WOHNEN" to (-(dichte - 5.8) * 7).r1(), "LAND" to ((dichte - 5.8) * 3).r1(), "INNOVATION" to ((bip * 1e9 / ew - 48000) / 2600).r1().coerceIn(-9.0, 10.0), "SOZIALES" to (-(alq - 6) * 1.6).r1(), "GESUNDHEIT" to ((eink - 23500) / 900).r1().coerceIn(-5.0, 5.0), "INFRASTRUKTUR" to ((l.land.hashCode()).mod(9) - 4).toDouble(), "BILDUNG" to ((l.land.hashCode() / 7).mod(11) - 5).toDouble(), "DIGITAL" to ((dichte - 5.8) * 3).r1())
+        return LandStand(l.land, l.name, l.hauptstadt, l.stimmen, ew, bip, alq.r1(), INDSTART.mapValues { (it.value + (sens[it.key] ?: 0.0)).coerceIn(12.0, 92.0) }.toMutableMap(), ew / 1e6 * 7.3, sens)
     }
 
     fun messen(w: Wirtschaft, t: Tag) { w.verlauf += Messpunkt(t, mapOf("wachstum" to w.wachstum.r2(), "inflation" to w.inflation.r2(), "alq" to w.arbeitslosigkeit.r2(), "bip" to w.bipNominal.r1(), "schulden" to w.schuldenGesamt.r1(), "quote" to (w.schuldenGesamt / w.bipNominal * 100).r1(), "saldo" to w.haushalt.saldo.r1(), "vertrauen" to w.vertrauen.r1(), "energie" to w.energiepreis.r1(), "zins" to w.leitzins.r2()) + w.ind.mapValues { it.value.r1() }); if (w.verlauf.size > 420) w.verlauf.removeAt(0) }
@@ -41,7 +45,9 @@ object Oekonomie {
         if (w.schockBis == 0 && s.chance(0.013 * s.szenario.krisen)) schock(s)
         // 2 Potenzial, Lücke, Wachstum
         w.potenzial = (0.65 + weich(Parlamente.wirkung(s, "pot"), 0.9) + (w.ind.getValue("INFRASTRUKTUR") - 46) * 0.006 + (w.ind.getValue("INNOVATION") - 62) * 0.008 + (w.ind.getValue("DIGITAL") - 42) * 0.004 + (w.zuwanderung - 330) / 1400 - (w.alterUeber65 - 22.3) * 0.045 - (w.energiepreis - 100) * 0.006).coerceIn(-0.9, 2.6)
-        val fiskal = (zusatz + (-w.haushalt.saldo - 40)) / w.bipNominal * 100; val real = w.leitzins - w.inflation
+        // Wirksam ist nur die Abweichung vom gewohnten Defizit; daran passt sich die Wirtschaft über Jahre an.
+        val neutral = w.strukturell["neutral"] ?: 40.0; if ("neutral" in w.strukturell) w.strukturell["neutral"] = neutral + (-w.haushalt.saldo - neutral) * 0.03
+        val fiskal = (zusatz + (-w.haushalt.saldo - neutral)) / w.bipNominal * 100; val real = w.leitzins - w.inflation
         val alt = w.luecke; w.luecke = (w.luecke * 0.945 + fiskal * 0.05 - (real - 0.6) * 0.035 + w.weltnachfrage * 0.055 + w.schock * 0.22 + s.normal() * 0.10).coerceIn(-7.0, 5.0)
         val inst = w.potenzial + (w.luecke - alt) * 5; w.wachstum = (w.wachstum * 0.82 + inst * 0.18).coerceIn(-7.5, 6.5)
         w.bipReal *= 1 + (w.potenzial + (w.luecke - alt) * 12) / 1200
@@ -67,7 +73,7 @@ object Oekonomie {
         val h = w.haushalt; val konj = (w.luecke * 0.004 + (w.inflation - 2) * 0.004) * h.steuern
         val ein = (h.steuern + h.sonstige + konj) / 12; val aus = (h.ausgaben.values.sum() + h.zinsen + zusatz + (w.arbeitslosigkeit - 5.7) * 2.4) / 12; w.eingenommen += ein; w.ausgegeben += aus
         w.schuldenBund = (w.schuldenBund + aus - ein).coerceAtLeast(0.0)
-        val rest = 749.0 * (w.preisniveau / 100).pow(0.6); w.schuldenGesamt = w.schuldenBund + rest + s.laender.values.sumOf { it.kasse } * -0.001
+        val rest = (w.strukturell["restschuld"] ?: 749.0) * (w.preisniveau / 100).pow(0.6); w.schuldenGesamt = w.schuldenBund + rest + s.laender.values.sumOf { it.kasse } * -0.001
         // 7 Gesellschaftliche Größen
         val jahre = (s.tag - s.szenario.start) / 365.0
         for (i in Ind.entries) {
@@ -101,7 +107,9 @@ object Oekonomie {
     }
 
     /** Zulässige Nettokreditaufnahme nach modellierter Schuldenregel. */
-    fun kreditrahmen(s: Spielstand): Double { val w = s.wirtschaft; return w.bipNominal * (0.0035 + (-w.luecke).coerceAtLeast(0.0) * 0.0022 + (if (s.story.marken["schuldenregel"] != null) 0.009 else 0.0)) }
+    fun kreditrahmen(s: Spielstand): Double { val w = s.wirtschaft; return w.bipNominal * (0.0035 + (-w.luecke).coerceAtLeast(0.0) * 0.0022 + (if (s.story.marken["schuldenregel"] != null) 0.009 else 0.0)) + ausnahme(w) }
+    /** Seit der Grundgesetzänderung vom März 2025: Verteidigungs- und Sicherheitsausgaben oberhalb von einem Prozent des BIP zählen nicht zur Schuldenregel. */
+    fun ausnahme(w: Wirtschaft): Double = if ("bereichsausnahme" !in w.strukturell) 0.0 else ((w.haushalt.ausgaben["verteidigung"] ?: 0.0) + (w.strukturell["ausnahme"] ?: 0.0) - w.bipNominal * 0.01).coerceAtLeast(0.0)
 
     /** Nachtrag übernimmt die geltenden Ansätze ohne zweite jährliche Fortschreibung. */
     fun nachtragsentwurf(s: Spielstand): Haushalt {
@@ -113,7 +121,7 @@ object Oekonomie {
         val w = s.wirtschaft; val h = w.haushalt; val nom = 1 + (w.inflation.coerceIn(0.0, 6.0) + w.potenzial) / 100
         val neu = LinkedHashMap<String, Double>()
         for ((r, v) in h.ausgaben) { val alt = w.strukturell["gesetz:$r"] ?: 0.0; val g = Parlamente.laufendeKosten(s, r).coerceAtLeast(0.0); neu[r] = ((v - alt) * (1 + (nom - 1) * (if (r == "arbeit") 1.12 else 0.86)) + g).coerceAtLeast(0.3) }
-        val ein = Parlamente.laufendeKosten(s) - RESSORTS.keys.sumOf { Parlamente.laufendeKosten(s, it).coerceAtLeast(0.0) }
+        val ein = Parlamente.laufendeKosten(s) - s.bundesressorts.keys.sumOf { Parlamente.laufendeKosten(s, it).coerceAtLeast(0.0) }
         val altEin = w.strukturell["gesetz:einnahmen"] ?: 0.0
         val st = (h.steuern - altEin) * (1 + (nom - 1) * 1.02 + w.luecke * 0.001) - ein; val so = h.sonstige * (1 + (nom - 1) * 0.5)
         val zi = w.schuldenBund * w.zinssatz / 100; val e = Haushalt(jahr, neu, zi.r1(), st.r1(), so.r1(), 0.0)
@@ -139,8 +147,8 @@ object Oekonomie {
         val neu = v?.haushalt ?: entwurf(s, j).also { it.ausgaben.keys.toList().forEach { r -> it.ausgaben[r] = (it.ausgaben.getValue(r) * 0.985).r1() }; it.nka = (-it.saldo).r1() }
         w.haushalt = neu; w.haushaltsstatus = if (v != null) "beschlossen" else "vorläufige Haushaltsführung"
         w.strukturell.keys.filter { it.startsWith("gesetz:") }.forEach { w.strukturell.remove(it) }
-        for (r in RESSORTS.keys) w.strukturell["gesetz:$r"] = Parlamente.laufendeKosten(s, r).coerceAtLeast(0.0)
-        w.strukturell["gesetz:einnahmen"] = Parlamente.laufendeKosten(s) - RESSORTS.keys.sumOf { Parlamente.laufendeKosten(s, it).coerceAtLeast(0.0) }
+        for (r in s.bundesressorts.keys) w.strukturell["gesetz:$r"] = Parlamente.laufendeKosten(s, r).coerceAtLeast(0.0)
+        w.strukturell["gesetz:einnahmen"] = Parlamente.laufendeKosten(s) - s.bundesressorts.keys.sumOf { Parlamente.laufendeKosten(s, it).coerceAtLeast(0.0) }
         if (v == null) Medien.bericht(s, "Bund", "Vorläufige Haushaltsführung $j", "Ein beschlossener Haushalt liegt nicht vor. Neue Ausgaben sind bis dahin nur eingeschränkt möglich.", 3, "ministerium")
     }
 

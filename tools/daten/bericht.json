@@ -1,0 +1,80 @@
+{
+ "abruf": "2026-12-28",
+ "mdbStand": "1796632043",
+ "personen": 1196,
+ "amtszeiten": 485,
+ "luecken": [
+  "Geburtstag geschätzt (nur Jahr bekannt): Petra Olschowski"
+ ],
+ "sha256": {
+  "mdb/MDB_STAMMDATEN.XML": "de220791a91547f89fc7d7a7e33b52dd8b6d84c5a66ab9b7f7f128abcb4da965",
+  "br.json": "ee6d65be481adcc897a206ef2a032458f24a605b7fa048d8fbc26457f0be2f4b",
+  "kerg2.csv": "c68b097e37da16b13a21c0b21871a7e06b1fd8d6c32e01a415d434becf761288",
+  "wb.json": "ae6982ac67085cb6cfbf1d683f3d6803f7473de66ff45bb40182e127cfea0519",
+  "l_P6.json": "59772b4168adb0649040f6db072d6306c35ac6fb92683d1a4beba1fcf17397a5",
+  "l_P35.json": "83adf6a2ba51a7b16bbc567f06e147dd55e03922b5eace2c89c768a4b6406e33",
+  "pers.json": "20f45901a49118ccf8d2724f81012cd7cb015f3340005d73a333ac1042d3d4b0",
+  "pers2.json": "c513952e2dbd81cd363b7eb0438e6b6c555c205d88add62fdabacafbb7344bd5",
+  "laender_de.json": "c0ff3fd61d7ca001a4991cb4ec481e6281ef0fe53be571f67ce1328e35622a79",
+  "umfr_mittel.json": "ed2d201307dd4a07e0d0ac3fd4a16782acef15c1e1649227dd74874ecbc54f46"
+ },
+ "sitzeJeStichtag": {
+  "2024": {
+   "gesamt": 734,
+   "spd": 207,
+   "cdu": 151,
+   "gru": 117,
+   "fdp": 91,
+   "afd": 78,
+   "csu": 45,
+   "lin": 28,
+   "bsw": 10,
+   "parteilos": 6,
+   "ssw": 1
+  },
+  "2025": {
+   "gesamt": 733,
+   "spd": 207,
+   "cdu": 153,
+   "gru": 117,
+   "fdp": 90,
+   "afd": 78,
+   "csu": 43,
+   "lin": 28,
+   "bsw": 10,
+   "parteilos": 6,
+   "ssw": 1
+  },
+  "202505": {
+   "gesamt": 630,
+   "cdu": 164,
+   "afd": 151,
+   "spd": 120,
+   "gru": 85,
+   "lin": 63,
+   "csu": 44,
+   "parteilos": 2,
+   "ssw": 1
+  },
+  "202612": {
+   "gesamt": 630,
+   "cdu": 164,
+   "afd": 151,
+   "spd": 120,
+   "gru": 85,
+   "lin": 63,
+   "csu": 44,
+   "parteilos": 2,
+   "ssw": 1
+  }
+ },
+ "weltOhneWert2025": {
+  "Bevölkerung": 3,
+  "BIP": 14,
+  "Wachstum": 14,
+  "Arbeitslosigkeit": 30,
+  "Inflation": 37,
+  "Schulden": 189,
+  "Verteidigung": 52
+ }
+}

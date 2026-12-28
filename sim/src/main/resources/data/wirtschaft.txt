@@ -1,0 +1,58 @@
+# Größe|2024|2025|202505|202612|Einheit|Einordnung|Quelle und Berichtszeitraum je Szenario
+bip|4254.93|4386.94|4386.94|4662.01|Mrd. EUR nominal|amtlich|Eurostat nama_10_gdp/namq_10_gdp (23.12.2026): Jahr 2023; Jahr 2024; Jahr 2024; Summe Q4/2025 bis Q3/2026
+wachstum|-1.0|0.0|0.0|1.1|% real|amtlich|Eurostat: Jahr 2023; 2024; 2024; Q3/2026 gegenüber Vorjahresquartal, verkettet aus Quartalswerten
+inflation|3.7|2.6|2.1|2.6|% VPI|amtlich|Destatis: Dezember 2023; Dezember 2024; April 2025; November 2026
+arbeitslosigkeit|5.7|6.0|6.3|6.2|% aller zivilen Erwerbspersonen|amtlich|Bundesagentur für Arbeit: Dezember 2023; Dezember 2024; April 2025; November 2026
+erwerbstaetige|45.91|45.96|45.96|45.88|Mio.|amtlich|Eurostat nama_10_pe: 2023; 2024; 2024; 2025
+konsum|2274.3|2359.2|2359.2|2449.1|Mrd. EUR|amtlich|Eurostat P31 private Haushalte: 2023; 2024; 2024; 2025
+investition|898.0|898.3|898.3|915.1|Mrd. EUR|amtlich|Eurostat P51G: 2023; 2024; 2024; 2025
+export|1826.6|1812.3|1812.3|1816.0|Mrd. EUR|amtlich|Eurostat P6: 2023; 2024; 2024; 2025
+import|1671.3|1655.6|1655.6|1715.7|Mrd. EUR|amtlich|Eurostat P7: 2023; 2024; 2024; 2025
+leitzins|4.0|3.0|2.25|2.75|% Einlagefazilität|amtlich|EZB, gültig am Stichtag
+schuldenBund|1857.2|1879.1|1891.2|2054.7|Mrd. EUR|amtlich|Eurostat gov_10q_ggdebt S1311 (Maastricht): Q4/2023; Q3/2024; Q1/2025; Q2/2026
+schuldenGesamt|2630.8|2671.8|2701.7|2924.7|Mrd. EUR|amtlich|Eurostat gov_10q_ggdebt S13 (Maastricht): Q4/2023; Q3/2024; Q1/2025; Q2/2026
+zinssatz|1.75|1.75|1.75|1.95|% auf Bundesschuld|modelliert|aus Zinsausgaben und Schuldenstand abgeleitet
+bevoelkerung|83.46|83.58|83.58|83.20|Mio.|amtlich|Eurostat demo_gind 01.01.2024; 01.01.2025; 01.01.2025; Destatis 30.09.2026
+alterUeber65|22.4|22.7|22.8|23.1|%|amtlich, 2612 fortgeschrieben|Eurostat demo_pjanind
+zuwanderung|673.0|452.0|400.0|90.0|Tsd. Saldo je Jahr|amtlich, 2505 und 2612 geschätzt|Eurostat demo_gind: 2023; 2024; geschätzt; aus Bevölkerungsrückgang 2026 geschätzt
+potenzial|0.6|0.6|0.6|0.6|%|modelliert|eigene Annahme
+luecke|-1.0|-1.4|-1.4|-0.9|% des Potenzials|modelliert|eigene Annahme
+sondervermoegen|78.0|58.0|54.0|29.7|Mrd. EUR verfügbar, Bundeswehr|gerundet|Bundestag/BMF; 2612: Planansatz 2027 laut Wirtschaftsplan (29,65)
+ausnahme|0.0|0.0|0.0|20.5|Mrd. EUR|modelliert|sicherheitsbezogene Ausgaben neben dem Verteidigungsetat, die unter die Bereichsausnahme des Art. 115 GG fallen
+personal:heer|62.8|61.7|61.9|67.3|Tsd. Uniformierte|gerundet, 2612 amtlich|Bundeswehr, Personalzahlen 30.11.2026
+personal:luftwaffe|27.4|27.2|27.2|28.8|Tsd. Uniformierte|gerundet, 2612 amtlich|Bundeswehr
+personal:marine|15.8|15.4|15.5|16.5|Tsd. Uniformierte|gerundet, 2612 amtlich|Bundeswehr
+personal:cir|14.6|13.8|13.9|14.2|Tsd. Uniformierte|gerundet, 2612 amtlich|Bundeswehr
+personal:stuetz|60.9|63.0|63.3|64.1|Tsd. Uniformierte|gerundet, 2612 amtlich|Unterstützungsbereich, Personal, IUD, Ausrüstung, BMVg und direkt unterstellte Dienststellen
+haushalt:arbeit|175.7|179.6|179.6|197.3|Mrd. EUR|2612 amtlich|Soll 2024; Fortschreibung unter vorläufiger Haushaltsführung (modelliert); ebenso; Soll 2026 (Bundestag, Beschluss 28.11.2025)
+haushalt:verteidigung|52.0|53.1|53.1|82.7|Mrd. EUR|2612 amtlich|wie oben
+haushalt:verkehr|44.1|45.1|45.1|27.9|Mrd. EUR|2612 amtlich|wie oben; ab 2025 teils aus Sondervermögen
+haushalt:finanzen|9.7|9.9|9.9|10.8|Mrd. EUR|2612 amtlich|wie oben
+haushalt:bildung|21.5|22.0|22.0|21.8|Mrd. EUR|2612 amtlich|2612: Forschung, Technologie und Raumfahrt
+haushalt:gesundheit|16.7|17.1|17.1|21.8|Mrd. EUR|2612 amtlich|wie oben
+haushalt:familie|13.9|14.2|14.2|16.7|Mrd. EUR|2612 amtlich|2612: Bildung, Familie, Senioren, Frauen und Jugend
+haushalt:inneres|13.3|13.6|13.6|15.8|Mrd. EUR|2612 amtlich|wie oben
+haushalt:wirtschaft|11.1|11.3|11.3|5.9|Mrd. EUR|2612 amtlich|wie oben
+haushalt:entwicklung|11.2|11.4|11.4|10.0|Mrd. EUR|2612 amtlich|wie oben
+haushalt:aussen|6.7|6.8|6.8|6.0|Mrd. EUR|2612 amtlich|wie oben
+haushalt:landwirtschaft|6.9|7.1|7.1|7.0|Mrd. EUR|2612 amtlich|wie oben
+haushalt:bauen|6.7|6.8|6.8|7.8|Mrd. EUR|2612 amtlich|wie oben
+haushalt:umwelt|2.4|2.5|2.5|2.8|Mrd. EUR|2612 amtlich|wie oben
+haushalt:kanzleramt|3.9|4.0|4.0|5.0|Mrd. EUR|2612 amtlich|wie oben
+haushalt:justiz|1.0|1.0|1.0|1.2|Mrd. EUR|2612 amtlich|wie oben
+haushalt:digital|0|0|0.4|1.4|Mrd. EUR|2612 amtlich|Digitales und Staatsmodernisierung, 2505 modelliert
+haushalt:allgemein|42.6|43.5|43.1|49.0|Mrd. EUR|2612 amtlich|Allgemeine Finanzverwaltung, Verfassungsorgane
+haushalt:zinsen|37.4|33.4|33.4|33.6|Mrd. EUR|2612 amtlich|Einzelplan Bundesschuld
+haushalt:steuern|375.3|387.0|387.0|387.2|Mrd. EUR|2612 amtlich|wie oben
+haushalt:sonstige|62.5|52.0|52.0|39.4|Mrd. EUR|2612 amtlich|wie oben
+plan27:arbeit||||203.3|Mrd. EUR|amtlich|Bundeshaushalt 2027, Beschluss 27.11.2026
+plan27:verteidigung||||109.8|Mrd. EUR|amtlich|ebenso
+plan27:verkehr||||25.4|Mrd. EUR|amtlich|ebenso
+plan27:gesundheit||||15.1|Mrd. EUR|amtlich|ebenso
+plan27:familie||||15.9|Mrd. EUR|amtlich|ebenso
+plan27:bauen||||7.9|Mrd. EUR|amtlich|ebenso
+plan27:allgemein||||49.7|Mrd. EUR|amtlich|ebenso
+plan27:zinsen||||41.9|Mrd. EUR|amtlich|ebenso
+plan27:steuern||||391.3|Mrd. EUR|amtlich|ebenso
+plan27:sonstige||||41.7|Mrd. EUR|amtlich|ebenso
+plan27:summe||||555.9|Mrd. EUR|amtlich|ebenso; nicht einzeln belegte Ressorts werden anteilig auf diese Summe verteilt

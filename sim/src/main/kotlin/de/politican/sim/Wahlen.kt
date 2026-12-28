@@ -49,19 +49,18 @@ object Wahlen {
 
     private fun kommunal(s: Spielstand, g: Gemeinde): Map<String, Double> {
         val land = s.stand[g.land] ?: Waehler.anteile(s, g.land)
-        val w = Inhalt.wkNachNr[g.wk]
+        val w = Daten.wk(s.szenario.datensatz, g.wk)
         val r = land.mapValues { (p, v) -> v.coerceAtLeast(0.05) * faktorWk(s, p, g.land, w, true).pow(0.8) * (if (basisId(p) == "fw") 2.4 else if (p == "son") 1.8 else 1.0) * exp(s.normal() * 0.08) }.toMutableMap()
         s.meinePartei?.let { if (g.id == s.ich.gemeinde) r[it.id] = (r[it.id] ?: 0.05) * (1 + s.ich.bekannt / 160 + if (it.eigene) 0.6 else 0.0) }
         val sum = r.values.sum(); return r.mapValues { it.value / sum * 100 }
     }
 
-    private val landAnteil21: Map<String, Map<String, Double>> by lazy { Inhalt.wahlkreise.groupBy { it.land }.mapValues { (_, ks) -> val g = ks.sumOf { it.zweit.values.sum() }.toDouble(); val r = HashMap<String, Double>(); ks.forEach { k -> k.zweit.forEach { (p, v) -> r.merge(p, v / g, Double::plus) } }; r } }
 
     private fun faktorWk(s: Spielstand, partei: String, land: String, w: WkDaten?, zweit: Boolean): Double {
         if (w == null) return 1.0
-        val g = w.zweit.values.sum().toDouble(); val la = landAnteil21.getValue(land)
+        val g = w.zweit.values.sum().toDouble(); val la = Daten.landAnteile(s.szenario.datensatz).getValue(land)
         fun q(x: String): Double { val b = la[x] ?: return 1.0; return if (b < 0.004) 1.0 else ((w.zweit[x] ?: 0) / g / b).coerceIn(0.15, 4.0) }
-        val f = when (basisId(partei)) { "bsw" -> (q("lin") + q("afd")) / 2; "son" -> 1.0; else -> q(basisId(partei)) }.pow(0.88)
+        val f = when (basisId(partei)) { "bsw" -> if ("bsw" in la) q("bsw") else (q("lin") + q("afd")) / 2; "son" -> 1.0; else -> q(basisId(partei)) }.pow(0.88)
         if (zweit) return f
         val e = w.erst[basisId(partei)]?.toDouble() ?: return f
         val z = (w.zweit[basisId(partei)] ?: 0).toDouble().coerceAtLeast(1.0)
@@ -107,7 +106,7 @@ object Wahlen {
         val stZ = HashMap<String, Long>(); val stLand = LinkedHashMap<String, MutableMap<String, Long>>(); val direkt = HashMap<String, Int>()
         class Roh(val d: WkDaten, val erst: Map<String, Double>, val zweit: Map<String, Double>, val sieger: String, val vorsprung: Double)
         val roh = ArrayList<Roh>(299); var gueltig = 0L; var berechtigt = 0L
-        for ((l, ks) in Inhalt.wahlkreise.groupBy { it.land }) {
+        for ((l, ks) in s.wahlkreise.groupBy { it.land }) {
             val lz = s.stand.getValue(l).filterKeys { p -> s.parteien.getValue(p).let { !it.eigene || l in it.zugelassen } }
             val landN = lz.keys.associateWith { s.normal() * 0.035 }
             for (d in ks) {
@@ -181,7 +180,7 @@ object Wahlen {
         val st = proz.mapValues { (it.value / 100 * gueltig).toLong() }
         val sitze = sainteLague(st.filterKeys { it in dabei }.toSortedMap(), pl.groesse).toMutableMap()
         val ich = k?.let { kk ->
-            val p = s.spieler.partei ?: ""; val d = Inhalt.wkNachNr[kk.wk]
+            val p = s.spieler.partei ?: ""; val d = Daten.wk(s.szenario.datensatz, kk.wk)
             val lokal = normiert(proz.mapValues { (q, v) -> v * faktorWk(s, q, l, d, false) * (if (q == p) direktbonus(s, kk) else 1.0) * exp(s.normal() * 0.08) }.filterKeys { it != "son" })
             val erst = lokal[p]?.times(100) ?: 0.0; val siegt = kk.direkt && lokal.maxBy { it.value }.key == p; val n = sitze[p] ?: 0
             val direktAnteil = if (p == direktPartei) 0.5 else 0.15; val liste = (n * (1 - direktAnteil * 0.6)).toInt()

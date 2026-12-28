@@ -125,7 +125,7 @@ object Parteiwesen {
         val abst = 100 - s.spieler.pos.indices.sumOf { abs(s.spieler.pos[it] - pa.pos[it]) } / 14.0
         val wechsel = s.ich.statistik["austritte"] ?: 0
         if (abst < 30 || wechsel >= 3 && s.chance(0.6)) { s.ich.parteistatus = "keine"; s.chronik.add(0, Chronik(s.tag, "Partei", "Antrag abgelehnt: ${pa.kurz}", if (abst < 30) "Der Vorstand sieht zu große Unterschiede zu den Grundsätzen der Partei." else "Mehrere Parteiwechsel haben Zweifel geweckt.")); return }
-        s.spieler.partei = id; s.ich.parteistatus = "mitglied"; s.ich.eintritt = s.tag; s.ich.ansehen = (12.0 - wechsel * 3 + s.ich.bekannt / 5).coerceAtLeast(3.0); pa.mitglieder++
+        s.spieler.partei = id; s.ich.parteistatus = "mitglied"; s.ich.eintritt = s.tag; s.ich.ansehen = (12.0 - wechsel * 3 + s.ich.bekannt / 5).coerceAtLeast(3.0); pa.mitglieder++; Netzwerk.parteiwechsel(s, null, id)
         s.ich.werdegang += Chronik(s.tag, "Partei", "Eintritt: ${pa.name}"); s.chronik.add(0, Chronik(s.tag, "Partei", "Aufgenommen: ${pa.kurz}", "Willkommen im Ortsverband ${s.gemeinden[s.ich.gemeinde]?.name}."))
         ortsverband(s); val a = ansprechpartner(s)
         s.termine += Termin(s.neu("t"), (s.tag + 5).naechster(2), 2, "Ortsversammlung", s.gemeinden[s.ich.gemeinde]?.name ?: "", "versammlung", listOf(a.id), serie = 14)
@@ -135,7 +135,7 @@ object Parteiwesen {
         val pa = s.meinePartei ?: return
         pa.mitglieder = (pa.mitglieder - 1).coerceAtLeast(0)
         s.aemter.filter { it.person == ICH && it.typ.art in setOf("partei", "fraktion") }.forEach { Karriere.verliere(s, it, if (ausschluss) "Parteiausschluss" else "Parteiaustritt") }
-        s.personen.values.filter { it.partei == pa.id }.forEach { p -> p.beziehung?.let { it.loyalitaet = (it.loyalitaet - 25).coerceAtLeast(0); it.vertrauen = (it.vertrauen - 12).coerceAtLeast(0) }; if (p.beziehung != null) p.merke(s.tag, "Hat die Partei verlassen", -20) }
+        Netzwerk.parteiwechsel(s, pa.id, null); s.personen.values.forEach { p -> if (p.partei == pa.id && p.beziehung != null) p.merke(s.tag, "Hat die Partei verlassen", if (Netzwerk.stufe(p) == Netzwerk.FREUND) -7 else -20) }
         s.kandidaturen.filter { it.status in setOf("angemeldet", "aufgestellt") }.forEach { it.status = "zurückgezogen" }
         s.termine.removeAll { it.status == "offen" && it.tag >= s.tag && it.art in setOf("versammlung", "parteiwahl", "aufstellung") }
         if (s.kampagne != null) { pa.kasse += s.kampagne!!.budget; s.kampagne = null }

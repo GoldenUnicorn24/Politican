@@ -3,7 +3,7 @@ package de.politican.sim
 /** Nachrichten, Beziehungen und eigenständige Personen. Antworten entstehen lokal aus Zustand und Vorlagen. */
 object Kontakte {
     private fun thread(s: Spielstand, id: String) = s.threads.getOrPut(id) { Thread(id) }
-    fun erreichbarkeit(s: Spielstand, p: Person): Int { val r = s.hauptamt(p.id)?.typ?.rang ?: 0; val ich = s.hauptamt(ICH)?.typ?.rang ?: 0; return (92 - (r - ich).coerceAtLeast(0) * 0.9 + (p.beziehung?.gesamt ?: 15) * 0.45 + s.ich.bekannt * 0.12).toInt().coerceIn(6, 98) }
+    fun erreichbarkeit(s: Spielstand, p: Person): Int { if (p.kreis == Kreis.POLITIK) return Netzwerk.chance(Netzwerk.zugang(s, p)); val r = s.hauptamt(p.id)?.typ?.rang ?: 0; val ich = s.hauptamt(ICH)?.typ?.rang ?: 0; return (92 - (r - ich).coerceAtLeast(0) * 0.9 + (p.beziehung?.gesamt ?: 15) * 0.45 + s.ich.bekannt * 0.12).toInt().coerceIn(6, 98) }
     fun uebereinstimmung(s: Spielstand, p: Person): Int = (100 - p.pos.indices.sumOf { kotlin.math.abs(p.pos[it] - s.spieler.pos[it]) } / 14.0 * 1.35).toInt().coerceIn(0, 100)
 
     fun nachrichtVon(s: Spielstand, p: Person, text: String, optionen: List<ChatOption>? = null, hinweis: Boolean = false) {
@@ -13,7 +13,7 @@ object Kontakte {
 
     fun standardoptionen(s: Spielstand, p: Person): List<ChatOption> {
         val b = p.beziehung?.gesamt ?: 20; val o = mutableListOf(ChatOption("Wie läuft es bei dir?", "smalltalk", "freundlich"))
-        if (p.real) return listOf(ChatOption("Position der Partei erfragen", "position"), ChatOption("Um einen Termin bitten", "termin"), ChatOption("Rückmeldung zu einem Thema geben", "kritik"), ChatOption("Dank für das Engagement", "dank", "freundlich"))
+        if (p.real) return if (Netzwerk.stufe(p) < Netzwerk.BERUFLICH) listOf(ChatOption("Position der Partei erfragen", "position"), ChatOption("Um einen Termin bitten", "termin"), ChatOption("Dank für den Austausch", "dank", "freundlich")) else listOf(ChatOption("Wie läuft es bei dir?", "smalltalk", "freundlich"), ChatOption("Über ein Thema sprechen", "thema"), ChatOption("Ein Treffen vorschlagen", "treffen", "freundlich"), ChatOption("Dank für den Austausch", "dank", "freundlich"))
         val ps = s.ich.partnerschaft?.takeIf { it.person == p.id }
         if (ps != null) { o += ChatOption("Ich denke an dich.", "zuneigung", "herzlich"); o += ChatOption("Hast du heute Abend Zeit?", "treffen", "herzlich"); if (ps.zufrieden < 55) o += ChatOption("Es tut mir leid, ich war wenig da.", "entschuldigung", "herzlich"); o += ChatOption("Wie war dein Tag?", "alltag", "freundlich"); return o }
         when (p.kreis) {
@@ -45,9 +45,9 @@ object Kontakte {
     fun schreibe(s: Spielstand, id: String, text: String, absicht: Absicht): String {
         val p = s.personen[id] ?: return "Diese Person ist nicht mehr erreichbar."; val t = thread(s, id); if (t.heute != s.tag) { t.heute = s.tag; t.heuteAnzahl = 0 }
         t.nachrichten += Nachricht(s.tag, true, text.take(400)); t.ungelesen = 0; t.heuteAnzahl++; kuerze(t)
-        val b = Personal.kenne(s, p, if (p.real) 34 else 40, if (p.real) 30 else 34); p.zuletzt = s.tag
-        if (t.heuteAnzahl > 5) { t.nachrichten += Nachricht(s.tag, false, if (p.real) "Das Büro hat Ihre Nachrichten aufgenommen." else "Lass uns morgen weiterreden, ich muss jetzt los."); return "" }
-        if (p.real) { buero(s, p, t, absicht); return "" }
+        val b = p.beziehung ?: if (p.kreis == Kreis.POLITIK) Netzwerk.neu(s, p) else Personal.kenne(s, p, 40, 34); if (!p.real) { if (b.stufe == 0) { b.stufe = Netzwerk.BEKANNT; b.seit = s.tag; b.begegnungen++ }; p.zuletzt = s.tag }
+        if (t.heuteAnzahl > 5) { t.nachrichten += Nachricht(s.tag, false, if (p.real) "Für heute ist der Austausch beendet." else "Lass uns morgen weiterreden, ich muss jetzt los.", hinweis = p.real); return "" }
+        if (p.real) { oeffentlich(s, p, t, absicht); return "" }
         if (!s.chance(erreichbarkeit(s, p) / 100.0) && t.heuteAnzahl == 1 && p.kreis == Kreis.POLITIK) { s.story.ketten += "antwort:$id:${absicht.art}:${absicht.ton}:${absicht.feld ?: -1}:${absicht.sicherheit}" to s.tag + s.zwischen(1, 3); return "Noch keine Antwort. ${p.vor} ist beschäftigt." }
         antworte(s, p, absicht); return ""
     }
@@ -109,31 +109,47 @@ object Kontakte {
         return t.replace("{vor}", s.spieler.vor).replace("{name}", p?.name ?: "Jemand").replace("{nvor}", p?.vor ?: "Jemand").replace("{feld}", f.titel).replace("{linie}", if (v < -25) f.links else if (v > 25) f.rechts else "ein ausgewogener Weg").replace("{ort}", s.gemeinden[s.ich.gemeinde]?.name ?: "der Stadt").replace("{land}", landname(s.spieler.land)).replace("{partei}", thema)
             .replace("{tag}", z.substringAfter(":", "bald")).replace("{termin}", z).replace("{beruf}", p?.beruf ?: "").replace("{partner}", s.ich.partnerschaft?.let { s.personen[it.person]?.vor } ?: "jemand").replace("{kind}", s.ich.kinder.firstOrNull()?.vor ?: "das Kind").replace("{amt}", s.titel(ICH).substringBefore(" ·")).replace("{hobby}", s.ich.hobbys.firstOrNull() ?: "Sport")
     }
-    /** Reale Amtsträger antworten nie persönlich: Es schreibt ein fiktives Büro mit neutralen Texten. */
-    private fun buero(s: Spielstand, p: Person, t: Thread, a: Absicht) {
-        val b = p.beziehung!!; val ok = s.chance(erreichbarkeit(s, p) / 130.0); b.respekt = (b.respekt + 1).coerceAtMost(70)
-        val x = when { a.art == "angriff" -> { b.sympathie = (b.sympathie - 8).coerceAtLeast(0); "Das Büro nimmt Hinweise gern entgegen, bittet aber um einen sachlichen Ton." }
-            a.art in setOf("termin", "treffen") -> if (ok) { val d = s.tag + s.zwischen(6, 20); s.termine += Termin(s.neu("t"), d, 1, "Arbeitsgespräch, Büro ${p.nach}", "Abgeordnetenbüro", "arbeitsgespraech", listOf(p.id)); "Das Büro bietet einen Termin am ${d.kurz()} an. Bitte bringen Sie eine kurze Vorlage mit." } else "Für einen persönlichen Termin gibt es derzeit keine freien Zeiten. Das Büro verweist auf die Fachreferate."
-            a.art in setOf("thema", "position", "frage") -> "Das Büro verweist auf die öffentlich zugänglichen Beschlüsse und das Programm. Ihre Anregung geht an das Fachreferat${a.feld?.let { " ${Feld.entries[it].titel}" } ?: ""}."
-            a.art in setOf("dank", "lob") -> "Das Büro bedankt sich für die freundliche Rückmeldung."; a.art == "unterstuetzung" -> "Das Büro bittet um Verständnis: Zu innerparteilichen Bewerbungen gibt es keine Empfehlungen." ; else -> "Vielen Dank für Ihre Nachricht. Das Büro hat Ihr Anliegen aufgenommen." }
-        t.nachrichten += Nachricht(s.tag, false, x, hinweis = true); t.optionen = standardoptionen(s, p)
+    /** Reale Personen: keine erfundene wörtliche Rede. Ohne Kontakt antwortet ein Büro, danach beschreibt eine Notiz den simulierten Austausch. */
+    private fun oeffentlich(s: Spielstand, p: Person, t: Thread, a: Absicht) {
+        val b = p.beziehung!!; val f = if (t.heuteAnzahl <= 2) 1 else 0; val feld = a.feld?.let { Feld.entries[it] }
+        val x = if (b.stufe < Netzwerk.BEKANNT) when {
+            a.art == "angriff" -> { b.sympathie = (b.sympathie - 8).coerceAtLeast(0); "Das Büro nimmt Hinweise gern entgegen, bittet aber um einen sachlichen Ton." }
+            a.art in setOf("termin", "treffen") -> "Das Büro bittet um eine kurze Vorstellung. Nutze dafür „Kontakt aufnehmen“ im Profil."
+            a.art in setOf("thema", "position", "frage") -> "Das Büro verweist auf die öffentlich zugänglichen Beschlüsse und das Programm${feld?.let { ". Deine Anregung geht an das Fachreferat ${it.titel}" } ?: ""}."
+            a.art == "unterstuetzung" -> "Das Büro bittet um Verständnis: Zu innerparteilichen Bewerbungen gibt es keine Empfehlungen."
+            else -> "Das Büro bestätigt den Eingang deiner Nachricht."
+        } else when (a.art) {
+            "angriff" -> { b.sympathie = (b.sympathie - 12).coerceAtLeast(0); b.vertrauen = (b.vertrauen - 9).coerceAtLeast(0); b.rivalitaet = (b.rivalitaet + 10).coerceAtMost(100); p.merke(s.tag, "Schroffe Nachricht von dir", -14); "${p.name} reagiert zurückhaltend auf den Ton deiner Nachricht." }
+            "termin", "treffen" -> { val art = Netzwerk.NACH_ID.getValue(if (b.stufe >= Netzwerk.VERTRAUT) "spaziergang" else if (b.stufe >= Netzwerk.BERUFLICH) "kaffee" else "arbeitstermin"); val r = Netzwerk.kontakt(s, p, art); if (r.ok) return; t.nachrichten += Nachricht(s.tag, false, "(Simulation) ${r.text}", hinweis = true); return }
+            "thema", "position", "frage" -> { val i = a.feld ?: s.themen.indices.maxBy { s.themen[it] }; val d = kotlin.math.abs(p.pos[i] - s.spieler.pos[i]); b.respekt = (b.respekt + f).coerceAtMost(100); if (d < 35) b.sympathie = (b.sympathie + f).coerceAtMost(100); "Ihr tauscht euch über ${Feld.entries[i].titel} aus. " + if (d < 35) "In vielem liegt ihr nah beieinander." else "Ihr seht es verschieden, bleibt aber im Gespräch." }
+            "dank", "lob" -> { b.sympathie = (b.sympathie + f).coerceAtMost(100); "${p.name} freut sich über die Rückmeldung." }
+            "entschuldigung" -> { b.vertrauen = (b.vertrauen + 2 * f).coerceAtMost(100); b.rivalitaet = (b.rivalitaet - 4 * f).coerceAtLeast(0); "${p.name} nimmt die Entschuldigung an." }
+            "unterstuetzung" -> "${p.name} hält sich bei Bewerbungen heraus. Freundschaft und Ämter bleiben getrennt."
+            "zuneigung" -> "Ihr bleibt freundlich und beim Politischen. Romantische Geschichten erzählt das Spiel nur mit erfundenen Figuren."
+            "kritik" -> { b.respekt = (b.respekt + if (b.vertrauen > 50) f else -f).coerceIn(0, 100); "${p.name} nimmt die Kritik zur Kenntnis." }
+            else -> { b.sympathie = (b.sympathie + f).coerceAtMost(100); s.waehle(listOf("Ein kurzer, freundlicher Austausch mit ${p.name}.", "${p.name} erkundigt sich nach deiner Arbeit.", "Ihr schreibt ein paar Zeilen hin und her.")) }
+        }
+        t.nachrichten += Nachricht(s.tag, false, if (b.stufe < Netzwerk.BEKANNT) x else "(Simulation) $x", hinweis = true); t.optionen = standardoptionen(s, p); kuerze(t)
     }
     fun begruessung(s: Spielstand) {
-        s.personen.values.firstOrNull { it.kreis == Kreis.PRIVAT && it.id != s.ich.partnerschaft?.person && it.beziehung != null }?.let { nachrichtVon(s, it, fuelle(s, it, "Frohes neues Jahr, {vor}! Was hast du dir vorgenommen?")) }
+        s.personen.values.firstOrNull { it.kreis == Kreis.PRIVAT && it.id != s.ich.partnerschaft?.person && it.beziehung != null }?.let { nachrichtVon(s, it, fuelle(s, it, if (s.tag.datum.dayOfYear < 15) "Frohes neues Jahr, {vor}! Was hast du dir vorgenommen?" else "Na, {vor}? Lange nichts gehört. Was hast du dir vorgenommen?")) }
         if (s.spieler.partei != null) { val a = Parteiwesen.ansprechpartner(s); nachrichtVon(s, a, fuelle(s, a, if (s.meinePartei?.eigene == true) "Am {ort} liegt es nicht. Wir haben ein Programm und acht Leute, die daran glauben. Bereitest du die Gründungsversammlung vor?" else "Hallo {vor}, nächste Woche ist Ortsversammlung. Komm vorbei, ich stelle dir ein paar Leute vor.").replace("Am ${s.gemeinden[s.ich.gemeinde]?.name} liegt es nicht. ", "")); if (s.meinePartei?.eigene != true) s.termine += Termin(s.neu("t"), (s.tag + 7).naechster(2), 2, "Ortsversammlung", s.gemeinden[s.ich.gemeinde]?.name ?: "", "versammlung", listOf(a.id), serie = 14) }
-        s.ich.partnerschaft?.let { ps -> s.personen[ps.person]?.let { p -> nachrichtVon(s, p, if (ps.stufe in Leben.PAARSTUFEN) "Schön, dass wir den Jahresanfang zusammen haben. Freitagabend gehört uns, ja?" else "Hey, hier ist ${p.vor}. Schön, dass wir Nummern getauscht haben.") } }
+        s.ich.partnerschaft?.let { ps -> s.personen[ps.person]?.let { p -> nachrichtVon(s, p, if (ps.stufe in Leben.PAARSTUFEN) (if (s.tag.datum.dayOfYear < 15) "Schön, dass wir den Jahresanfang zusammen haben. " else "") + "Freitagabend gehört uns, ja?" else "Hey, hier ist ${p.vor}. Schön, dass wir Nummern getauscht haben.") } }
     }
-    fun partnerNachricht(s: Spielstand, ps: Partnerschaft, p: Person) { val a = if (ps.stufe !in Leben.PAARSTUFEN) "von_kennenlernen" else if (ps.zufrieden < 35) "von_partner_kritisch" else if (s.ich.stress > 62) "von_partner_sorge" else "von_partner"; Inhalt.chat.filter { it.absicht == a }.flatMap { it.texte }.let { if (it.isNotEmpty()) nachrichtVon(s, p, fuelle(s, p, s.waehle(it))) } }
+    fun partnerNachricht(s: Spielstand, ps: Partnerschaft, p: Person) { val a = if (ps.stufe !in Leben.PAARSTUFEN) "von_kennenlernen" else if (ps.zufrieden < 35) "von_partner_kritisch" else if (s.ich.stress > 62) "von_partner_sorge" else "von_partner"; Inhalt.chat.filter { it.absicht == a }.flatMap { it.texte }.map { fuelle(s, p, it) }.let { l -> if (l.isNotEmpty()) nachrichtVon(s, p, frisch(s, l)) } }
+
+    /** Wählt einen Text, den zuletzt niemand geschickt hat. */
+    private fun frisch(s: Spielstand, l: List<String>): String { val alt = s.threads.values.flatMap { it.nachrichten.takeLast(6) }.filter { !it.ich && s.tag - it.tag < 240 }.map { it.text }.toSet(); return s.waehle(l.filter { it !in alt }.ifEmpty { l }) }
 
     /** Eigene Initiative von NPCs: Einladungen, Kritik, Glückwünsche, Bitten. */
     fun woche(s: Spielstand) {
         val bek = s.personen.values.filter { it.beziehung != null && it.aktiv && !it.real && it.id != ICH && it.id != s.ich.partnerschaft?.person }
-        for (p in bek) { val b = p.beziehung!!; p.woche = wochenplan(s, p); if (s.tag - p.zuletzt > 120 && s.chance(0.3)) { b.sympathie = (b.sympathie - 1).coerceAtLeast(12); b.vertrauen = (b.vertrauen - 1).coerceAtLeast(10) }; if (b.rivalitaet > 0 && s.chance(0.2)) b.rivalitaet--
+        for (p in bek) { val b = p.beziehung!!; p.woche = wochenplan(s, p); if (b.rivalitaet > 0 && s.chance(0.2)) b.rivalitaet--
             // NPCs reagieren auch untereinander.
             if (p.kreis == Kreis.POLITIK && s.chance(0.12)) { val o = bek.filter { it.partei == p.partei && it.id != p.id && it.kreis == Kreis.POLITIK }; if (o.isNotEmpty()) { val q = s.waehle(o); val nah = 100 - (0..13).sumOf { kotlin.math.abs(p.pos[it] - q.pos[it]) } / 14; val v = ((p.netz[q.id] ?: 50) + (nah - 82) / 4 + s.zwischen(-3, 3)).coerceIn(0, 100); p.netz[q.id] = v; q.netz[p.id] = v; if (p.netz.size > 14) p.netz.remove(p.netz.keys.first()) } } }
         val w = bek.filter { (s.threads[it.id]?.ungelesen ?: 0) == 0 && s.tag - it.zuletzt > 9 }.sortedByDescending { it.beziehung!!.gesamt + s.zufall(50) }.take(if (s.chance(0.55)) 1 else if (s.chance(0.3)) 2 else 0)
         for (p in w) { val b = p.beziehung!!; val art = when { p.kreis == Kreis.POLITIK && b.rivalitaet > 45 -> "von_rivale"; p.kreis == Kreis.POLITIK && b.gesamt < 28 -> "von_kritik"; p.kreis == Kreis.POLITIK -> if (s.chance(0.5)) "von_partei" else "von_thema"; p.kreis == Kreis.STAB -> "von_stab"; p.kreis == Kreis.MEDIEN -> "von_medien"; p.kreis == Kreis.FAMILIE -> "von_familie"; else -> "von_freund" }
-            Inhalt.chat.filter { it.absicht == art }.flatMap { it.texte }.let { if (it.isNotEmpty()) nachrichtVon(s, p, fuelle(s, p, s.waehle(it))) }; p.zuletzt = s.tag }
+            Inhalt.chat.filter { it.absicht == art }.flatMap { it.texte }.map { fuelle(s, p, it) }.let { l -> if (l.isNotEmpty()) nachrichtVon(s, p, frisch(s, l)) }; p.zuletzt = s.tag }
     }
     private fun wochenplan(s: Spielstand, p: Person): String = when (p.kreis) { Kreis.POLITIK -> s.waehle(listOf("Sitzungen und Telefonate", "Infostand am Samstag", "Arbeitskreis vorbereiten", "Gespräche für die nächste Wahl", "Fachtagung in der Landeshauptstadt", "Wahlkreistermine")); Kreis.MEDIEN -> s.waehle(listOf("Recherche", "Redaktionsschluss am Donnerstag", "Reportage")); Kreis.STAB -> s.waehle(listOf("Terminplanung", "Vermerke schreiben", "Presseübersicht")); else -> s.waehle(listOf("viel Arbeit", "Sport am Dienstag", "Besuch am Wochenende", "Umzug planen", "Zeit für die Familie", "Fortbildung")) }
 

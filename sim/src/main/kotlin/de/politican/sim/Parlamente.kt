@@ -3,7 +3,7 @@ package de.politican.sim
 import kotlin.math.exp
 
 object Parlamente {
-    val AUSSCHUESSE = linkedMapOf("haushalt" to "Haushalt", "arbeit" to "Arbeit und Soziales", "inneres" to "Inneres", "wirtschaft" to "Wirtschaft", "verteidigung" to "Verteidigung", "aussen" to "Auswärtiges", "bildung" to "Bildung", "gesundheit" to "Gesundheit", "verkehr" to "Verkehr", "umwelt" to "Umwelt", "europa" to "Europa", "recht" to "Recht")
+    val AUSSCHUESSE = linkedMapOf("haushalt" to "Haushalt", "arbeit" to "Arbeit und Soziales", "inneres" to "Inneres", "wirtschaft" to "Wirtschaft", "verteidigung" to "Verteidigung", "aussen" to "Auswärtiges", "bildung" to "Bildung", "gesundheit" to "Gesundheit", "verkehr" to "Verkehr", "umwelt" to "Umwelt", "europa" to "Europa", "recht" to "Recht und Verbraucherschutz", "finanzen" to "Finanzen", "digital" to "Digitales", "forschung" to "Forschung und Technologie", "landwirtschaft" to "Landwirtschaft", "bauen" to "Bauen und Wohnen", "entwicklung" to "Wirtschaftliche Zusammenarbeit", "menschenrechte" to "Menschenrechte", "petition" to "Petitionen", "sport" to "Sport und Ehrenamt", "tourismus" to "Tourismus", "kultur" to "Kultur und Medien", "wahlpruefung" to "Wahlprüfung")
 
     fun module(v: Vorlage): List<Massnahme> = module(v.massnahme)
     fun module(ids: String): List<Massnahme> = ids.split("+").mapNotNull { Inhalt.massnahmeNachId[it] }

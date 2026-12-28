@@ -53,13 +53,13 @@ object Regieren {
     }
     private fun verteileRessorts(s: Spielstand, b: Regierungsbildung) {
         val pl = s.parlamente.getValue(b.parlament); val alle = listOf(b.fuehrung) + b.partner; b.ressorts.clear()
-        val keys = if (b.parlament == "BT") RESSORTS.keys.toList() else LANDESRESSORTS.keys.toList()
+        val keys = if (b.parlament == "BT") s.bundesressorts.keys.toList() else LANDESRESSORTS.keys.toList()
         val quoten = Wahlen.sainteLague(alle.associateWith { (pl.sitze[it] ?: 1).toLong() }, keys.size).toMutableMap()
         val wunsch = alle.associateWith { p -> val pos = s.parteien.getValue(p).pos; keys.sortedByDescending { r -> neigung(pos, r) } }
         val frei = keys.toMutableSet(); if (b.parlament == "BT") { b.ressorts["kanzleramt"] = b.fuehrung; frei -= "kanzleramt"; quoten.merge(b.fuehrung, -1, Int::plus) }
         while (frei.isNotEmpty()) { var gezogen = false; for (p in alle.sortedBy { if (it == b.fuehrung) 1 else 0 }) if ((quoten[p] ?: 0) > 0) { wunsch.getValue(p).firstOrNull { it in frei }?.let { b.ressorts[it] = p; frei -= it; quoten.merge(p, -1, Int::plus); gezogen = true } }; if (!gezogen) { frei.toList().forEach { b.ressorts[it] = b.fuehrung }; frei.clear() } }
     }
-    private fun neigung(pos: IntArray, r: String): Int = when (r) { "finanzen" -> 60 + pos[Feld.STEUERN.ordinal] / 3; "wirtschaft" -> 45 + pos[0] / 3; "inneres" -> 40 + pos[6] / 2; "arbeit", "soziales" -> 42 - pos[1] / 2; "umwelt" -> 20 - pos[10] / 2; "verteidigung" -> 35 + pos[9] / 3; "aussen" -> 50 - pos[8] / 5; "justiz" -> 30 - pos[11] / 3; "familie" -> 22 - pos[11] / 4; "verkehr" -> 38 + pos[13] / 5; "gesundheit" -> 34 - pos[1] / 5; "bildung" -> 33 - pos[4] / 5; "landwirtschaft" -> 24 + pos[10] / 3; "bauen" -> 28 - pos[0] / 5; "entwicklung" -> 16 - pos[8] / 4; else -> 25 }
+    private fun neigung(pos: IntArray, r: String): Int = when (r) { "finanzen" -> 60 + pos[Feld.STEUERN.ordinal] / 3; "wirtschaft" -> 45 + pos[0] / 3; "inneres" -> 40 + pos[6] / 2; "arbeit", "soziales" -> 42 - pos[1] / 2; "umwelt" -> 20 - pos[10] / 2; "verteidigung" -> 35 + pos[9] / 3; "aussen" -> 50 - pos[8] / 5; "justiz" -> 30 - pos[11] / 3; "familie" -> 22 - pos[11] / 4; "verkehr" -> 38 + pos[13] / 5; "gesundheit" -> 34 - pos[1] / 5; "bildung" -> 33 - pos[4] / 5; "landwirtschaft" -> 24 + pos[10] / 3; "bauen" -> 28 - pos[0] / 5; "entwicklung" -> 16 - pos[8] / 4; "digital" -> 24 + pos[7] / 4; else -> 25 }
 
     /** Zufriedenheit eines Partners mit dem Verhandlungsstand, als Faktoren. */
     fun zufriedenheit(s: Spielstand, b: Regierungsbildung, p: String): List<Faktor> {
@@ -172,11 +172,11 @@ object Regieren {
     private fun angebot(s: Spielstand, r: Regierung) {
         val p = s.spieler.partei ?: return; if (p !in r.parteien || s.hat(AmtTyp.KANZLER) || !(s.hat(AmtTyp.MDB) || s.hat(AmtTyp.PARTEIVORSITZ) || s.hat(AmtTyp.LANDESVORSITZ) || s.hat(AmtTyp.MP))) return
         val wert = s.ich.ansehen * 0.5 + s.ich.bekannt * 0.35 + s.spieler.attr[Attr.FACHWISSEN.ordinal] * 0.25 + (if (s.hat(AmtTyp.PARTEIVORSITZ)) 45 else 0) - (if (s.aemterVon(ICH).any { it.typ.rang >= 40 && s.tag - it.seit > 700 }) 0 else 14) + (if (s.hat(AmtTyp.FRAKTIONSVORSTAND) || s.hat(AmtTyp.SPRECHER) || s.hat(AmtTyp.AUSSCHUSSVORSITZ)) 9 else 0)
-        val res = RESSORTS.keys.filter { x -> s.inhaber(AmtTyp.MINISTER, x)?.partei == p }
+        val res = s.bundesressorts.keys.filter { x -> s.inhaber(AmtTyp.MINISTER, x)?.partei == p }
         if (res.isEmpty()) return
         val best = res.maxBy { x -> s.ich.fachgebiete.entries.sumOf { (f, w) -> if (feldRessort(f) == x) w else 0 } + s.zufall(8) }
-        if (wert > 78 * s.szenario.schwierigkeit.ki) s.entscheidungen += Entscheidung(s.neu("d"), "minister", "Angebot: Bundesministerium", "Du sollst das Ressort ${RESSORTS[best]} übernehmen. Damit wächst deine Verantwortung, freie Abende werden selten.", listOf(Option("Annehmen"), Option("Ablehnen")), s.tag + 5, true, ref = best, vorgabe = 1, seit = s.tag)
-        else if (wert > 50 && s.hat(AmtTyp.MDB)) s.entscheidungen += Entscheidung(s.neu("d"), "staatssekretaer", "Angebot: Parlamentarische Staatssekretärin / Staatssekretär", "Du könntest das Ressort ${RESSORTS[best]} als Parlamentarische/r Staatssekretär/in unterstützen.", listOf(Option("Annehmen"), Option("Ablehnen")), s.tag + 5, true, ref = best, vorgabe = 1, seit = s.tag)
+        if (wert > 78 * s.szenario.schwierigkeit.ki) s.entscheidungen += Entscheidung(s.neu("d"), "minister", "Angebot: Bundesministerium", "Du sollst das Ressort ${s.bundesressorts[best]} übernehmen. Damit wächst deine Verantwortung, freie Abende werden selten.", listOf(Option("Annehmen"), Option("Ablehnen")), s.tag + 5, true, ref = best, vorgabe = 1, seit = s.tag)
+        else if (wert > 50 && s.hat(AmtTyp.MDB)) s.entscheidungen += Entscheidung(s.neu("d"), "staatssekretaer", "Angebot: Parlamentarische Staatssekretärin / Staatssekretär", "Du könntest das Ressort ${s.bundesressorts[best]} als Parlamentarische/r Staatssekretär/in unterstützen.", listOf(Option("Annehmen"), Option("Ablehnen")), s.tag + 5, true, ref = best, vorgabe = 1, seit = s.tag)
     }
 
     fun kabinettFuellen(s: Spielstand, ressorts: Map<String, String> = emptyMap()) {
@@ -191,7 +191,7 @@ object Regieren {
     fun ernenne(s: Spielstand, ressort: String, id: String, still: Boolean = false) {
         s.aemter.filter { it.typ == AmtTyp.MINISTER && it.ref == ressort }.forEach { if (it.person == ICH) Karriere.verliere(s, it, "Kabinettsumbildung") else s.aemter.remove(it) }
         if (id == ICH) Karriere.erhalte(s, AmtTyp.MINISTER, ressort) else s.aemter += Amt(AmtTyp.MINISTER, ressort, id, s.tag)
-        if (!still) Medien.bericht(s, "Bund", "${RESSORTS[ressort]}: ${s.personen[id]?.name} übernimmt", "Das Kabinett wird an dieser Stelle neu besetzt.", 3, "bellevue")
+        if (!still) Medien.bericht(s, "Bund", "${s.bundesressorts[ressort]}: ${s.personen[id]?.name} übernimmt", "Das Kabinett wird an dieser Stelle neu besetzt.", 3, "bellevue")
     }
 
     private fun sackgasse(s: Spielstand, b: Regierungsbildung) {

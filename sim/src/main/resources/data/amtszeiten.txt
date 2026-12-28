@@ -1,0 +1,487 @@
+# person|partei|Funktion|von|bis|Quelle|amtlicher Titel
+# leeres von = vor dem 01.01.2024, leeres bis = am 28.12.2026 im Amt. Landesministerien der Quelle br gelten nur für den Stichtag 28.12.2026.
+paus|gru|AUSSCHUSSVORSITZ:arbeit|2025-05-21|2025-06-25|bt|
+m11004392|spd|AUSSCHUSSVORSITZ:arbeit|2025-06-25||bt|
+m11002718|cdu|AUSSCHUSSVORSITZ:aussen|2025-05-21||bt|
+m11004088|lin|AUSSCHUSSVORSITZ:bauen|2025-05-21||bt|
+esken|spd|AUSSCHUSSVORSITZ:bildung|2025-05-21||bt|
+m11004264|csu|AUSSCHUSSVORSITZ:digital|2025-05-21||bt|
+m11004414|csu|AUSSCHUSSVORSITZ:entwicklung|2025-05-21||bt|
+hofreiter|gru|AUSSCHUSSVORSITZ:europa|2025-05-21||bt|
+m11003544|cdu|AUSSCHUSSVORSITZ:finanzen|2025-05-21|2025-06-25|bt|
+m11005067|lin|AUSSCHUSSVORSITZ:finanzen|2025-06-25||bt|
+lauterbach|spd|AUSSCHUSSVORSITZ:forschung|2025-05-21||bt|
+m11005137|spd|AUSSCHUSSVORSITZ:gesundheit|2025-05-21||bt|
+m11003264|cdu|AUSSCHUSSVORSITZ:haushalt|2025-05-21|2025-06-25|bt|
+paus|gru|AUSSCHUSSVORSITZ:haushalt|2025-06-25||bt|
+m11003636|csu|AUSSCHUSSVORSITZ:inneres|2025-05-21|2025-06-25|bt|
+m11004845|cdu|AUSSCHUSSVORSITZ:inneres|2025-06-25||bt|
+m11004801|gru|AUSSCHUSSVORSITZ:kultur|2025-05-21||bt|
+m11004269|cdu|AUSSCHUSSVORSITZ:landwirtschaft|2025-05-21||bt|
+m11004052|cdu|AUSSCHUSSVORSITZ:menschenrechte|2025-05-21||bt|
+m11004108|cdu|AUSSCHUSSVORSITZ:petition|2025-05-21|2025-06-25|bt|
+m11005444|csu|AUSSCHUSSVORSITZ:petition|2025-06-25||bt|
+m11003815|cdu|AUSSCHUSSVORSITZ:recht|2025-05-21||bt|
+m11004124|spd|AUSSCHUSSVORSITZ:sport|2025-05-21||bt|
+m11004323|cdu|AUSSCHUSSVORSITZ:tourismus|2025-05-21||bt|
+m11004672|lin|AUSSCHUSSVORSITZ:umwelt|2025-05-21||bt|
+m11005402|gru|AUSSCHUSSVORSITZ:verkehr|2025-05-21||bt|
+m11005193|cdu|AUSSCHUSSVORSITZ:verteidigung|2025-05-21||bt|
+m11005096|spd|AUSSCHUSSVORSITZ:wahlpruefung|2025-05-21||bt|
+m11003639|cdu|AUSSCHUSSVORSITZ:wirtschaft|2025-05-21||bt|
+kloeckner|cdu|BTPRAESIDENT|2025-03-25||bt|
+nagel||BUNDESBANK|||bundesbank.de|
+steinmeier||BUNDESPRAESIDENT|||breg|
+schwesig|spd|BUNDESRATSPRAESIDENT||2024-11-01|br|
+rehlinger|spd|BUNDESRATSPRAESIDENT|2024-11-01|2025-11-01|br|
+bovenschulte|spd|BUNDESRATSPRAESIDENT|2025-11-01|2026-11-01|br|
+wuest|cdu|BUNDESRATSPRAESIDENT|2026-11-01||br|
+harbarth||BVERFGPRAESIDENT|||presse|
+vonderleyen|cdu|EUKOMMISSION|||presse|
+chrupalla|afd|FRAKTIONSVORSITZ:BT:afd|2021-10-26|2025-03-25|bt|
+weidel|afd|FRAKTIONSVORSITZ:BT:afd|2021-10-26|2025-03-25|bt|
+chrupalla|afd|FRAKTIONSVORSITZ:BT:afd|2025-03-25||bt|
+weidel|afd|FRAKTIONSVORSITZ:BT:afd|2025-03-25||bt|
+wagenknecht|bsw|FRAKTIONSVORSITZ:BT:bsw|2024-02-02|2025-03-25|bt|
+duerr|fdp|FRAKTIONSVORSITZ:BT:fdp|2021-12-08|2025-03-25|bt|
+droege|gru|FRAKTIONSVORSITZ:BT:gru|2021-12-07|2025-03-25|bt|
+hasselmann|gru|FRAKTIONSVORSITZ:BT:gru|2021-12-07|2025-03-25|bt|
+droege|gru|FRAKTIONSVORSITZ:BT:gru|2025-03-25||bt|
+hasselmann|gru|FRAKTIONSVORSITZ:BT:gru|2025-03-25||bt|
+m11003034|lin|FRAKTIONSVORSITZ:BT:lin|2024-02-02|2024-02-20|bt|
+reichinnek|lin|FRAKTIONSVORSITZ:BT:lin|2024-02-20|2025-03-25|bt|
+pellmann|lin|FRAKTIONSVORSITZ:BT:lin|2024-02-20|2025-03-25|bt|
+pellmann|lin|FRAKTIONSVORSITZ:BT:lin|2025-03-25||bt|
+reichinnek|lin|FRAKTIONSVORSITZ:BT:lin|2025-03-25||bt|
+muetzenich|spd|FRAKTIONSVORSITZ:BT:spd|2021-10-26|2025-02-26|bt|
+klingbeil|spd|FRAKTIONSVORSITZ:BT:spd|2025-02-26|2025-03-25|bt|
+klingbeil|spd|FRAKTIONSVORSITZ:BT:spd|2025-03-25|2025-05-07|bt|
+miersch|spd|FRAKTIONSVORSITZ:BT:spd|2025-05-07||bt|
+merz|cdu|FRAKTIONSVORSITZ:BT:union|2022-02-15|2025-03-25|bt|
+merz|cdu|FRAKTIONSVORSITZ:BT:union|2025-02-25|2025-05-05|bt|
+spahn|cdu|FRAKTIONSVORSITZ:BT:union|2025-05-05|2026-07-18|bt|
+frei|cdu|FRAKTIONSVORSITZ:BT:union|2026-07-29||bt|
+eralp|lin|FRAKTIONSVORSITZ:LT-BE:lin|2026-10-20||presse|
+hagel|cdu|FRAKTIONSVORSITZ:LT-BW:cdu||2026-05-12|lt|
+thering|cdu|FRAKTIONSVORSITZ:LT-HH:cdu|||lt|
+siegmund|afd|FRAKTIONSVORSITZ:LT-ST:afd||2026-12-08|lt|
+voigt|cdu|FRAKTIONSVORSITZ:LT-TH:cdu||2024-12-12|lt|
+m11004836|afd|FRAKTIONSVORSTAND:BT:afd|2021-10-26|2025-03-25|bt|
+m11004905|afd|FRAKTIONSVORSTAND:BT:afd|2021-10-26|2025-03-25|bt|
+m11004788|afd|FRAKTIONSVORSTAND:BT:afd|2023-10-10|2025-03-25|bt|
+m11004778|afd|FRAKTIONSVORSTAND:BT:afd|2023-10-10|2025-03-25|bt|
+m11004836|afd|FRAKTIONSVORSTAND:BT:afd|2025-03-25||bt|
+m11004721|afd|FRAKTIONSVORSTAND:BT:afd|2025-03-25||bt|
+m11004788|afd|FRAKTIONSVORSTAND:BT:afd|2025-03-25||bt|
+m11004778|afd|FRAKTIONSVORSTAND:BT:afd|2025-03-25||bt|
+m11004905|afd|FRAKTIONSVORSTAND:BT:afd|2025-03-25||bt|
+m11003753|bsw|FRAKTIONSVORSTAND:BT:bsw|2024-02-02|2025-03-25|bt|
+m11004786|fdp|FRAKTIONSVORSTAND:BT:fdp|2021-12-08|2025-03-25|bt|
+m11004789|fdp|FRAKTIONSVORSTAND:BT:fdp|2021-12-08|2025-03-25|bt|
+m11004941|fdp|FRAKTIONSVORSTAND:BT:fdp|2021-12-08|2025-03-25|bt|
+m11004820|fdp|FRAKTIONSVORSTAND:BT:fdp|2021-12-08|2025-03-25|bt|
+m11004796|fdp|FRAKTIONSVORSTAND:BT:fdp|2021-12-08|2025-03-25|bt|
+m11003802|fdp|FRAKTIONSVORSTAND:BT:fdp|2023-09-19|2025-03-25|bt|
+m11004106|gru|FRAKTIONSVORSTAND:BT:gru|2021-10-26|2025-03-25|bt|
+m11004123|gru|FRAKTIONSVORSTAND:BT:gru|2021-10-26|2025-03-25|bt|
+m11004072|gru|FRAKTIONSVORSTAND:BT:gru|2021-12-07|2025-03-25|bt|
+m11004429|gru|FRAKTIONSVORSTAND:BT:gru|2021-12-07|2025-03-25|bt|
+m11005011|gru|FRAKTIONSVORSTAND:BT:gru|2022-05-10|2025-03-25|bt|
+m11004429|gru|FRAKTIONSVORSTAND:BT:gru|2025-04-29||bt|
+m11005104|gru|FRAKTIONSVORSTAND:BT:gru|2025-04-29||bt|
+m11004123|gru|FRAKTIONSVORSTAND:BT:gru|2025-04-29||bt|
+m11004106|gru|FRAKTIONSVORSTAND:BT:gru|2025-04-29||bt|
+m11005011|gru|FRAKTIONSVORSTAND:BT:gru|2025-04-29||bt|
+m11004715|lin|FRAKTIONSVORSTAND:BT:lin|2024-02-20|2025-03-25|bt|
+m11003584|lin|FRAKTIONSVORSTAND:BT:lin|2024-02-20|2025-03-25|bt|
+m11004288|lin|FRAKTIONSVORSTAND:BT:lin|2024-04-09|2025-03-25|bt|
+m11004653|lin|FRAKTIONSVORSTAND:BT:lin|2024-04-09|2025-03-25|bt|
+m11004041|lin|FRAKTIONSVORSTAND:BT:lin|2025-06-24||bt|
+pantisano|lin|FRAKTIONSVORSTAND:BT:lin|2025-06-24|2026-07-07|bt|
+m11005411|lin|FRAKTIONSVORSTAND:BT:lin|2025-06-24||bt|
+m11005464|lin|FRAKTIONSVORSTAND:BT:lin|2025-06-24||bt|
+wissler|lin|FRAKTIONSVORSTAND:BT:lin|2025-06-24||bt|
+m11005289|lin|FRAKTIONSVORSTAND:BT:lin|2025-06-24||bt|
+m11005421|lin|FRAKTIONSVORSTAND:BT:lin|2026-07-07||bt|
+hubertz|spd|FRAKTIONSVORSTAND:BT:spd|2021-12-09|2025-03-25|bt|
+m11003830|spd|FRAKTIONSVORSTAND:BT:spd|2021-12-09|2025-03-25|bt|
+m11003816|spd|FRAKTIONSVORSTAND:BT:spd|2021-12-09|2025-03-25|bt|
+miersch|spd|FRAKTIONSVORSTAND:BT:spd|2021-12-09|2025-03-25|bt|
+m11004296|spd|FRAKTIONSVORSTAND:BT:spd|2021-12-09|2025-03-25|bt|
+m11004444|spd|FRAKTIONSVORSTAND:BT:spd|2021-12-09|2025-03-25|bt|
+m11004378|spd|FRAKTIONSVORSTAND:BT:spd|2021-12-09|2025-03-25|bt|
+m11004401|spd|FRAKTIONSVORSTAND:BT:spd|2021-12-09|2025-03-25|bt|
+m11005131|spd|FRAKTIONSVORSTAND:BT:spd|2025-05-07||bt|
+m11005267|spd|FRAKTIONSVORSTAND:BT:spd|2025-05-07||bt|
+m11004710|spd|FRAKTIONSVORSTAND:BT:spd|2025-05-07||bt|
+m11004401|spd|FRAKTIONSVORSTAND:BT:spd|2025-05-07||bt|
+m11005049|spd|FRAKTIONSVORSTAND:BT:spd|2025-05-07||bt|
+m11004826|spd|FRAKTIONSVORSTAND:BT:spd|2025-05-07||bt|
+dobrindt|csu|FRAKTIONSVORSTAND:BT:union|2021-10-26|2025-03-25|bt|
+spahn|cdu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+m11004832|cdu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+wadephul|cdu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+m11004087|csu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+m11002666|cdu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+bilger|cdu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+m11004110|cdu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+baer|csu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+m11003582|cdu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+m11004116|cdu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+m11004342|csu|FRAKTIONSVORSTAND:BT:union|2021-12-13|2025-03-25|bt|
+dobrindt|csu|FRAKTIONSVORSTAND:BT:union|2025-03-25|2025-05-05|bt|
+m11004440|csu|FRAKTIONSVORSTAND:BT:union|2025-05-05||bt|
+roettgen|cdu|FRAKTIONSVORSTAND:BT:union|2025-05-05||bt|
+m11004304|csu|FRAKTIONSVORSTAND:BT:union|2025-05-05||bt|
+linnemann|cdu|FRAKTIONSVORSTAND:BT:union|2025-05-05||bt|
+m11003574|cdu|FRAKTIONSVORSTAND:BT:union|2025-05-05||bt|
+m11004832|cdu|FRAKTIONSVORSTAND:BT:union|2025-05-05||bt|
+m11004169|csu|FRAKTIONSVORSTAND:BT:union|2025-05-05||bt|
+m11004617|cdu|FRAKTIONSVORSTAND:BT:union|2025-05-05|2026-05-21|bt|
+m11003582|cdu|FRAKTIONSVORSTAND:BT:union|2025-05-05||bt|
+m11003780|cdu|FRAKTIONSVORSTAND:BT:union|2025-05-05|2026-05-18|bt|
+m11004110|cdu|FRAKTIONSVORSTAND:BT:union|2025-05-05||bt|
+m11004415|cdu|FRAKTIONSVORSTAND:BT:union|2025-05-05||bt|
+m11005069|cdu|FRAKTIONSVORSTAND:BT:union|2026-06-23||bt|
+m11005138|cdu|FRAKTIONSVORSTAND:BT:union|2026-06-23||bt|
+m11005612|cdu|FRAKTIONSVORSTAND:BT:union|2026-09-22||bt|
+linnemann|cdu|GENERALSEKRETAER:cdu||2026-07-27|partei|
+hoppermann|cdu|GENERALSEKRETAER:cdu|2026-07-27||presse|
+mhuber|csu|GENERALSEKRETAER:csu|||partei|
+djirsarai|fdp|GENERALSEKRETAER:fdp||2024-11-29|partei|
+buschmann|fdp|GENERALSEKRETAER:fdp|2024-12-01|2025-05-16|partei|
+mhagen|fdp|GENERALSEKRETAER:fdp|2026-05-30||wd|
+voht|fw|GENERALSEKRETAER:fw|2025-01-01||presse|
+edalatian|gru|GENERALSEKRETAER:gru|2024-11-16|2026-12-05|partei|
+giegold|gru|GENERALSEKRETAER:gru|2026-12-05||partei|
+ehling|lin|GENERALSEKRETAER:lin|2024-10-19||wd|
+kuehnert|spd|GENERALSEKRETAER:spd||2024-10-07|partei|
+miersch|spd|GENERALSEKRETAER:spd|2024-10-08|2025-06-27|partei|
+kluessendorf|spd|GENERALSEKRETAER:spd|2025-06-27||partei|
+scholz|spd|KANZLER||2025-05-06|breg|
+merz|cdu|KANZLER|2025-05-06||breg|
+l_gordonhoffmann|cdu|LANDESMINISTER:BB:bildung|2026-12-28||br|Minister für Bildung, Jugend und Sport
+l_danielkeller|spd|LANDESMINISTER:BB:finanzen|2026-12-28||br|Minister der Finanzen
+l_renewilke|spd|LANDESMINISTER:BB:gesundheit|2026-12-28||br|Minister für Arbeit, Soziales, Gesundheit und gesellschaftlichen Zusammenhalt
+redmann|cdu|LANDESMINISTER:BB:inneres|2026-12-28||br|Minister des Innern und für Kommunales
+l_benjamingrimm|spd|LANDESMINISTER:BB:justiz|2026-12-28||br|Minister der Justiz und für Digitalisierung
+l_robertcrumbach|spd|LANDESMINISTER:BB:m1|2026-12-28||br|Minister für Infrastruktur und Landesplanung
+l_katrinlange|spd|LANDESMINISTER:BB:m2|2026-12-28||br|Ministerin und Chefin der Staatskanzlei
+l_manjaschuele|spd|LANDESMINISTER:BB:m3|2026-12-28||br|Ministerin für Wissenschaft, Forschung und Kultur
+l_hankamittelstaedt|spd|LANDESMINISTER:BB:umwelt|2026-12-28||br|Ministerin für Land- und Ernährungswirtschaft, Umwelt und Verbraucherschutz
+l_martinaklement|csu|LANDESMINISTER:BB:wirtschaft|2026-12-28||br|Ministerin für Wirtschaft, Energie, Klimaschutz und Europa
+m11004328|spd|LANDESMINISTER:BE:arbeit|2026-12-28||br|Senatorin für Arbeit, Soziales, Gleichstellung, Integration, Vielfalt und Antidiskriminierung
+l_katharinaguentherwuensch|cdu|LANDESMINISTER:BE:bildung|2026-12-28||br|Senatorin für Bildung, Jugend und Familie
+l_stefanevers|cdu|LANDESMINISTER:BE:finanzen|2026-12-28||br|Senator für Finanzen
+l_inaczyborra|spd|LANDESMINISTER:BE:gesundheit|2026-12-28||br|Senatorin für Wissenschaft, Gesundheit und Pflege
+l_irisspranger|spd|LANDESMINISTER:BE:inneres|2026-12-28||br|Senatorin für Inneres und Sport
+l_felorbadenberg|cdu|LANDESMINISTER:BE:justiz|2026-12-28||br|Senatorin für Justiz und Verbraucherschutz
+l_christiangaebler|spd|LANDESMINISTER:BE:m1|2026-12-28||br|Senator für Stadtentwicklung, Bauen und Wohnen
+l_utebonde|cdu|LANDESMINISTER:BE:umwelt|2026-12-28||br|Senatorin für Mobilität, Verkehr, Klimaschutz und Umwelt
+giffey|spd|LANDESMINISTER:BE:wirtschaft|||br|Senatorin für Wirtschaft, Energie und Betriebe
+m11003780|cdu|LANDESMINISTER:BW:bildung|2026-12-28||br|Minister für Kultus
+l_danyalbayaz|gru|LANDESMINISTER:BW:finanzen|2026-12-28||br|Minister für Finanzen
+l_oliverhildenbrand|gru|LANDESMINISTER:BW:gesundheit|2026-12-28||br|Minister für Soziales, Arbeit und Gesundheit
+strobl|cdu|LANDESMINISTER:BW:inneres||2026-05-13|br|
+hagel|cdu|LANDESMINISTER:BW:inneres|2026-12-28||br|Minister des Inneren, für Digitalisierung und Europa
+m11005171|cdu|LANDESMINISTER:BW:justiz|2026-12-28||br|Minister der Justiz und für Migration
+l_petraolschowski|gru|LANDESMINISTER:BW:m1|2026-12-28||br|Ministerin für Wissenschaft, Forschung und Kunst
+l_nicolerazavi|cdu|LANDESMINISTER:BW:m2|2026-12-28||br|Ministerin für Verkehr
+l_theresaschopper|gru|LANDESMINISTER:BW:m3|2026-12-28||br|Ministerin für Landesentwicklung und Wohnen
+l_theklawalker|gru|LANDESMINISTER:BW:m4|2026-12-28||br|Ministerin für Umwelt, Klima und Energiewirtschaft
+l_mariongentges|cdu|LANDESMINISTER:BW:umwelt|2026-12-28||br|Ministerin für Ländlichen Raum, Landwirtschaft und Heimat
+l_nicolehoffmeisterkraut|cdu|LANDESMINISTER:BW:wirtschaft|2026-12-28||br|Ministerin für Wirtschaft, Handwerk und Tourismus
+l_annastolz|fw|LANDESMINISTER:BY:bildung|2026-12-28||br|Staatsministerin für Unterricht und Kultus
+l_albertfueracker|csu|LANDESMINISTER:BY:finanzen|2026-12-28||br|Staatsminister der Finanzen und für Heimat
+l_judithgerlach|csu|LANDESMINISTER:BY:gesundheit|2026-12-28||br|Staatsministerin für Gesundheit, Pflege und Prävention
+l_joachimherrmann|csu|LANDESMINISTER:BY:inneres|2026-12-28||br|Staatsminister des Innern, für Sport und Integration
+l_josefschmid|csu|LANDESMINISTER:BY:justiz|2026-12-28||br|Staatsminister der Justiz
+l_christianbernreiter|csu|LANDESMINISTER:BY:m1|2026-12-28||br|Staatsminister für Wohnen, Bau und Verkehr
+l_markusblume|csu|LANDESMINISTER:BY:m2|2026-12-28||br|Staatsminister für Wissenschaft und Kunst
+l_florianherrmann|csu|LANDESMINISTER:BY:m3|2026-12-28||br|Leiter der Bayerischen Staatskanzlei
+l_manuelknoll|csu|LANDESMINISTER:BY:m4|2026-12-28||br|Staatsminister für Jugend und Demokratie
+l_fabianmehring|fw|LANDESMINISTER:BY:m5|2026-12-28||br|Staatsminister für Digitales
+l_michaelakaniber|csu|LANDESMINISTER:BY:umwelt|2026-12-28||br|Staatsministerin für Ernährung, Landwirtschaft, Forsten und Tourismus
+aiwanger|fw|LANDESMINISTER:BY:wirtschaft||2026-11-04|br|
+l_tobiasgotthardt|fw|LANDESMINISTER:BY:wirtschaft|2026-12-28||br|Staatsminister für Wirtschaft, Landesentwicklung und Energie
+l_claudiaschilling|spd|LANDESMINISTER:HB:arbeit|2026-12-28||br|Senatorin für Arbeit, Soziales, Jugend und Integration
+l_markrackles|spd|LANDESMINISTER:HB:bildung|2026-12-28||br|Senator für Kinder und Bildung
+l_bjoernfecker|gru|LANDESMINISTER:HB:finanzen|2026-12-28||br|Senator für Finanzen
+l_claudiabernhard|lin|LANDESMINISTER:HB:gesundheit|2026-12-28||br|Senatorin für Gesundheit, Frauen und Verbraucherschutz
+l_evahoegl|spd|LANDESMINISTER:HB:inneres|2026-12-28||br|Senatorin für Inneres und Sport
+l_oezlemuensal|spd|LANDESMINISTER:HB:m1|2026-12-28||br|Senatorin für Bau, Mobilität und Stadtentwicklung
+l_henrikemueller|gru|LANDESMINISTER:HB:umwelt|2026-12-28||br|Senatorin für Umwelt, Klima und Wissenschaft
+l_kristinavogt|lin|LANDESMINISTER:HB:wirtschaft|2026-12-28||br|Senatorin für Wirtschaft, Häfen und Transformation
+l_heikehofmann|spd|LANDESMINISTER:HE:arbeit|2026-12-28||br|Ministerin für Arbeit, Integration, Jugend und Soziales
+m11005218|cdu|LANDESMINISTER:HE:bildung|2026-12-28||br|Minister für Kultus, Bildung und Chancen
+l_alexanderlorz|cdu|LANDESMINISTER:HE:finanzen|2026-12-28||br|Minister der Finanzen
+l_dianastolz|cdu|LANDESMINISTER:HE:gesundheit|2026-12-28||br|Ministerin für Familie, Senioren, Sport, Gesundheit und Pflege
+l_romanposeck|cdu|LANDESMINISTER:HE:inneres|2026-12-28||br|Minister des Innern, für Sicherheit und Heimatschutz
+l_christianheinz|cdu|LANDESMINISTER:HE:justiz|2026-12-28||br|Minister der Justiz und für den Rechtsstaat
+m11004732|spd|LANDESMINISTER:HE:m1|2026-12-28||br|Minister für Wissenschaft und Forschung, Kunst und Kultur
+l_manfredpentz|cdu|LANDESMINISTER:HE:m2|2026-12-28||br|Minister für Bundes- und Europaangelegenheiten, Internationales und Entbürokratisierung
+l_kristinasinemus|cdu|LANDESMINISTER:HE:m3|2026-12-28||br|Ministerin für Digitalisierung und Innovation
+m11004770|cdu|LANDESMINISTER:HE:umwelt|2026-12-28||br|Minister für Landwirtschaft und Umwelt, Weinbau, Forsten, Jagd und Heimat
+fegebank|gru|LANDESMINISTER:HH:bildung||2025-05-07|br|
+l_ksenijabekeris|spd|LANDESMINISTER:HH:bildung|2026-12-28||br|Senatorin für Schule, Familie und Berufsbildung
+l_andreasdressel|spd|LANDESMINISTER:HH:finanzen|2026-12-28||br|Senator für Finanzen und Bezirke
+l_melanieschlotzhauer|spd|LANDESMINISTER:HH:gesundheit|2026-12-28||br|Senatorin für Gesundheit, Soziales und Integration
+l_andygrote|spd|LANDESMINISTER:HH:inneres|2026-12-28||br|Senator für Inneres und Sport
+l_annagallina|gru|LANDESMINISTER:HH:justiz|2026-12-28||br|Senatorin für Justiz und Verbraucherschutz
+l_maryamblumenthal|gru|LANDESMINISTER:HH:m1|2026-12-28||br|Senatorin für Wissenschaft, Forschung und Gleichstellung
+l_carstenbrosda|spd|LANDESMINISTER:HH:m2|2026-12-28||br|Senator für Kultur und Medien
+l_karenpein|spd|LANDESMINISTER:HH:m3|2026-12-28||br|Senatorin für Stadtentwicklung und Wohnen
+l_anjestjarks|gru|LANDESMINISTER:HH:m4|2026-12-28||br|Senator für Verkehr und Mobilitätswende
+fegebank|gru|LANDESMINISTER:HH:umwelt|2026-12-28||br|Zweite Bürgermeisterin
+l_melanieleonhard|spd|LANDESMINISTER:HH:wirtschaft|2026-12-28||br|Senatorin für Wirtschaft, Arbeit und Innovation
+l_stefaniedrese|spd|LANDESMINISTER:MV:bildung|2026-12-28||br|Ministerin für Bildung, Kindertagesförderung, Kultur und Sport
+l_carolavoss|spd|LANDESMINISTER:MV:finanzen|2026-12-28||br|Finanzministerin
+l_kerstinmieth|lin|LANDESMINISTER:MV:gesundheit|2026-12-28||br|Ministerin für Soziales, Arbeit und Gesundheit
+l_christianpegel|spd|LANDESMINISTER:MV:inneres|2026-12-28||br|Minister für Inneres, Kommunales und Bau
+l_michaelnoetzel|lin|LANDESMINISTER:MV:justiz|2026-12-28||br|Minister für Justiz und Integration
+l_heikogeue|spd|LANDESMINISTER:MV:m1|2026-12-28||br|Chef der Staatskanzlei und Minister für Bundes- und Europaangelegenheiten und Digitalisierung
+m11004830|gru|LANDESMINISTER:MV:m2|2026-12-28||br|Ministerin für Umwelt, Klima, Infrastruktur und Gleichstellung
+l_tillbackhaus|spd|LANDESMINISTER:MV:umwelt|2026-12-28||br|Minister für Landwirtschaft, Landesentwicklung, Forst und Verbraucherschutz
+l_wolfgangblank||LANDESMINISTER:MV:wirtschaft|2026-12-28||br|Minister für Wirtschaft, Tourismus, Wissenschaft und Forschung
+l_geraldheere|gru|LANDESMINISTER:NI:finanzen|2026-12-28||br|Finanzminister
+m11005179|spd|LANDESMINISTER:NI:gesundheit|2026-12-28||br|Minister für Soziales, Arbeit, Gesundheit und Gleichstellung
+l_danielabehrens|spd|LANDESMINISTER:NI:inneres|2026-12-28||br|Ministerin für Inneres, Sport und Digitalisierung
+m11004824|spd|LANDESMINISTER:NI:m1|2026-12-28||br|Minister für Wissenschaft und Kultur
+l_miriamstaudte|gru|LANDESMINISTER:NI:m2|2026-12-28||br|Ministerin für Ernährung, Landwirtschaft und Verbraucherschutz
+l_melaniewalter|spd|LANDESMINISTER:NI:m3|2026-12-28||br|Ministerin für Europa und Regionale Landesentwicklung
+l_christianmeyer|gru|LANDESMINISTER:NI:umwelt|2026-12-28||br|Minister für Umwelt, Energie und Klimaschutz
+lies|spd|LANDESMINISTER:NI:wirtschaft||2025-05-20|br|
+l_granthendriktonne|spd|LANDESMINISTER:NI:wirtschaft|2026-12-28||br|Minister für Wirtschaft, Verkehr und Bauen
+l_dorotheefeller|cdu|LANDESMINISTER:NW:bildung|2026-12-28||br|Ministerin für Schule und Bildung
+l_marcusoptendrenk|cdu|LANDESMINISTER:NW:finanzen|2026-12-28||br|Minister der Finanzen
+laumann|cdu|LANDESMINISTER:NW:gesundheit|||br|Minister für Arbeit, Gesundheit und Soziales
+l_herbertreul|cdu|LANDESMINISTER:NW:inneres|2026-12-28||br|Minister des Innern
+l_benjaminlimbach|gru|LANDESMINISTER:NW:justiz|2026-12-28||br|Minister der Justiz
+l_inabrandes|cdu|LANDESMINISTER:NW:m1|2026-12-28||br|Ministerin für Kultur und Wissenschaft
+m11004081|gru|LANDESMINISTER:NW:m2|2026-12-28||br|Minister für Umwelt, Naturschutz und Verkehr
+l_nathanaelliminski|cdu|LANDESMINISTER:NW:m3|2026-12-28||br|Minister für Bundes- und Europaangelegenheiten, Internationales sowie Medien und Chef der Staatskanzlei
+l_inascharrenbach|cdu|LANDESMINISTER:NW:m4|2026-12-28||br|Ministerin für Heimat, Kommunales, Bau und Digitalisierung
+l_verenaschaeffer|gru|LANDESMINISTER:NW:soziales|2026-12-28||br|Ministerin für Kinder, Jugend, Familie, Gleichstellung, Flucht und Integration
+l_silkegorissen|cdu|LANDESMINISTER:NW:umwelt|2026-12-28||br|Ministerin für Landwirtschaft und Verbraucherschutz
+neubaur|gru|LANDESMINISTER:NW:wirtschaft|||br|Ministerin für Wirtschaft, Industrie, Klimaschutz und Energie
+schweitzer|spd|LANDESMINISTER:RP:arbeit||2024-07-10|br|
+l_sabinebaetzinglichtenthaeler|spd|LANDESMINISTER:RP:arbeit|2026-12-28||br|Ministerin für Arbeit, Soziales, Frauen, Familie und Jugend
+l_uteeilinghuetig|cdu|LANDESMINISTER:RP:bildung|2026-12-28||br|Ministerin für Bildung
+l_dorisahnen|spd|LANDESMINISTER:RP:finanzen|2026-12-28||br|Ministerin der Finanzen
+l_clemenshoch|spd|LANDESMINISTER:RP:gesundheit|2026-12-28||br|Minister für Wissenschaft, Weiterbildung und Gesundheit
+l_achimschwickert|cdu|LANDESMINISTER:RP:inneres|2026-12-28||br|Minister des Innern, für Integration und Verkehr
+l_helmutmartin|cdu|LANDESMINISTER:RP:justiz|2026-12-28||br|Minister der Justiz und für Verbraucherschutz
+l_marcusklein|cdu|LANDESMINISTER:RP:m1|2026-12-28||br|Minister für Bundes- und Europaangelegenheiten, Sport, Ehrenamt und Medien und Chef der Staatskanzlei
+l_sventeuber|spd|LANDESMINISTER:RP:m2|2026-12-28||br|Minister für Kommunen, Bauen, Wohnen und Kultur
+l_christineschneider|cdu|LANDESMINISTER:RP:umwelt|2026-12-28||br|Ministerin für Landwirtschaft, Weinbau, Umwelt und Forsten
+l_michaelebling|spd|LANDESMINISTER:RP:wirtschaft|2026-12-28||br|Minister für Wirtschaft, Tourismus, Energie und Klima
+l_aminatatoure|gru|LANDESMINISTER:SH:arbeit|2026-12-28||br|Ministerin für Soziales, Jugend, Familie, Senioren, Integration und Gleichstellung
+prien|cdu|LANDESMINISTER:SH:bildung||2025-05-06|br|
+l_doritstenke|cdu|LANDESMINISTER:SH:bildung|2026-12-28||br|Ministerin für Allgemeine und Berufliche Bildung, Wissenschaft, Forschung und Kultur
+l_silkeschneider|gru|LANDESMINISTER:SH:finanzen|2026-12-28||br|Finanzministerin
+l_kerstinvonderdecken|cdu|LANDESMINISTER:SH:gesundheit|2026-12-28||br|Ministerin für Justiz und Gesundheit
+l_magdalenafinke|cdu|LANDESMINISTER:SH:inneres|2026-12-28||br|Ministerin für Inneres, Kommunales, Wohnen und Sport
+l_corneliaschmachtenberg|cdu|LANDESMINISTER:SH:m1|2026-12-28||br|Ministerin für Landwirtschaft, ländliche Räume, Europa und Verbraucherschutz
+l_dirkschroedter|cdu|LANDESMINISTER:SH:m2|2026-12-28||br|Minister und Chef der Staatskanzlei
+l_tobiasgoldschmidt|gru|LANDESMINISTER:SH:umwelt|2026-12-28||br|Minister für Energiewende, Klimaschutz, Umwelt und Natur
+l_clausruhemadsen|cdu|LANDESMINISTER:SH:wirtschaft|2026-12-28||br|Minister für Wirtschaft, Verkehr, Arbeit, Technologie und Tourismus
+l_christinestreichertclivot|spd|LANDESMINISTER:SL:bildung|2026-12-28||br|Ministerin für Bildung und Kultur
+l_jakobvonweizsaecker|spd|LANDESMINISTER:SL:finanzen|2026-12-28||br|Minister der Finanzen und für Wissenschaft
+l_magnusjung|spd|LANDESMINISTER:SL:gesundheit|2026-12-28||br|Minister für Arbeit, Soziales, Frauen und Gesundheit
+l_reinholdjost|spd|LANDESMINISTER:SL:inneres|2026-12-28||br|Minister für Inneres, Bauen und Sport
+l_davidlindemann|spd|LANDESMINISTER:SL:m1|2026-12-28||br|Staatssekretär
+l_petraberg|spd|LANDESMINISTER:SL:umwelt|2026-12-28||br|Ministerin für Umwelt, Klima, Mobilität, Agrar und Verbraucherschutz
+l_juergenbarke|spd|LANDESMINISTER:SL:wirtschaft|2026-12-28||br|Minister für Wirtschaft, Innovation, Digitales und Energie
+l_conradclemens|cdu|LANDESMINISTER:SN:bildung|2026-12-28||br|Staatsminister für Kultus
+l_christianpiwarz|cdu|LANDESMINISTER:SN:finanzen|2026-12-28||br|Staatsminister der Finanzen
+l_arminschuster|cdu|LANDESMINISTER:SN:inneres|2026-12-28||br|Staatsminister des Innern
+l_constanzegeiert|cdu|LANDESMINISTER:SN:justiz|2026-12-28||br|Staatsministerin der Justiz
+l_sebastiangemkow|cdu|LANDESMINISTER:SN:m1|2026-12-28||br|Staatsminister für Wissenschaft, Kultur und Tourismus
+l_barbaraklepsch|cdu|LANDESMINISTER:SN:m2|2026-12-28||br|Staatsministerin für Kultur und Tourismus
+l_reginakraushaar|cdu|LANDESMINISTER:SN:m3|2026-12-28||br|Staatsministerin für Infrastruktur und Landesentwicklung
+koepping|spd|LANDESMINISTER:SN:soziales|||br|
+l_georgludwigvonbreitenbuch|cdu|LANDESMINISTER:SN:umwelt|2026-12-28||br|Staatsminister für Umwelt und Landwirtschaft
+l_dirkpanter|spd|LANDESMINISTER:SN:wirtschaft|2026-12-28||br|Staatsminister für Wirtschaft, Arbeit, Energie und Klimaschutz
+m11004859|afd|LANDESMINISTER:ST:bildung|2026-12-28||br|Minister für Bildung, Kultur und Wissenschaft
+l_peterkurth||LANDESMINISTER:ST:finanzen|2026-12-28||br|Minister für Finanzen und Wirtschaft
+l_gordonkoehler|afd|LANDESMINISTER:ST:gesundheit|2026-12-28||br|Minister für Familie, Gesundheit und Soziales
+l_matthiasbuettner|afd|LANDESMINISTER:ST:inneres|2026-12-28||br|Minister für Inneres und Heimat
+l_bennetbraemer|afd|LANDESMINISTER:ST:justiz|2026-12-28||br|Minister für Justiz
+l_renemeiss|afd|LANDESMINISTER:ST:m1|2026-12-28||br|Minister für Landesentwicklung, Energie und Digitales
+l_laurensnothdurft|afd|LANDESMINISTER:ST:m2|2026-12-28||br|Chef der Staatskanzlei und Minister für Bundes- und Europaangelegenheiten
+l_michaelbeleites||LANDESMINISTER:ST:umwelt|2026-12-28||br|Minister für Landwirtschaft und Umwelt
+svenschulze|cdu|LANDESMINISTER:ST:wirtschaft||2026-01-28|lt|
+l_christiantischner|cdu|LANDESMINISTER:TH:bildung|2026-12-28||br|Minister für Bildung, Wissenschaft und Kultur
+wolf|bsw|LANDESMINISTER:TH:finanzen|2024-12-13|2026-09-06|br|
+l_katharinaschenk|spd|LANDESMINISTER:TH:gesundheit|2026-12-28||br|Ministerin für Soziales, Gesundheit, Arbeit und Familie
+l_georgmaier|spd|LANDESMINISTER:TH:inneres|2026-12-28||br|Minister für Inneres, Kommunales und Landesentwicklung
+l_beatemeissner|cdu|LANDESMINISTER:TH:justiz|2026-12-28||br|Ministerin für Justiz, Migration und Verbraucherschutz
+l_stefangruhner|cdu|LANDESMINISTER:TH:m1|2026-12-28||br|Minister für Bundes- und Europaangelegenheiten, Sport, Ehrenamt und Medien und Chef der Staatskanzlei
+l_steffenschuetz|tge|LANDESMINISTER:TH:m2|2026-12-28||br|Minister für Digitales und Infrastruktur
+l_tilokummer|tge|LANDESMINISTER:TH:umwelt|2026-12-28||br|Minister für Umwelt, Energie, Naturschutz und Forsten
+l_coletteboosjohn|cdu|LANDESMINISTER:TH:wirtschaft|2026-12-28||br|Ministerin für Wirtschaft, Landwirtschaft und Ländlichen Raum
+redmann|cdu|LANDESVORSITZ:cdu:BB|||partei|
+wegner|cdu|LANDESVORSITZ:cdu:BE|||partei|
+hagel|cdu|LANDESVORSITZ:cdu:BW|||partei|
+rhein|cdu|LANDESVORSITZ:cdu:HE|||partei|
+thering|cdu|LANDESVORSITZ:cdu:HH|||partei|
+wuest|cdu|LANDESVORSITZ:cdu:NW|||partei|
+gschnieder|cdu|LANDESVORSITZ:cdu:RP|2024-09-21||partei|
+guenther|cdu|LANDESVORSITZ:cdu:SH|||partei|
+kretschmer|cdu|LANDESVORSITZ:cdu:SN|||partei|
+svenschulze|cdu|LANDESVORSITZ:cdu:ST|||partei|
+voigt|cdu|LANDESVORSITZ:cdu:TH|||partei|
+stahr|gru|LANDESVORSITZ:gru:BE|2024-12-14||presse|
+woidke|spd|LANDESVORSITZ:spd:BB|||partei|
+krach|spd|LANDESVORSITZ:spd:BE|2026-05-08||wd|
+schwesig|spd|LANDESVORSITZ:spd:MV|||partei|
+weil|spd|LANDESVORSITZ:spd:NI||2025-05-24|partei|
+rehlinger|spd|LANDESVORSITZ:spd:SL|||partei|
+schirdewan|lin|MDEP|||wd|
+demasi|bsw|MDEP|2024-07-16||wd|
+strackzimmermann|fdp|MDEP|2024-07-16||wd|
+siegmund|afd|MDL:ST|||lt|
+heil|spd|MINISTER:arbeit||2025-05-06|breg|
+bas|spd|MINISTER:arbeit|2025-05-06|2026-10-13|breg|
+schweitzer|spd|MINISTER:arbeit|2026-10-13||breg|
+baerbock|gru|MINISTER:aussen||2025-05-06|breg|
+wadephul|cdu|MINISTER:aussen|2025-05-06||breg|
+geywitz|spd|MINISTER:bauen||2025-05-06|breg|
+hubertz|spd|MINISTER:bauen|2025-05-06||breg|
+starkwatzinger|fdp|MINISTER:bildung||2024-11-07|breg|
+oezdemir|gru|MINISTER:bildung|2024-11-07|2025-05-06|breg|
+baer|csu|MINISTER:bildung|2025-05-06||breg|
+wildberger|cdu|MINISTER:digital|2025-05-06||breg|
+schulze|spd|MINISTER:entwicklung||2025-05-06|breg|
+alabali|spd|MINISTER:entwicklung|2025-05-06||breg|
+paus|gru|MINISTER:familie||2025-05-06|breg|
+prien|cdu|MINISTER:familie|2025-05-06||breg|
+lindner|fdp|MINISTER:finanzen||2024-11-07|breg|
+kukies|spd|MINISTER:finanzen|2024-11-07|2025-05-06|breg|
+klingbeil|spd|MINISTER:finanzen|2025-05-06||breg|
+lauterbach|spd|MINISTER:gesundheit||2025-05-06|breg|
+warken|cdu|MINISTER:gesundheit|2025-05-06|2026-07-29|breg|
+linnemann|cdu|MINISTER:gesundheit|2026-07-29||breg|
+faeser|spd|MINISTER:inneres||2025-05-06|breg|
+dobrindt|csu|MINISTER:inneres|2025-05-06||breg|
+buschmann|fdp|MINISTER:justiz||2024-11-07|breg|
+wissing||MINISTER:justiz|2024-11-07|2025-05-06|breg|
+hubig|spd|MINISTER:justiz|2025-05-06||breg|
+wschmidt|spd|MINISTER:kanzleramt||2025-05-06|breg|
+frei|cdu|MINISTER:kanzleramt|2025-05-06|2026-07-29|breg|
+warken|cdu|MINISTER:kanzleramt|2026-07-29||breg|
+oezdemir|gru|MINISTER:landwirtschaft||2025-05-06|breg|
+rainer|csu|MINISTER:landwirtschaft|2025-05-06||breg|
+lemke|gru|MINISTER:umwelt||2025-05-06|breg|
+cschneider|spd|MINISTER:umwelt|2025-05-06||breg|
+wissing|fdp|MINISTER:verkehr||2024-11-07|breg|
+wissing||MINISTER:verkehr|2024-11-07|2025-05-06|breg|
+pschnieder|cdu|MINISTER:verkehr|2025-05-06|2026-07-29|breg|
+bilger|cdu|MINISTER:verkehr|2026-07-29||breg|
+pistorius|spd|MINISTER:verteidigung|||breg|
+habeck|gru|MINISTER:wirtschaft||2025-05-06|breg|
+reiche|cdu|MINISTER:wirtschaft|2025-05-06||breg|
+woidke|spd|MP:BB|||br|
+wegner|cdu|MP:BE|||br|
+kretschmann|gru|MP:BW||2026-05-13|br|
+oezdemir|gru|MP:BW|2026-05-13||br|
+soeder|csu|MP:BY|||br|
+bovenschulte|spd|MP:HB|||br|
+rhein|cdu|MP:HE|||br|
+tschentscher|spd|MP:HH|||br|
+schwesig|spd|MP:MV|||br|
+weil|spd|MP:NI||2025-05-20|br|
+lies|spd|MP:NI|2025-05-20||br|
+wuest|cdu|MP:NW|||br|
+dreyer|spd|MP:RP||2024-07-10|br|
+schweitzer|spd|MP:RP|2024-07-10|2026-05-18|br|
+gschnieder|cdu|MP:RP|2026-05-18||br|
+guenther|cdu|MP:SH|||br|
+rehlinger|spd|MP:SL|||br|
+kretschmer|cdu|MP:SN|||br|
+haseloff|cdu|MP:ST||2026-01-28|lt|
+svenschulze|cdu|MP:ST|2026-01-28|2026-12-08|lt|
+siegmund|afd|MP:ST|2026-12-08||lt|
+ramelow|lin|MP:TH||2024-12-12|br|
+voigt|cdu|MP:TH|2024-12-12||br|
+chrupalla|afd|PARTEIVORSITZ:afd|||partei|
+weidel|afd|PARTEIVORSITZ:afd|||partei|
+wagenknecht|bsw|PARTEIVORSITZ:bsw||2025-12-06|partei|
+mohamedali|bsw|PARTEIVORSITZ:bsw|||partei|
+demasi|bsw|PARTEIVORSITZ:bsw|2025-12-06||presse|
+merz|cdu|PARTEIVORSITZ:cdu|||partei|
+soeder|csu|PARTEIVORSITZ:csu|||partei|
+lindner|fdp|PARTEIVORSITZ:fdp||2025-05-16|partei|
+duerr|fdp|PARTEIVORSITZ:fdp|2025-05-16|2026-05-30|partei|
+kubicki|fdp|PARTEIVORSITZ:fdp|2026-05-30||wd|
+aiwanger|fw|PARTEIVORSITZ:fw||2026-11-04|partei|
+lang|gru|PARTEIVORSITZ:gru||2024-11-16|partei|
+nouripour|gru|PARTEIVORSITZ:gru||2024-11-16|partei|
+brantner|gru|PARTEIVORSITZ:gru|2024-11-16||partei|
+banaszak|gru|PARTEIVORSITZ:gru|2024-11-16||partei|
+wissler|lin|PARTEIVORSITZ:lin||2024-10-19|partei|
+schirdewan|lin|PARTEIVORSITZ:lin||2024-10-19|partei|
+vanaken|lin|PARTEIVORSITZ:lin|2024-10-19|2026-06-20|partei|
+schwerdtner|lin|PARTEIVORSITZ:lin|2024-10-19||partei|
+pantisano|lin|PARTEIVORSITZ:lin|2026-06-20||wd|
+esken|spd|PARTEIVORSITZ:spd||2025-06-27|partei|
+klingbeil|spd|PARTEIVORSITZ:spd|||partei|
+bas|spd|PARTEIVORSITZ:spd|2025-06-27|2026-10-12|presse|
+wolf|tge|PARTEIVORSITZ:tge|2026-09-06||wd|
+baumann|afd|PGF:BT:afd|2021-10-26|2025-03-25|bt|
+baumann|afd|PGF:BT:afd|2025-03-25||bt|
+jvogel|fdp|PGF:BT:fdp|2021-12-08|2025-03-25|bt|
+m11004353|gru|PGF:BT:gru|2021-12-07|2025-03-25|bt|
+m11004353|gru|PGF:BT:gru|2025-03-25||bt|
+m11005067|lin|PGF:BT:lin|2024-02-20|2025-03-25|bt|
+m11005067|lin|PGF:BT:lin|2025-03-25|2025-06-24|bt|
+m11005123|lin|PGF:BT:lin|2025-06-24||bt|
+m11003804|spd|PGF:BT:spd|2021-12-09|2025-03-25|bt|
+m11004444|spd|PGF:BT:spd|2025-05-07||bt|
+frei|cdu|PGF:BT:union|2021-12-13|2025-03-25|bt|
+frei|cdu|PGF:BT:union|2025-02-25|2025-05-05|bt|
+bilger|cdu|PGF:BT:union|2025-05-05|2026-09-10|bt|
+m11005198|cdu|PGF:BT:union|2026-09-10||bt|
+m11003804|spd|STAATSSEKRETAER:arbeit|2025-05-06||bt|
+m11005177|spd|STAATSSEKRETAER:arbeit|2025-05-06||bt|
+m11003440|spd|STAATSSEKRETAER:arbeit|2025-05-06||bt|
+m11005072|cdu|STAATSSEKRETAER:aussen|2025-05-06||bt|
+m11004048|csu|STAATSSEKRETAER:aussen|2025-05-06||bt|
+m11003573|cdu|STAATSSEKRETAER:aussen|2025-05-06||bt|
+m11004377|spd|STAATSSEKRETAER:bauen|2025-05-06||bt|
+m11003496|spd|STAATSSEKRETAER:bauen|2025-05-06||bt|
+m11004292|cdu|STAATSSEKRETAER:bildung|2025-05-06||bt|
+m11004336|csu|STAATSSEKRETAER:bildung|2025-05-06||bt|
+m11004656|cdu|STAATSSEKRETAER:digital|2025-05-06|2026-07-29|bt|
+m11004061|cdu|STAATSSEKRETAER:digital|2025-05-06||bt|
+m11003514|cdu|STAATSSEKRETAER:digital|2026-07-29||bt|
+m11004393|spd|STAATSSEKRETAER:entwicklung|2025-05-06||bt|
+m11003710|spd|STAATSSEKRETAER:entwicklung|2025-05-06||bt|
+m11003742|cdu|STAATSSEKRETAER:familie|2025-05-06||bt|
+m11005263|cdu|STAATSSEKRETAER:familie|2025-05-06||bt|
+m11004771|spd|STAATSSEKRETAER:finanzen|2025-05-06||bt|
+m11004884|spd|STAATSSEKRETAER:finanzen|2025-05-06||bt|
+m11004388|spd|STAATSSEKRETAER:finanzen|2025-05-06||bt|
+m11004409|cdu|STAATSSEKRETAER:gesundheit|2025-05-06|2026-07-29|bt|
+m11004327|cdu|STAATSSEKRETAER:gesundheit|2025-05-06||bt|
+m11005205|cdu|STAATSSEKRETAER:gesundheit|2026-07-29||bt|
+m11003613|csu|STAATSSEKRETAER:inneres|2025-05-06||bt|
+m11004926|cdu|STAATSSEKRETAER:inneres|2025-05-06||bt|
+m11003162|spd|STAATSSEKRETAER:justiz|2025-05-06||bt|
+m11003846|spd|STAATSSEKRETAER:justiz|2025-05-06||bt|
+m11002733|cdu|STAATSSEKRETAER:kanzleramt|2025-05-06|2026-07-29|bt|
+m11005205|cdu|STAATSSEKRETAER:kanzleramt|2025-05-06|2026-07-29|bt|
+m11004656|cdu|STAATSSEKRETAER:kanzleramt|2026-07-29||bt|
+m11004681|cdu|STAATSSEKRETAER:landwirtschaft|2025-05-06||bt|
+m11005052|csu|STAATSSEKRETAER:landwirtschaft|2025-05-06||bt|
+m11003847|spd|STAATSSEKRETAER:umwelt|2025-05-06||bt|
+m11004426|spd|STAATSSEKRETAER:umwelt|2025-05-06|2026-03-21|bt|
+m11003890|cdu|STAATSSEKRETAER:verkehr|2025-05-06||bt|
+m11004087|csu|STAATSSEKRETAER:verkehr|2025-05-06||bt|
+m11004876|spd|STAATSSEKRETAER:verteidigung|2025-05-06||bt|
+m11004291|spd|STAATSSEKRETAER:verteidigung|2025-05-06||bt|
+m11004867|cdu|STAATSSEKRETAER:wirtschaft|2025-05-06||bt|
+m11003514|cdu|STAATSSEKRETAER:wirtschaft|2025-05-06|2026-07-29|bt|
+m11004418|cdu|STAATSSEKRETAER:wirtschaft|2026-07-29||bt|
+habeck|gru|VIZEKANZLER||2025-05-06|breg|
+klingbeil|spd|VIZEKANZLER|2025-05-06||breg|

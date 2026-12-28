@@ -92,10 +92,10 @@ fun Spielstand.amtstitel(a: Amt): String {
     return when (a.typ) {
         AmtTyp.KANZLER -> g("Bundeskanzlerin", "Bundeskanzler")
         AmtTyp.VIZEKANZLER -> g("Vizekanzlerin", "Vizekanzler")
-        AmtTyp.MINISTER -> g("Bundesministerin", "Bundesminister") + " · " + (RESSORTS[a.ref] ?: a.ref)
-        AmtTyp.STAATSSEKRETAER -> g("Parl. Staatssekretärin", "Parl. Staatssekretär") + " · " + (RESSORTS[a.ref] ?: a.ref)
+        AmtTyp.MINISTER -> g("Bundesministerin", "Bundesminister") + " · " + (bundesressorts[a.ref] ?: a.ref)
+        AmtTyp.STAATSSEKRETAER -> g("Parl. Staatssekretärin", "Parl. Staatssekretär") + " · " + (bundesressorts[a.ref] ?: a.ref)
         AmtTyp.MP -> when (a.ref) { "HH" -> g("Erste Bürgermeisterin", "Erster Bürgermeister"); "BE" -> g("Regierende Bürgermeisterin", "Regierender Bürgermeister"); "HB" -> g("Präsidentin des Senats", "Präsident des Senats"); else -> g("Ministerpräsidentin", "Ministerpräsident") } + " · " + landname(a.ref)
-        AmtTyp.LANDESMINISTER -> (if (teile[0] in setOf("HH", "BE", "HB")) g("Senatorin", "Senator") else g("Landesministerin", "Landesminister")) + " · " + (LANDESRESSORTS[teile.getOrElse(1) { "" }] ?: "") + ", " + landname(teile[0])
+        AmtTyp.LANDESMINISTER -> if (a.titel.isNotBlank()) a.titel + ", " + landname(teile[0]) else (if (teile[0] in setOf("HH", "BE", "HB")) g("Senatorin", "Senator") else g("Landesministerin", "Landesminister")) + " · " + (LANDESRESSORTS[teile.getOrElse(1) { "" }] ?: "") + ", " + landname(teile[0])
         AmtTyp.PARTEIVORSITZ -> g("Bundesvorsitzende", "Bundesvorsitzender") + " · " + (parteien[a.ref]?.kurz ?: "")
         AmtTyp.GENERALSEKRETAER -> g("Generalsekretärin", "Generalsekretär") + " · " + (parteien[a.ref]?.kurz ?: "")
         AmtTyp.LANDESVORSITZ -> g("Landesvorsitzende", "Landesvorsitzender") + " · " + (parteien[teile[0]]?.kurz ?: "") + " " + landname(teile.getOrElse(1) { "" })

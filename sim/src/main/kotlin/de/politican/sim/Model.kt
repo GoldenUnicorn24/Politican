@@ -73,6 +73,9 @@ enum class AmtTyp(val titel: String, val art: String, val rang: Int) {
 class Beziehung(
     var sympathie: Int = 40, var vertrauen: Int = 35, var respekt: Int = 40,
     var rivalitaet: Int = 5, var loyalitaet: Int = 20, var einfluss: Int = 10,
+    /** Ab Schema 2: Arbeitsbeziehung, politische Übereinstimmung, Stufe 0..4 und Verlauf der simulierten Begegnungen. */
+    var arbeit: Int = 0, var einig: Int = -1, var stufe: Int = 0, var seit: Tag = 0, var begegnungen: Int = 0, var persoenlich: Int = 0, val gemeinsam: MutableMap<String, Int> = mutableMapOf(),
+    val zuletztJe: MutableMap<String, Tag> = mutableMapOf(), val verlauf: MutableList<Erinnerung> = mutableListOf(), var distanz: Boolean = false, var favorit: Boolean = false, var absagen: Int = 0, var meldung: Tag = 0, val startbekannt: Boolean = false,
 ) {
     val gesamt: Int get() = ((sympathie * 3 + vertrauen * 3 + respekt * 2 + loyalitaet - rivalitaet * 2) / 9).coerceIn(0, 100)
 }
@@ -99,7 +102,8 @@ class Person(
     }
 }
 
-@Serializable class Amt(val typ: AmtTyp, val ref: String, var person: String, val seit: Tag)
+/** `titel` trägt die amtliche Bezeichnung realer Landesressorts; leer bedeutet: Titel aus Typ und Ressort ableiten. */
+@Serializable class Amt(val typ: AmtTyp, val ref: String, var person: String, val seit: Tag, val titel: String = "")
 
 @Serializable
 class Partei(
@@ -326,12 +330,19 @@ class Spielstand(
 }
 
 const val ICH = "ich"
-const val SCHEMA = 1
+const val SCHEMA = 2
 
 val RESSORTS: Map<String, String> = linkedMapOf(
     "kanzleramt" to "Bundeskanzleramt", "finanzen" to "Finanzen", "inneres" to "Inneres und Heimat", "aussen" to "Auswärtiges", "verteidigung" to "Verteidigung",
     "justiz" to "Justiz", "wirtschaft" to "Wirtschaft und Klimaschutz", "arbeit" to "Arbeit und Soziales", "gesundheit" to "Gesundheit",
     "verkehr" to "Digitales und Verkehr", "bildung" to "Bildung und Forschung", "familie" to "Familie", "landwirtschaft" to "Ernährung und Landwirtschaft",
     "umwelt" to "Umwelt", "bauen" to "Wohnen und Bauen", "entwicklung" to "Entwicklungszusammenarbeit",
+)
+/** Zuschnitt seit dem 6. Mai 2025. Kennungen bleiben gleich, damit Etats und Maßnahmen zugeordnet bleiben. */
+val RESSORTS25: Map<String, String> = linkedMapOf(
+    "kanzleramt" to "Bundeskanzleramt", "finanzen" to "Finanzen", "inneres" to "Inneres", "aussen" to "Auswärtiges", "verteidigung" to "Verteidigung", "wirtschaft" to "Wirtschaft und Energie",
+    "bildung" to "Forschung, Technologie und Raumfahrt", "justiz" to "Justiz und Verbraucherschutz", "familie" to "Bildung, Familie, Senioren, Frauen und Jugend", "arbeit" to "Arbeit und Soziales",
+    "digital" to "Digitales und Staatsmodernisierung", "verkehr" to "Verkehr", "umwelt" to "Umwelt, Klimaschutz und Naturschutz", "gesundheit" to "Gesundheit", "landwirtschaft" to "Landwirtschaft, Ernährung und Heimat",
+    "entwicklung" to "Wirtschaftliche Zusammenarbeit", "bauen" to "Wohnen und Bauen",
 )
 val LANDESRESSORTS: Map<String, String> = linkedMapOf("finanzen" to "Finanzen", "inneres" to "Inneres", "bildung" to "Bildung und Kultur", "wirtschaft" to "Wirtschaft und Verkehr", "gesundheit" to "Gesundheit", "arbeit" to "Arbeit und Soziales", "umwelt" to "Umwelt und Landwirtschaft", "justiz" to "Justiz", "soziales" to "Soziales und Zusammenhalt")

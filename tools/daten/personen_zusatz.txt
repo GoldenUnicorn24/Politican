@@ -1,0 +1,18 @@
+# Personen, die weder in der bisherigen Liste noch in den MdB-Stammdaten der 20./21. Wahlperiode stehen
+# id|Vorname|Nachname|Geburtsdatum|Geschlecht|Land
+siegmund|Ulrich|Siegmund|1990-10-25|m|ST
+wildberger|Karsten|Wildberger|wd|m|HE
+reiche|Katherina|Reiche|wd|w|BB
+hubig|Stefanie|Hubig|wd|w|RP
+gschnieder|Gordon|Schnieder|wd|m|RP
+mhagen|Martin|Hagen|1981-07-07|m|BY
+edalatian|Pegah|Edalatian|wd|w|NW
+giegold|Sven|Giegold|wd|m|NW
+ehling|Janis|Ehling|wd|m|BE
+demasi|Fabio|De Masi|1980-03-07|m|HH
+voht|Gregor|Voht|wd|m|SH
+lies|Olaf|Lies|wd|m|NI
+krach|Steffen|Krach|wd|m|BE
+stahr|Nina|Stahr|wd|w|BE
+eralp|Elif|Eralp|wd|w|BE
+redmann|Jan|Redmann|wd|m|BB

@@ -1,0 +1,5 @@
+# id|Stichtag|Titel|Lage am Stichtag|empfohlen
+202612|2026-12-28|Aktuelle Lage|Kabinett Merz im Amt, Verhandlungen in Berlin, fünf Landtagswahlen im nächsten Jahr.|ja
+202505|2025-05-07|Nach der Kanzlerwahl|Der Bundestag hat Friedrich Merz gewählt, CDU, CSU und SPD beginnen ihre Arbeit.|
+2025|2025-01-01|Vor der Neuwahl|Die Ampelkoalition ist zerbrochen, der Bundestag aufgelöst, gewählt wird am 23. Februar.|
+2024|2024-01-01|Ampeljahr|Kanzler Scholz regiert mit SPD, Grünen und FDP. Drei Landtagswahlen stehen an.|

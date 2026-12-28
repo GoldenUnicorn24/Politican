@@ -47,7 +47,7 @@ object Waehler {
         return -s / w
     }
 
-    fun tritAn(p: Partei, land: String): Boolean = p.aktiv && when (p.id) { "csu", "avu" -> land == "BY"; "cdu", "bvp" -> land != "BY"; "ssw", "nfw" -> land == "SH"; else -> true }
+    fun tritAn(p: Partei, land: String): Boolean = p.aktiv && when (p.id) { "csu", "avu" -> land == "BY"; "cdu", "bvp" -> land != "BY"; "ssw", "nfw" -> land == "SH"; "tge" -> land == "TH"; else -> true }
 
     /** Unterstützung je Partei in einem Land, Summe 100. */
     fun anteile(s: Spielstand, land: String): Map<String, Double> {
@@ -69,15 +69,15 @@ object Waehler {
     /** Frischt die zwischengespeicherte Unterstützung auf (wöchentlich und nach großen Ereignissen). */
     fun aktualisiere(s: Spielstand) { val m = LinkedHashMap<String, Map<String, Double>>(); for (l in laender) m[l] = anteile(s, l); m["BT"] = national(m); s.stand = m }
 
-    /** Startwerte: Landesmuster der Bundestagswahl 2021, fortgeschrieben auf die Umfragewerte des Startdatums. */
+    /** Startwerte: Landesmuster der letzten Bundestagswahl vor dem Stichtag, fortgeschrieben auf die Umfragewerte des Startdatums. */
     fun kalibriere(s: Spielstand, bund: Map<String, Double>, vorlage: Map<String, String>) {
-        val b21 = Inhalt.wahlkreise.groupBy { it.land }.mapValues { (_, ks) -> val g = ks.sumOf { it.zweit.values.sum() }.toDouble(); val r = HashMap<String, Double>(); ks.forEach { k -> k.zweit.forEach { (p, v) -> r.merge(p, v / g * 100, Double::plus) } }; r as Map<String, Double> }
+        val b21 = Daten.landAnteile(s.szenario.datensatz).mapValues { (_, x) -> x.mapValues { it.value * 100 } }
         val ziel = HashMap<String, HashMap<String, Double>>()
         for (l in laender) ziel[l] = HashMap<String, Double>().also { z ->
             for (p in s.parteien.values) if (tritAn(p.also { }, l) || !p.aktiv) {
                 if (!p.aktiv && !tritAn2(p.id, l)) continue
                 val v = vorlage[p.id] ?: p.id; val x = b21.getValue(l)
-                z[p.id] = when (v) { "bsw" -> ((x["lin"] ?: 0.0) * 0.5 + (x["afd"] ?: 0.0) * 0.25).coerceAtLeast(0.5); else -> (x[v] ?: 0.05).coerceAtLeast(0.05) }
+                z[p.id] = when (v) { "tge" -> 4.0; "bsw" -> if ("bsw" in x) x.getValue("bsw").coerceAtLeast(0.3) else ((x["lin"] ?: 0.0) * 0.5 + (x["afd"] ?: 0.0) * 0.25).coerceAtLeast(0.5); else -> (x[v] ?: 0.05).coerceAtLeast(0.05) }
             }
         }
         repeat(40) {
@@ -94,7 +94,7 @@ object Waehler {
         inaktiv.forEach { it.aktiv = false }
         for (p in s.parteien.values) p.anker.putAll(p.basis)
     }
-    private fun tritAn2(id: String, land: String) = when (id) { "csu", "avu" -> land == "BY"; "ssw", "nfw" -> land == "SH"; else -> true }
+    private fun tritAn2(id: String, land: String) = when (id) { "csu", "avu" -> land == "BY"; "ssw", "nfw" -> land == "SH"; "tge" -> land == "TH"; else -> true }
 
     /** Begründung für Umfrageveränderungen: Einflüsse werden beim Buchen protokolliert. */
     fun impuls(s: Spielstand, partei: String, wert: Double, grund: String, land: String? = null) {

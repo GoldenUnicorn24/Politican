@@ -15,6 +15,7 @@ class LandDaten(
     val infl: Double, val schulden: Double, val wehr: Double, val staatsform: String, val kontinent: String, val eu: Boolean, val nato: Boolean,
     val g7: Boolean, val g20: Boolean, val kern: Boolean = false, val spitze24: String = "", val spitze25: String = "", val titel: String = "",
     val handelsgewicht: Double = 0.0, val vertrauen: Int = 50, val hinweis: String = "",
+    val reihe: Map<String, List<Double?>> = emptyMap(), val spitzen: Map<String, String> = emptyMap(), val titelNeu: String = "",
 )
 
 @Serializable class KarteDe(val w: Int, val h: Int, val wahlkreise: Map<String, List<String>>, val laender: Map<String, List<String>>)
@@ -48,15 +49,14 @@ class GemeindeDaten(val land: String, val name: String, val ew: Int, val wk: Int
 
 class LandtagDaten(
     val land: String, val name: String, val hauptstadt: String, val stimmen: Int, val groesse: Int, val periode: Int, val jahre: Set<Int>, val wahl: Tag, val naechste: Tag,
-    val prozent: Map<String, Double>, val sitze: Map<String, Int>, val regierung: List<String>, val geplantAb: Tag, val geplant: List<String>,
+    val prozent: Map<String, Double>, val sitze: Map<String, Int>, val regierung: List<String>, val geplantAb: Tag, val geplant: List<String>, val verhandlung: List<String> = emptyList(),
 )
 
 class ParteiDaten(
-    val id: String, val kurz: String, val name: String, val farbe: Long, val gruendung: Tag, val m24: Int, val m25: Int, val kasse: Double, val p24: Double, val p25: Double,
-    val pos: IntArray, val profil: String, val fluegel: List<String>,
+    val id: String, val kurz: String, val name: String, val farbe: Long, val gruendung: Tag, val mitglieder: Map<Int, Int>, val kasse: Double, val umfrage: Map<Int, Double>,
+    val pos: IntArray, val profil: String, val fluegel: List<String>, val ab: Int,
 )
 
-class AmtsinhaberDaten(val id: String, val vor: String, val nach: String, val geb: Tag, val g: Geschlecht, val partei: String, val nur24: Boolean, val land: String, val f24: String, val f25: String)
 
 class ChatBaustein(val absicht: String, val kreis: String, val ton: String, val min: Int, val max: Int, val texte: List<String>)
 
@@ -75,11 +75,12 @@ object Inhalt {
 
     private fun paare(s: String): Map<String, Double> = s.split(",").filter { it.isNotBlank() }.associate { val (a, b) = it.trim().split(" "); a to b.toDouble() }
 
+    private fun jeLage(s: String): Map<Int, Double> = s.split(",").mapIndexed { i, v -> listOf(2024, 2025, 202505, 202612)[i] to v.toDouble() }.toMap()
     val parteien: List<ParteiDaten> by lazy {
         zeilen("parteien.txt").map { z ->
             val a = z.split("|")
-            ParteiDaten(a[0], a[1], a[2], 0xFF000000 or a[3].toLong(16), tag(a[4]), a[5].toInt(), a[6].toInt(), a[7].toDouble() * 1e6, a[8].toDouble(), a[9].toDouble(),
-                a[10].split(",").map { it.toInt() }.toIntArray(), a[11], a[12].split(";"))
+            ParteiDaten(a[0], a[1], a[2], 0xFF000000 or a[3].toLong(16), tag(a[4]), jeLage(a[5]).mapValues { it.value.toInt() }, a[6].toDouble() * 1e6, jeLage(a[7]),
+                a[8].split(",").map { it.toInt() }.toIntArray(), a[9], a[10].split(";"), a[11].toInt())
         }.toList()
     }
     val fiktivparteien: Map<String, List<String>> by lazy { zeilen("fiktivparteien.txt").map { it.split("|") }.associateBy { it[0] } }
@@ -87,14 +88,8 @@ object Inhalt {
     val landtage: List<LandtagDaten> by lazy {
         zeilen("landtage.txt").map { z ->
             val a = z.split("|"); val g = a[12].split(":")
-            LandtagDaten(a[0], a[1], a[2], a[3].toInt(), a[4].toInt(), a[5].toInt(), a[6].split(",").map { 2000 + it.toInt() }.toSet(), tag(a[7]), tag(a[8]), paare(a[9]),
-                paare(a[10]).mapValues { it.value.toInt() }, a[11].split(","), if (g.size > 1) tag(g[0]) else 0, if (g.size > 1) g[1].split(",") else emptyList())
-        }.toList()
-    }
-    val amtsinhaber: List<AmtsinhaberDaten> by lazy {
-        zeilen("amtsinhaber.txt").map { z ->
-            val a = z.split("|")
-            AmtsinhaberDaten(a[0], a[1], a[2], tag(a[3]), if (a[4] == "w") Geschlecht.W else Geschlecht.M, a[5].removeSuffix(">"), a[5].endsWith(">"), a[6], a[7], if (a[8] == "=") a[7] else a[8])
+            LandtagDaten(a[0], a[1], a[2], a[3].toInt(), a[4].toInt(), a[5].toInt(), a[6].split(",").map { if (it.length == 2) 2000 + it.toInt() else 200000 + it.toInt() }.toSet(), tag(a[7]), tag(a[8]), paare(a[9]),
+                paare(a[10]).mapValues { it.value.toInt() }, a[11].split(","), if (g.size > 1 && g[0] != "verhandlung") tag(g[0]) else 0, if (g.size > 1 && g[0] != "verhandlung") g[1].split(",") else emptyList(), if (g[0] == "verhandlung") g[1].split(",") else emptyList())
         }.toList()
     }
     val massnahmen: List<Massnahme> by lazy {

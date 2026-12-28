@@ -26,12 +26,15 @@ object Speicher {
         val o = entpacke(b, FORMAT); val v = o["schema"]?.jsonPrimitive?.intOrNull ?: throw Fehler("Die Versionsangabe fehlt."); if (v > SCHEMA) throw Fehler("Dieser Spielstand stammt aus einer neueren Version (Schema $v). Bitte aktualisiere Politican.")
         val st = migriere(o["stand"]?.jsonObject ?: throw Fehler("Der Spielstand ist leer."), v)
         val s = try { json.decodeFromJsonElement(Spielstand.serializer(), st) } catch (e: Exception) { throw Fehler("Der Spielstand ist unvollständig und kann nicht geladen werden.") }
+        if (v < 2) Netzwerk.ableiten(s)
         val m = Pruefung.maengel(s); if (m.isNotEmpty()) throw Fehler("Der Spielstand enthält ungültige Werte: ${m.first()}"); return s
     }
     /** Schrittweise Migration. Schema 0 (Vorabformat) kannte weder Schwierigkeit noch Regionalbonus. */
     fun migriere(st: JsonObject, von: Int): JsonObject {
         var x = st
         if (von < 1) x = JsonObject(x.toMutableMap().apply { put("schema", JsonPrimitive(1)); if ("regionalbonus" !in this) put("regionalbonus", JsonObject(emptyMap())); remove("altlast") })
+        // Schema 2 ergänzt Stufen und Verlauf im Netzwerk; fehlende Felder erhalten Vorgaben, die Stufen leitet [Netzwerk.ableiten] ab.
+        if (von < 2) x = JsonObject(x.toMutableMap().apply { put("schema", JsonPrimitive(2)) })
         return x
     }
     fun kopie(s: Spielstand): Spielstand = json.decodeFromString(Spielstand.serializer(), json.encodeToString(Spielstand.serializer(), s))
