@@ -213,8 +213,8 @@ object Parteiwesen {
             }
             p.geschlossen = (p.geschlossen + ((62 + p.dyn * 14 - p.geschlossen) * 0.08 + s.normal() * 1.5).toInt()).coerceIn(15, 95)
             p.trend.add(0, p.mitglieder); if (p.trend.size > 60) p.trend.removeAt(60)
-            // Langfristige Neubindung: Stimmung geht teilweise in Stammwählerschaft über, Extremwerte werden gedämpft.
-            for (l in p.basis.keys.toList()) { val a = s.stand[l]?.get(p.id) ?: 0.0; var b = p.basis.getValue(l) + p.dyn * 0.022 + (p.dynLand[l] ?: 0.0) * 0.02 + s.normal() * 0.011; if (a > 24) b -= (a - 24) * 0.0022; if (a < 2.5 && !p.eigene && basisgross(p.id)) b += 0.02; p.anker[l]?.let { b += (it - b) * 0.005 }; p.basis[l] = b }
+            // Langfristige Neubindung: Stimmung geht teilweise in Stammwählerschaft über. Gedämpft wird nur, was über den Ausgangswert hinauswächst, sonst verlöre jede starke Partei allein durch Zeitablauf.
+            for (l in p.basis.keys.toList()) { val a = s.stand[l]?.get(p.id) ?: 0.0; var b = p.basis.getValue(l) + p.dyn * 0.022 + (p.dynLand[l] ?: 0.0) * 0.02 + s.normal() * 0.011; if (a > 24 && b > (p.anker[l] ?: -99.0)) b -= (a - 24) * 0.0022; if (a < 2.5 && !p.eigene && basisgross(p.id)) b += 0.02; p.anker[l]?.let { b += (it - b) * 0.005 }; p.basis[l] = b }
             p.dyn *= 0.93; for (l in p.dynLand.keys.toList()) p.dynLand[l] = p.dynLand.getValue(l) * 0.9
             if (p.naechsterParteitag <= s.tag + 30 && p.naechsterParteitag > s.tag) Unit
         }

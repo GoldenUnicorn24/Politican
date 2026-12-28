@@ -57,6 +57,13 @@ class SzenarioTest {
 
     @Test fun `Umfragen treffen das Mittel des Stichtags`() { for (l in Daten.lagen) { val s = start(l.id).s; val sum = Inhalt.parteien.filter { it.id in s.parteien && s.parteien.getValue(it.id).aktiv }.sumOf { it.umfrage.getValue(l.id) }; for (p in listOf("cdu", "spd", "afd", "gru")) assertEquals("${l.id} $p", Inhalt.parteien.first { it.id == p }.umfrage.getValue(l.id) / sum * 100, s.stand.getValue("BT").getValue(p), 0.6) } }
 
+    /** Ohne Zutun der Spielfigur darf keine Partei allein durch das Modell dauerhaft zulegen oder verlieren. */
+    @Test fun `Kein Lager gewinnt oder verliert allein durch Zeitablauf`() {
+        for (ds in listOf(2024, 202612)) { val summe = HashMap<String, Double>(); var anfang = emptyMap<String, Double>(); val n = 14
+            for (seed in 1L..n) { val g = Neu.spiel(seed, null, "buerger", ds = ds); anfang = g.s.stand.getValue("BT").toMap(); repeat(6 * 365) { g.vorlauf() }; g.s.stand.getValue("BT").forEach { (p, v) -> summe.merge(p, v / n, Double::plus) } }
+            for (p in listOf("cdu", "afd", "spd", "gru") + if (ds == 202612) listOf("lin") else emptyList()) { val x = summe.getValue(p) / anfang.getValue(p); println("NEUTRAL $ds $p ${anfang.getValue(p).r1()} -> ${summe.getValue(p).r1()}"); assertTrue("$ds $p $x", x in 0.82..1.18) } }
+    }
+
     @Test fun `Freies Datum nutzt den letzten frueheren Stand`() {
         assertEquals(2024, Daten.lageFuer(tag(2024, 7, 1)).id); assertEquals(2025, Daten.lageFuer(tag(2025, 5, 6)).id); assertEquals(202505, Daten.lageFuer(tag(2025, 5, 7)).id); assertEquals(202505, Daten.lageFuer(tag(2026, 12, 27)).id); assertEquals(202612, Daten.lageFuer(tag(2026, 12, 28)).id); assertEquals(202612, Daten.lageFuer(tag(2040, 1, 1)).id); assertEquals(2024, Daten.lageFuer(tag(1998, 1, 1)).id)
         val s = start(202612, tag(2027, 5, 1)).s; assertEquals(tag(2027, 5, 1), s.tag); assertTrue(s.wahlen.any { it.parlament == "LT-SL" && !it.real }); assertEquals("beschlossen", s.wirtschaft.haushaltsstatus); assertEquals(109.8, s.wirtschaft.haushalt.ausgaben.getValue("verteidigung"), 0.01)

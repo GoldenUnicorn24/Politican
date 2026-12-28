@@ -229,7 +229,7 @@ object Regieren {
             val leistung = if (bund) (w.wachstum - 1.0) * 3.2 - (w.inflation - 2.2).coerceAtLeast(0.0) * 3.4 - (w.arbeitslosigkeit - 5.6) * 2.6 + (w.ind.values.average() - (w.strukturell["gewohnt"] ?: 51.0)) * 1.3 else ((s.laender[id.drop(3)]?.ind?.values?.average() ?: 50.0) - 51) * 0.9 - ((s.laender[id.drop(3)]?.alq ?: 6.0) - 6) * 0.8 + 3
             val zusammenhalt = if (r.parteien.size > 1) (r.parteien.map { r.vertrauen[it] ?: 60 }.average() - 58) * 0.16 else 2.0; val alter = (s.tag - r.seit) / 365.0; val honey = if (alter < 0.5) 6.0 else -(alter - 2).coerceIn(0.0, 9.0) * 0.9
             val ziel = (46 + leistung + zusammenhalt + honey + (w.vertrauen - 45) * 0.15).coerceIn(12.0, 70.0); r.zustimmung = (r.zustimmung + (ziel - r.zustimmung) * 0.16 + s.normal() * 1.3).coerceIn(6.0, 88.0)
-            val druck = (r.zustimmung - 44) / 100
+            val druck = (r.zustimmung - 49) / 100 // 49: Mittel im Langlauf. Eine durchschnittliche Regierung gewinnt und verliert nichts.
             for ((i, p) in r.parteien.withIndex()) Waehler.impuls(s, p, druck * (if (i == 0) 0.10 else 0.075) * (if (bund) 1.0 else 0.55), if (druck >= 0) "Regierungsbilanz" else "Unzufriedenheit mit der Regierung", if (bund) null else id.drop(3))
             if (bund) for (p in s.parlamente.getValue("BT").sitze.keys) if (p != "son" && p !in r.parteien && s.parteien[p]?.aktiv == true) Waehler.impuls(s, p, -druck * 0.045 + s.normal() * 0.012, "Rolle in der Opposition")
             if (r.geschaeftsfuehrend || r.parteien.size < 2) continue

@@ -1,18 +1,121 @@
 {
  "projekt": "Politican",
- "version": "1.0.0",
+ "version": "1.1.0",
+ "schemaVersion": 2,
+ "abruf": "2026-12-28",
  "hinweis": "Startwerte. Alles nach dem Startdatum ist Simulation.",
+ "snapshots": [
+  {
+   "snapshotId": "2024",
+   "asOfDate": "2024-01-01",
+   "schemaVersion": 2
+  },
+  {
+   "snapshotId": "2025",
+   "asOfDate": "2025-01-01",
+   "schemaVersion": 2
+  },
+  {
+   "snapshotId": "202505",
+   "asOfDate": "2025-05-07",
+   "schemaVersion": 2
+  },
+  {
+   "snapshotId": "202612",
+   "asOfDate": "2026-12-28",
+   "schemaVersion": 2
+  }
+ ],
  "datensaetze": [
+  {
+   "id": "szenarien",
+   "datei": "sim/src/main/resources/data/szenarien.txt",
+   "inhalt": "Vier datierte Ausgangslagen",
+   "quelle": "eigene Zusammenstellung",
+   "url": "",
+   "abruf": "2026-12-28",
+   "berichtszeitraum": "Stichtage",
+   "einheit": "-",
+   "einordnung": "Text eigen",
+   "lizenz": "eigene Texte",
+   "umwandlung": "von Hand",
+   "stichtage": "alle",
+   "sha256": "e7ab9a19832a986a15b60193d656286c93136746cb611f8076686ae40999de50"
+  },
+  {
+   "id": "personen",
+   "datei": "sim/src/main/resources/data/personen.txt",
+   "inhalt": "1.276 Personen mit öffentlichem Amt oder Mandat: Name, Geburtsdatum, Land",
+   "quelle": "Deutscher Bundestag, Stammdaten aller Abgeordneten; Bundesrat; Wikidata (Geburtsdaten)",
+   "url": "https://www.bundestag.de/services/opendata",
+   "abruf": "2026-12-28",
+   "berichtszeitraum": "2024-01-01 bis 2026-12-28",
+   "einheit": "-",
+   "einordnung": "amtlich; ein Geburtstag geschätzt (Petra Olschowski, nur Jahr bekannt)",
+   "lizenz": "Bundestag Open Data; CC0 (Wikidata)",
+   "umwandlung": "tools/build_snapshots.py",
+   "stichtage": "alle",
+   "sha256": "d4e5cecdd39bb9d345f392b28e278a0383dd00540b3c484db013889ee3950b95"
+  },
+  {
+   "id": "amtszeiten",
+   "datei": "sim/src/main/resources/data/amtszeiten.txt",
+   "inhalt": "565 Amtszeiten mit Beginn, Ende und Quellenkürzel je Zeile",
+   "quelle": "bt Bundestag; br Bundesrat und Landesregierungen; breg Bundesregierung; lt Landtage; wd Wikidata; partei Parteiseiten; presse Meldung",
+   "url": "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskabinett",
+   "abruf": "2026-12-28",
+   "berichtszeitraum": "2024-01-01 bis 2026-12-28",
+   "einheit": "-",
+   "einordnung": "amtlich, wd und presse nicht amtlich; Landesministerien der Quelle br nur für 2026-12-28",
+   "lizenz": "Tatsachenangaben; CC0 (Wikidata)",
+   "umwandlung": "tools/build_snapshots.py aus tools/daten/aemter_kuratiert.txt",
+   "stichtage": "alle",
+   "sha256": "7a42763c86f33fcb14ae8a0194a312ea7739619f3ab95ba89ac199bb8ec51466"
+  },
+  {
+   "id": "abgeordnete",
+   "datei": "sim/src/main/resources/data/abgeordnete.txt",
+   "inhalt": "Alle Mandate der 20. und 21. Wahlperiode mit Fraktion, Wahlkreis oder Liste und Ausschuss",
+   "quelle": "Deutscher Bundestag, Stammdaten aller Abgeordneten",
+   "url": "https://www.bundestag.de/services/opendata",
+   "abruf": "2026-12-28",
+   "berichtszeitraum": "2024-01-01 bis 2026-12-28",
+   "einheit": "-",
+   "einordnung": "amtlich",
+   "lizenz": "Bundestag Open Data",
+   "umwandlung": "tools/build_snapshots.py",
+   "stichtage": "alle",
+   "sha256": "4c7842c8fb2a7b07f0c9e3615dc4d652298fc6a9a431a8f1c9f9ade90401219d"
+  },
+  {
+   "id": "ergebnis_bt25",
+   "datei": "sim/src/main/resources/data/ergebnis_bt25.json",
+   "inhalt": "Endgültiges Ergebnis der Bundestagswahl 2025 je Wahlkreis, Erst- und Zweitstimmen",
+   "quelle": "Die Bundeswahlleiterin, Wiesbaden (kerg2)",
+   "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html",
+   "abruf": "2026-12-28",
+   "berichtszeitraum": "Wahltag 2025-02-23",
+   "einheit": "Stimmen",
+   "einordnung": "amtlich, nicht gerundet",
+   "lizenz": "dl-de/by-2-0",
+   "umwandlung": "tools/build_snapshots.py",
+   "stichtage": "202505, 202612",
+   "sha256": "2191bd69d682836e0a334e063720cd486cd3d69af52cc29c6576837e02cdbadb"
+  },
   {
    "id": "wahlkreise",
    "datei": "sim/src/main/resources/data/wahlkreise.json",
-   "inhalt": "299 Wahlkreise: Wahlberechtigte, Wählende, Erst- und Zweitstimmen 2021 umgerechnet auf den Zuschnitt 2025; Strukturdaten",
+   "inhalt": "299 Wahlkreise: Ergebnis 2021 umgerechnet auf den Zuschnitt 2025, Strukturdaten",
    "quelle": "Die Bundeswahlleiterin, Wiesbaden",
    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/wahlkreiseinteilung.html",
-   "stand": "Umrechnung und Strukturdaten 2024",
+   "abruf": "vor 1.1.0, unverändert übernommen",
+   "berichtszeitraum": "Wahltag 2021-09-26; Strukturdaten 2024",
    "einheit": "Stimmen, Personen, Prozent, EUR",
-   "status": "amtlich, unverändert übernommen",
-   "lizenz": "dl-de/by-2-0"
+   "einordnung": "amtlich, Umrechnung durch die Bundeswahlleiterin",
+   "lizenz": "dl-de/by-2-0",
+   "umwandlung": "tools/build_wahlkreise.py",
+   "stichtage": "2024, 2025; Strukturdaten alle",
+   "sha256": "249e742023f445b52c6c194bb65f77ee2c75a6e7e82d9135c3175a58a7a2ba50"
   },
   {
    "id": "karte_de",
@@ -20,65 +123,104 @@
    "inhalt": "Umrisse der Wahlkreise und Länder",
    "quelle": "Die Bundeswahlleiterin; © GeoBasis-DE / BKG 2024",
    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/wahlkreiseinteilung/downloads.html",
-   "stand": "2024",
+   "abruf": "vor 1.1.0, unverändert übernommen",
+   "berichtszeitraum": "2024",
    "einheit": "Bildkoordinaten",
-   "status": "amtlich, vereinfacht",
-   "lizenz": "dl-de/by-2-0"
+   "einordnung": "amtlich, vereinfacht",
+   "lizenz": "dl-de/by-2-0",
+   "umwandlung": "tools/build_wahlkreise.py",
+   "stichtage": "alle",
+   "sha256": "5fe753fcc2088a7b2043e12c4134d5bc4442eda4b3169134d4cac98508c39c45"
   },
   {
    "id": "gemeinden",
    "datei": "sim/src/main/resources/data/gemeinden.txt",
    "inhalt": "Auswahl spielbarer Orte mit Einwohnerzahl und Wahlkreis",
-   "quelle": "Die Bundeswahlleiterin (Zuordnung); Einwohner gerundet",
+   "quelle": "Die Bundeswahlleiterin (Zuordnung)",
    "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/wahlkreiseinteilung.html",
-   "stand": "Ende 2023",
+   "abruf": "vor 1.1.0, unverändert übernommen",
+   "berichtszeitraum": "Ende 2023",
    "einheit": "Personen",
-   "status": "Zuordnung amtlich, Einwohner gerundet, Kommunalwahltermine teils modelliert",
-   "lizenz": "dl-de/by-2-0"
+   "einordnung": "Zuordnung amtlich, Einwohner gerundet, Kommunalwahltermine teils modelliert",
+   "lizenz": "dl-de/by-2-0",
+   "umwandlung": "tools/build_gemeinden.py",
+   "stichtage": "alle",
+   "sha256": "9f0c9b37fabb3b167eafd3c0cbbc4c6ba51ac330131ca3de799df3b73f6f06c5"
   },
   {
    "id": "landtage",
    "datei": "sim/src/main/resources/data/landtage.txt",
-   "inhalt": "Wahlergebnisse, Sitze, Regierungen, Wahltermine der 16 Länder",
-   "quelle": "Landeswahlleitungen, Zusammenstellung von Hand",
+   "inhalt": "Ergebnisse, Sitze, Regierungen und Wahltermine der 16 Länder je Stichtag",
+   "quelle": "Landeswahlleitungen und Landtage",
    "url": "",
-   "stand": "01.01.2024 und 01.01.2025",
+   "abruf": "2026-12-28",
+   "berichtszeitraum": "letzte Wahl vor dem Stichtag",
    "einheit": "Prozent, Sitze",
-   "status": "historische Tatsachen, gerundet; künftige Termine nach regulärer Wahlperiode geschätzt",
-   "lizenz": "Tatsachenangaben"
+   "einordnung": "amtlich; BW und RP 2026 vorläufiges Endergebnis; spätere Wahltermine nach Wahlperiode geschätzt",
+   "lizenz": "Tatsachenangaben",
+   "umwandlung": "von Hand",
+   "stichtage": "alle",
+   "sha256": "28a5199ec84266aa078970ee3263f9582e64c20b33e7d97491173a01d9a98e27"
   },
   {
-   "id": "amtsinhaber",
-   "datei": "sim/src/main/resources/data/amtsinhaber.txt",
-   "inhalt": "92 Personen mit öffentlichen Ämtern an beiden Stichtagen",
-   "quelle": "Zusammenstellung von Hand, Geburtsdaten gegen Wikidata geprüft",
-   "url": "https://www.wikidata.org/",
-   "stand": "01.01.2024 und 01.01.2025",
-   "einheit": "-",
-   "status": "historische Tatsachen; Fähigkeiten einheitlich neutral gesetzt",
-   "lizenz": "CC0 (Wikidata)"
+   "id": "laenderdaten",
+   "datei": "sim/src/main/resources/data/laenderdaten.txt",
+   "inhalt": "Bevölkerung und BIP der Länder",
+   "quelle": "Eurostat demo_r_d2jan, nama_10r_2gdp",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gdp",
+   "abruf": "2026-12-28",
+   "berichtszeitraum": "je Zeile angegeben",
+   "einheit": "Personen, Mrd. EUR",
+   "einordnung": "amtlich",
+   "lizenz": "Eurostat, Weiterverwendung mit Quellenangabe",
+   "umwandlung": "tools/build_snapshots.py",
+   "stichtage": "alle",
+   "sha256": "7b012bdec856601b3013358723abd6bed15d354b32b29d97bb7b9b1affcf1ad2"
   },
   {
    "id": "parteien",
    "datei": "sim/src/main/resources/data/parteien.txt",
-   "inhalt": "Name, Gründung, Mitgliederzahl, Umfrage, Positionen",
-   "quelle": "Zusammenstellung von Hand",
-   "url": "",
-   "stand": "Anfang 2024 und Anfang 2025",
+   "inhalt": "Mitglieder, Umfragemittel, Positionen",
+   "quelle": "Parteiangaben; Umfragen: Mittel der letzten Erhebungen der Institute laut wahlrecht.de",
+   "url": "https://www.wahlrecht.de/umfragen/",
+   "abruf": "2026-12-28",
+   "berichtszeitraum": "Feldzeiten je Erhebung in tools/daten/umfragen_mittel.json",
    "einheit": "Personen, Prozent, Skala -100..100",
-   "status": "Mitglieder und Umfragen gerundet; Kasse und Positionen Modellwerte",
-   "lizenz": "Tatsachenangaben, eigene Zusammenfassungen"
+   "einordnung": "Umfragen gemittelt; Mitglieder gerundet, 202612 für CDU, CSU, SPD, Grüne fortgeschrieben; CDU/CSU-Aufteilung, BSW 2024, Kasse und Positionen modelliert",
+   "lizenz": "Tatsachenangaben, eigene Zusammenfassungen",
+   "umwandlung": "tools/umfragen_mitteln.py",
+   "stichtage": "alle",
+   "sha256": "e70a03547ff8020b635d154bd5b5ace46c1688cdc5b6d1ffd840b2d7746ff372"
+  },
+  {
+   "id": "wirtschaft",
+   "datei": "sim/src/main/resources/data/wirtschaft.txt",
+   "inhalt": "Konjunktur, Arbeitsmarkt, Staatsschulden, Bundeshaushalt, Personal der Bundeswehr; Quelle, Zeitraum und Einordnung je Zeile",
+   "quelle": "Eurostat; Destatis; Bundesagentur für Arbeit; EZB; BMF/Bundestag; Bundeswehr",
+   "url": "https://www.bundeshaushalt.de/",
+   "abruf": "2026-12-28",
+   "berichtszeitraum": "je Zeile angegeben",
+   "einheit": "je Zeile angegeben",
+   "einordnung": "je Zeile: amtlich, gerundet, geschätzt oder modelliert",
+   "lizenz": "Eurostat, Weiterverwendung mit Quellenangabe; Tatsachenangaben",
+   "umwandlung": "von Hand aus Abrufen",
+   "stichtage": "alle",
+   "sha256": "a7b7aa90f9bf650f711e1cf927f2b6293dbaef363388527b92d38216d5115d69"
   },
   {
    "id": "laender_welt",
    "datei": "sim/src/main/resources/data/laender_welt.json",
-   "inhalt": "202 Staaten und Gebiete: Bevölkerung, BIP, Wachstum, Arbeitslosigkeit, Inflation, Schulden, Verteidigung, Hauptstadt, Regierungsspitze",
+   "inhalt": "202 Staaten und Gebiete einschließlich Deutschland, Jahresreihen 2022 bis 2025, Regierungsspitze je Stichtag",
    "quelle": "Weltbank (WDI); Wikidata; Natural Earth",
    "url": "https://databank.worldbank.org/source/world-development-indicators",
-   "stand": "letzter verfügbarer Wert bis 2023",
-   "einheit": "Personen, Mrd. USD, Prozent",
-   "status": "amtliche Reihen, Ausreißer begrenzt; fehlende Werte durch Standardwerte ersetzt; Vertrauen und Handelsgewicht Modellwerte",
-   "lizenz": "CC BY 4.0; CC0; gemeinfrei"
+   "abruf": "2026-12-28",
+   "berichtszeitraum": "2022 bis 2025, je Wert das Jahr vor dem Stichtag",
+   "einheit": "Personen, Mrd. USD nominal, Prozent",
+   "einordnung": "amtliche Reihen; fehlende Werte bleiben leer und werden als geschätzt gezeigt; Vertrauen und Handelsgewicht modelliert",
+   "lizenz": "CC BY 4.0; CC0; gemeinfrei",
+   "umwandlung": "tools/build_welt.py, tools/build_snapshots.py",
+   "stichtage": "alle",
+   "sha256": "5d7434baaccbe15699a9e3c34b6b21ecce7ab3632c6a6449f08e7db959d33146"
   },
   {
    "id": "karte_welt",
@@ -86,32 +228,149 @@
    "inhalt": "Umrisse, 1:10 Mio.",
    "quelle": "Natural Earth, Fassung „Germany point of view“",
    "url": "https://www.naturalearthdata.com/",
-   "stand": "5.1.1",
+   "abruf": "vor 1.1.0, unverändert übernommen",
+   "berichtszeitraum": "5.1.1",
    "einheit": "Bildkoordinaten",
-   "status": "vereinfacht",
-   "lizenz": "gemeinfrei"
+   "einordnung": "vereinfacht",
+   "lizenz": "gemeinfrei",
+   "umwandlung": "tools/build_welt.py",
+   "stichtage": "alle",
+   "sha256": "e23c9c31977866f7fc01042321f151c38f363bff8bb9f3edb3929cf7469ed42f"
+  }
+ ],
+ "rohdaten": [
+  {
+   "datei": "mdb.zip",
+   "quelle": "Deutscher Bundestag, MdB-Stammdaten (XML)",
+   "abruf": "2026-12-28",
+   "byte": 964450,
+   "sha256": "b28afafc65e87be8cc7d5f243a660f5f30d17f63a097306c78a16feee4547365"
   },
   {
-   "id": "wirtschaft",
-   "datei": "sim/src/main/kotlin/de/politican/sim/Oekonomie.kt",
-   "inhalt": "BIP, Inflation, Arbeitslosigkeit, Schulden, Ressortausgaben, Wirtschaftsbereiche",
-   "quelle": "Gerundet nach Destatis, Bundesagentur für Arbeit, Bundesbank, Bundeshaushalt 2024",
-   "url": "https://www.bundeshaushalt.de/",
-   "stand": "Jahresbeginn 2024 und 2025",
-   "einheit": "Mrd. EUR, Prozent",
-   "status": "gerundete Startwerte, nicht zeilenweise mit der Quelle abgeglichen; Verlauf Modell",
-   "lizenz": "Tatsachenangaben"
+   "datei": "bralle.html",
+   "quelle": "Bundesrat, Mitgliederliste",
+   "abruf": "2026-12-28",
+   "byte": 251022,
+   "sha256": "64e46bc1a78f09cf540bb6a9e443b60800dd77fe585bcdeb48285f2ac3d2089a"
   },
   {
-   "id": "wehr",
-   "datei": "sim/src/main/kotlin/de/politican/sim/Wehrwesen.kt",
-   "inhalt": "Personal je Organisationsbereich, Reserve",
-   "quelle": "Gerundet nach öffentlichen Angaben der Bundeswehr",
-   "url": "https://www.bundeswehr.de/",
-   "stand": "2024",
-   "einheit": "Tausend Personen",
-   "status": "gerundet; Bereitschaft, Material, Moral und Projektkosten sind Spielwerte",
-   "lizenz": "Tatsachenangaben"
+   "datei": "br.json",
+   "quelle": "daraus mit tools/lies_bundesrat.py",
+   "abruf": "2026-12-28",
+   "byte": 33625,
+   "sha256": "ee6d65be481adcc897a206ef2a032458f24a605b7fa048d8fbc26457f0be2f4b"
+  },
+  {
+   "datei": "kab.html",
+   "quelle": "Bundesregierung, Kabinettseite",
+   "abruf": "2026-12-28",
+   "byte": 160491,
+   "sha256": "11d7f248cac13c8c9c4bb2bf4c0623d6071ace993d2be1aa1f33a90e1fbda25e"
+  },
+  {
+   "datei": "kerg2.csv",
+   "quelle": "Bundeswahlleiterin, endgültiges Ergebnis 2025",
+   "abruf": "2026-12-28",
+   "byte": 1792225,
+   "sha256": "c68b097e37da16b13a21c0b21871a7e06b1fd8d6c32e01a415d434becf761288"
+  },
+  {
+   "datei": "wb.json",
+   "quelle": "Weltbank, WDI-API",
+   "abruf": "2026-12-28",
+   "byte": 260586,
+   "sha256": "ae6982ac67085cb6cfbf1d683f3d6803f7473de66ff45bb40182e127cfea0519"
+  },
+  {
+   "datei": "laender_de.json",
+   "quelle": "Eurostat-API",
+   "abruf": "2026-12-28",
+   "byte": 2776,
+   "sha256": "c0ff3fd61d7ca001a4991cb4ec481e6281ef0fe53be571f67ce1328e35622a79"
+  },
+  {
+   "datei": "umfragen.json",
+   "quelle": "wahlrecht.de, veröffentlichte Erhebungen",
+   "abruf": "2026-12-28",
+   "byte": 384507,
+   "sha256": "6bb9583964157911d26f6a12b21e2628cf2d9c43ea527c3b2788daf74e52c201"
+  },
+  {
+   "datei": "umfr_mittel.json",
+   "quelle": "daraus mit tools/umfragen_mitteln.py",
+   "abruf": "2026-12-28",
+   "byte": 8350,
+   "sha256": "ed2d201307dd4a07e0d0ac3fd4a16782acef15c1e1649227dd74874ecbc54f46"
+  },
+  {
+   "datei": "hg2026.txt",
+   "quelle": "Haushaltsgesetz 2026, Gesamtplan",
+   "abruf": "2026-12-28",
+   "byte": 61522,
+   "sha256": "92b8fa83ff1d6c39facb94fc8b8ec480c85ebea18fce7eceb78a143975125895"
+  },
+  {
+   "datei": "bh_2027_Gesamtplan_und_Uebersichten.pdf",
+   "quelle": "Bundeshaushalt 2027, Gesamtplan",
+   "abruf": "2026-12-28",
+   "byte": 30714,
+   "sha256": "653e0897f68807395b22e1b82e2721f4099f541a181ad07b4028a83090819aa4"
+  },
+  {
+   "datei": "bh_2026_Gesamtplan_und_Uebersichten.pdf",
+   "quelle": "Bundeshaushalt 2026, Gesamtplan",
+   "abruf": "2026-12-28",
+   "byte": 30714,
+   "sha256": "ed0612624c14c3af49dc3649da4cda993f9a4c177a6e4ef848a5b3d5f8228620"
+  },
+  {
+   "datei": "l_P6.json",
+   "quelle": "Wikidata, tools/abfragen/l_P6.rq",
+   "abruf": "2026-12-28",
+   "byte": 67211,
+   "sha256": "59772b4168adb0649040f6db072d6306c35ac6fb92683d1a4beba1fcf17397a5"
+  },
+  {
+   "datei": "l_P35.json",
+   "quelle": "Wikidata, tools/abfragen/l_P35.rq",
+   "abruf": "2026-12-28",
+   "byte": 52891,
+   "sha256": "83adf6a2ba51a7b16bbc567f06e147dd55e03922b5eace2c89c768a4b6406e33"
+  },
+  {
+   "datei": "pers.json",
+   "quelle": "Wikidata, tools/abfragen/pers.rq",
+   "abruf": "2026-12-28",
+   "byte": 53400,
+   "sha256": "20f45901a49118ccf8d2724f81012cd7cb015f3340005d73a333ac1042d3d4b0"
+  },
+  {
+   "datei": "pers2.json",
+   "quelle": "Wikidata, tools/abfragen/pers2.rq",
+   "abruf": "2026-12-28",
+   "byte": 3385,
+   "sha256": "c513952e2dbd81cd363b7eb0438e6b6c555c205d88add62fdabacafbb7344bd5"
+  },
+  {
+   "datei": "ob.json",
+   "quelle": "Wikidata, tools/abfragen/ob.rq",
+   "abruf": "2026-12-28",
+   "byte": 26375,
+   "sha256": "ecc223a8cf3f25888f5e2a7fb6563158267f22c992f0c9b844639e3db694bd99"
+  },
+  {
+   "datei": "ob2.json",
+   "quelle": "Wikidata, tools/abfragen/ob2.rq",
+   "abruf": "2026-12-28",
+   "byte": 5624,
+   "sha256": "ce1a9f508a658a7d951bbf82b1e5b9e8caacb3cba5422e419c07297296ef99df"
+  },
+  {
+   "datei": "ob3.json",
+   "quelle": "Wikidata, tools/abfragen/ob3.rq",
+   "abruf": "2026-12-28",
+   "byte": 2574,
+   "sha256": "eab5775aed58a98c0febd72478113b36fc693be6877d8241ea87d96ddadf6f19"
   }
  ]
 }

@@ -1,0 +1,6 @@
+SELECT ?iso ?p ?name ?von ?bis ?rang WHERE {
+  ?c wdt:P298 ?iso . ?c p:P6 ?st . ?st ps:P6 ?p ; wikibase:rank ?rang .
+  OPTIONAL { ?st pq:P580 ?von } OPTIONAL { ?st pq:P582 ?bis }
+  OPTIONAL { ?p rdfs:label ?name . FILTER(LANG(?name)="de") }
+  FILTER(!BOUND(?bis) || YEAR(?bis) > 2023)
+}

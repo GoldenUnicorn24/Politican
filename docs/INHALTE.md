@@ -21,6 +21,11 @@ Die erste Zeile der Datei nennt die Spalten. Kosten in Mrd. EUR je Jahr bei Umfa
 
 `absicht|kreis|ton|Beziehung von-bis|Text|Text…`. Absichten erkennt `Kontakte.deute`.
 
-## Personen, Parteien, Länder
+## Neue Ausgangslage
 
-`amtsinhaber.txt`, `parteien.txt`, `landtage.txt`, `gemeinden.txt`. Für reale Personen nur öffentlich belegte Ämter zum Stichtag eintragen und die Quelle in `DATA_SOURCES.md` ergänzen.
+1. Zeile in `szenarien.txt` ergänzen und die Kennung in `Daten.kt` und `tools/manifest.py` aufnehmen.
+2. Ämter mit Beginn, Ende und Quelle in `tools/daten/aemter_kuratiert.txt` nachtragen, dann `tools/build_snapshots.py` ausführen. `personen.txt`, `amtszeiten.txt` und `abgeordnete.txt` nie von Hand ändern.
+3. Werte in `wirtschaft.txt`, `parteien.txt` und `landtage.txt` mit Quelle und Berichtszeitraum ergänzen.
+4. `tools/manifest.py` ausführen, danach mit `--pruefen` und `SzenarioTest` prüfen.
+
+Für reale Personen nur öffentlich belegte Ämter eintragen. Fähigkeiten bleiben neutral, Gespräche bleiben Berichte in dritter Person mit dem Zusatz „(Simulation)“.

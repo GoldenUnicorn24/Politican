@@ -17,21 +17,28 @@ Anteil(p, g) = exp(Nutzen(p)) / Σ exp(Nutzen)
 - `t` ist die Themenkonjunktur (0,45 bis 2,3) und kehrt monatlich um 9 % zu 1 zurück.
 - `Basis` wird zum Start so bestimmt, dass Bund und Länder die Ausgangswerte treffen.
 - Jede Änderung der Stimmung wird mit Grund verbucht. Daraus entsteht die Anzeige „Was die Umfrage bewegt“. Grenzen: Bund ±1,6, Land ±1,3.
-- Umfrage: Stichprobe 1.000 bis 2.300, Fehler `N · √(p(1−p)/n) · 1,35`, Rundung auf halbe Punkte.
+- Stammwählerschaft: monatlich 2,2 % der Stimmung plus Zufall, Rückzug von 0,5 % zum Ausgangswert. Gedämpft (ab 24 % im Land) wird nur, was über den Ausgangswert hinausgeht. Damit bleibt jede Partei ohne politischen Anlass im Mittel dort, wo sie startet.
+- Regierungen gewinnen oder verlieren mit `(Zustimmung − 49) / 100`; 49 ist das Mittel im Langlauf.
+- Startwert ist das Mittel der veröffentlichten Umfragen zum Stichtag (`parteien.txt`), auf 100 % normiert.
+- Umfrage im Spiel: Stichprobe 1.000 bis 2.300, Fehler `N · √(p(1−p)/n) · 1,35`, Rundung auf halbe Punkte.
 
 ## Bundestagswahl (`Wahlen.kt`)
 
-1. Je Wahlkreis: Landeswert × regionaler Faktor aus dem Ergebnis 2021 × `exp(N·0,055 + N·0,035 + N·0,03)` (Bund, Land, Wahlkreis).
+1. Je Wahlkreis: Landeswert × regionaler Faktor aus der letzten Wahl vor dem Stichtag (2021, ab dem Start 07.05.2025 das amtliche Ergebnis 2025) × `exp(N·0,055 + N·0,035 + N·0,03)` (Bund, Land, Wahlkreis).
 2. Erststimmen weichen nach dem Muster von 2021 ab und enthalten den persönlichen Faktor der Spielfigur aus Bekanntheit, Rhetorik, Glaubwürdigkeit und Ansprache.
-3. Zugang zur Sitzverteilung: 5 % der Zweitstimmen, drei Grundmandate oder Partei einer nationalen Minderheit.
+3. Zugang zur Sitzverteilung: 5 % der Zweitstimmen, drei Grundmandate (nicht beim Start 2024, siehe DATA_SOURCES) oder Partei einer nationalen Minderheit.
 4. Oberverteilung von 630 Sitzen nach Sainte-Laguë, danach Unterverteilung auf die Landeslisten.
 5. Wahlkreissiege zählen nur bei Zweitstimmendeckung; es gelten die höchsten Erststimmenanteile je Land und Partei.
 
-Gleichstände löst eine feste alphabetische Reihenfolge der Parteikennungen statt eines Loses. Landtagswahlen verwenden Regelgröße, Hürde und Sainte-Laguë ohne Überhang und Ausgleich, Kommunalwahlen verzichten auf Hürde und Kumulieren. Ein Bürgermeisteramt geht ohne absolute Mehrheit in die Stichwahl. Bezirke in Hamburg und Berlin werden vereinfacht wie Gemeinden behandelt.
+Gleichstände löst eine feste alphabetische Reihenfolge der Parteikennungen statt eines Loses. Landtagswahlen verwenden Regelgröße, Hürde und Sainte-Laguë ohne Überhang und Ausgleich, Kommunalwahlen verzichten auf Hürde und Kumulieren. Ein Bürgermeisteramt geht ohne absolute Mehrheit in die Stichwahl. In Hamburg und Berlin wird nur die Bezirksversammlung oder BVV gewählt; ein Bündnis mit Mehrheit (`Wahlen.bezirksmehrheit`) bestimmt danach die Bezirksamtsleitung.
 
 ## Innerparteiliche Wahlen (`Parteiwesen.kt`)
 
 Rückhalt ist die Summe benannter Faktoren: Nähe zum Programm, Ämter, Ansehen (× 0,26), Beziehungen, Netzwerk, Bekanntheit, Auftreten, Glaubwürdigkeit, Dauer der Mitgliedschaft. Gegenkandidaturen durchlaufen dieselbe Rechnung. Stimmenanteile folgen aus einer Exponentialfunktion des Rückhalts mit Streuung. Die Faktoren werden nach der Wahl angezeigt.
+
+Wege nach oben brauchen Zeit: Der Bundesvorsitz verlangt 540 Tage in einem Amt ab Rang 45, die Kanzlerkandidatur 540 Tage ab Rang 48. Beides gilt für jede Partei; ausgenommen ist nur die selbst gegründete.
+
+**Abspaltung:** `Konflikt = (60 − Geschlossenheit) − 30 · Dynamik`. Über 5,5 kann sich ein Flügel einer Partei mit mehr als 9 % abspalten; es entsteht eine neue Partei mit eigener Führung.
 
 Bekanntheit und Ansehen haben je politischer Ebene eine weiche Obergrenze, damit häufiges Wiederholen keine Karriere ersetzt.
 
@@ -45,6 +52,41 @@ Zustimmung = 1 / (1 + exp(−(Haltung + 5N) / 11))
 Fraktionen stimmen überwiegend geschlossen. Die Zahl der Abweichungen steigt bei knapper Haltung und geringer Geschlossenheit. Im Bundesrat stimmen Länder einheitlich; uneinige Landesregierungen enthalten sich.
 
 Wirkung einer Maßnahme: Zielwert × Umfang, linear ansteigend über die angegebenen Monate. Mehrere Maßnahmen auf dieselbe Größe sättigen (`g · tanh(x/g)`), sie addieren sich nicht unbegrenzt.
+
+Eine bereits geltende Regelung lässt sich im selben Umfang (±10) nicht erneut beschließen. Ein anderer Umfang ersetzt die alte Fassung.
+
+**Änderungsantrag** im Ausschuss: Erfolg `0,3 + Summe der Faktoren / 110` (5 bis 90 %), Faktoren sind Sachkunde, Verhandlungsgeschick, Stärke der Partei, Regierungsmehrheit (+14) oder Opposition (−12), Mitgliedschaft im zuständigen Ausschuss (+12). Angenommen ändert er den Umfang um ein Viertel.
+
+**Parteitagsantrag:** `Ja = 48 + Faktoren + 6N`, geheim. Eine Mehrheit verschiebt die Parteiposition um 9 Punkte.
+
+## Politischer Alltag (`Arbeitsplatz.kt`)
+
+Montags entstehen je nach Amt null bis drei Aufgaben. Selbst erledigt wirkt eine Aufgabe voll, vom Team nach drei Tagen zur Hälfte, nach Fristablauf kostet sie Glaubwürdigkeit und Ansehen. Die Zahl gleichzeitig delegierter Aufgaben entspricht den Mitarbeitenden. `Verankerung` (0 bis 100) verbessert Direktwahlen und fällt monatlich um 3 % des Abstands auf 45 zurück.
+
+**Landeshaushalt:** Volumen `Einwohner · 6.150 €` (Modellwert), sechs Bereiche, je ±20 %. Mehrausgaben höchstens 0,35 % des Landes-BIP. Nötig ist die Mehrheit im Landtag. Wirkung auf den Bereichsindex: `(Faktor − 1) · 26`.
+
+## Netzwerk und Freundschaft (`Netzwerk.kt`)
+
+Sympathie, Vertrauen, Respekt, Arbeitsbeziehung und politische Übereinstimmung sind getrennte Werte. Für alle Personen gilt dieselbe Rechnung; der Code kennt keine Partei- oder Personenausnahme.
+
+```
+Aussicht auf Antwort = (62 − Unterschied der Ämter + Netzwerk + Bekanntheit + gleiche Partei 10 + gleiches Land 7 + Verhältnis) · Verfügbarkeit
+Wirkung einer Begegnung ~ (0,72 + Übereinstimmung/360 + (Harmonie − 60)/200 + Empathie/500) / (1 + 0,05 · Wiederholungen) / Enge
+Enge = 1 + 0,25 · (vertraute Kontakte über drei)
+```
+
+| Stufe | Bedingung |
+|---|---|
+| Bekannt | erste Begegnung |
+| Beruflicher Kontakt | 3 Begegnungen, Arbeitsbeziehung 14, Respekt 44 |
+| Vertrauter politischer Kontakt | 6 Begegnungen, 3 verschiedene Anlässe, Vertrauen 52, Respekt 50, 90 Tage |
+| Freundschaft | 4 persönliche Treffen, Sympathie 68, Vertrauen 66, 300 Tage |
+
+- `Harmonie` (45 bis 90) ist je Spielstand und Person zufällig und hat keinen Bezug zur Partei.
+- Verfügbarkeit folgt dem Kalender: Wahlkampf 0,55, Koalitionsverhandlung 0,6, Bundesregierung 0,7, Sommerpause 1,15.
+- Ohne Kontakt über 120 bis 200 Tage kühlt das Verhältnis ab, Rückstufung erst mit Abstand zur Aufstiegsschwelle.
+- Ein Parteiwechsel kostet Vertrauen, bei Freundschaften nur 40 % davon.
+- Freundschaft verändert weder Ämter noch Stimmen noch staatliche Mittel.
 
 ## Koalition (`Regieren.kt`)
 
@@ -64,7 +106,9 @@ Nominale Größen in Mrd. EUR je Jahr, Preisniveau 100 zum Spielstart.
 | Zins auf Bundesschuld | gleitende Refinanzierung über rund 80 Monate, Aufschlag ab 65 % Schuldenquote |
 | Bereichsindex | Grundwert + 14 · (Mittel/Grundbedarf − 1) + Maßnahmen − Verschleiß, monatlich 5,5 % Annäherung |
 
-Zulässige Nettokreditaufnahme: `BIP · (0,35 % + 0,22 % · negative Lücke)`, mit Reform der Schuldenregel zusätzlich 0,9 %. Ohne beschlossenen Haushalt gilt vorläufige Haushaltsführung.
+Startwerte je Stichtag stehen mit Quelle in `wirtschaft.txt`. Der Impuls des Haushalts misst sich am Defizit der Ausgangslage, das sich langsam (3 % je Monat) anpasst.
+
+Zulässige Nettokreditaufnahme: `BIP · (0,35 % + 0,22 % · negative Lücke)`, mit Reform der Schuldenregel zusätzlich 0,9 %. Ab dem Start 07.05.2025 kommt die Bereichsausnahme hinzu: Verteidigungsetat und sicherheitsbezogene Ausgaben oberhalb von 1 % des BIP zählen nicht mit. Ohne beschlossenen Haushalt gilt vorläufige Haushaltsführung.
 
 ## Privatleben (`Leben.kt`)
 

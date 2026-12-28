@@ -1,0 +1,2 @@
+SELECT ?name ?amt ?von ?bis WHERE { VALUES ?name { "Wolfgang Kubicki"@de "Martin Hagen"@de "Luigi Pantisano"@de "Jan van Aken"@de "Gregor Voht"@de "Janis Ehling"@de "Steffen Krach"@de "Nina Stahr"@de "Elif Eralp"@de "Gordon Schnieder"@de "Christian Dürr"@de "Nicole Büttner"@de "Martin Huber"@de "Jan Redmann"@de }
+ ?p rdfs:label ?name ; wdt:P106 wd:Q82955 ; p:P39 ?s . ?s ps:P39 ?a . ?a rdfs:label ?amt . FILTER(LANG(?amt)="de") OPTIONAL{?s pq:P580 ?von} OPTIONAL{?s pq:P582 ?bis} FILTER(!BOUND(?bis)||YEAR(?bis)>2023) }

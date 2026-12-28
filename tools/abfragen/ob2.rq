@@ -1,0 +1,5 @@
+SELECT ?pos ?posn ?p ?pn ?von ?bis ?geb ?partei WHERE {
+ VALUES ?posn { "Oberbürgermeister von München"@de "Oberbürgermeister der Stadt München"@de "Oberbürgermeister von Kiel"@de "Oberbürgermeister der Stadt Kiel"@de "Oberbürgermeister von Augsburg"@de "Oberbürgermeister der Stadt Augsburg"@de "Oberbürgermeister von Schwerin"@de "Oberbürgermeister"@de "Oberbürgermeisterin"@de "Bezirksamtsleiter"@de "Bezirksbürgermeister"@de }
+ ?pos rdfs:label ?posn . ?p p:P39 ?st . ?st ps:P39 ?pos ; pq:P580 ?von . FILTER(?von > "2025-10-01T00:00:00Z"^^xsd:dateTime) OPTIONAL { ?st pq:P582 ?bis }
+ ?p rdfs:label ?pn . FILTER(LANG(?pn)="de") OPTIONAL { ?p wdt:P569 ?geb } OPTIONAL { ?p wdt:P102 ?partei }
+}

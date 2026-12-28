@@ -1,0 +1,8 @@
+SELECT ?iso ?rolle ?pLabel ?von ?bis ?rang WHERE {
+  ?c wdt:P298 ?iso .
+  { ?c p:P6 ?st . ?st ps:P6 ?p . BIND("HG" AS ?rolle) } UNION { ?c p:P35 ?st . ?st ps:P35 ?p . BIND("HS" AS ?rolle) }
+  ?st wikibase:rank ?rang . FILTER(?rang != wikibase:DeprecatedRank)
+  OPTIONAL { ?st pq:P580 ?von } OPTIONAL { ?st pq:P582 ?bis }
+  FILTER(!BOUND(?bis) || ?bis > "2023-12-01T00:00:00Z"^^xsd:dateTime)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "de,en,mul" }
+}

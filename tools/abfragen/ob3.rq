@@ -1,0 +1,5 @@
+SELECT ?pn ?posn ?von ?geb ?partei WHERE {
+ VALUES ?stadt { wd:Q1726 wd:Q1707 wd:Q2749 wd:Q7030 wd:Q1055 }
+ ?pos wdt:P1001 ?stadt ; rdfs:label ?posn . FILTER(LANG(?posn)="de") ?p p:P39 ?st . ?st ps:P39 ?pos ; pq:P580 ?von . FILTER(?von > "2020-01-01T00:00:00Z"^^xsd:dateTime)
+ ?p rdfs:label ?pn . FILTER(LANG(?pn)="de") OPTIONAL { ?p wdt:P569 ?geb } OPTIONAL { ?p wdt:P102 ?partei }
+}

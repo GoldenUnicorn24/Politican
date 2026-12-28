@@ -1,0 +1,5 @@
+SELECT ?partei ?eig ?name ?von ?bis WHERE {
+ VALUES ?partei { wd:Q49762 wd:Q49763 wd:Q49768 wd:Q49766 wd:Q13124 wd:Q6721203 wd:Q49764 wd:Q123371533 wd:Q1387991 }
+ { ?partei p:P488 ?s . ?s ps:P488 ?p . BIND("Vorsitz" AS ?eig) } UNION { ?partei p:P3975 ?s . ?s ps:P3975 ?p . BIND("GS" AS ?eig) }
+ OPTIONAL{?s pq:P580 ?von} OPTIONAL{?s pq:P582 ?bis} FILTER(!BOUND(?bis) || YEAR(?bis)>2023)
+ ?p rdfs:label ?name . FILTER(LANG(?name)="de") }
