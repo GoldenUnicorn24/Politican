@@ -64,6 +64,7 @@ class ChatBaustein(val absicht: String, val kreis: String, val ton: String, val 
 object Inhalt {
     val json = Json { ignoreUnknownKeys = true; encodeDefaults = false; allowSpecialFloatingPointValues = false }
     fun lies(name: String): String = requireNotNull(Inhalt::class.java.getResourceAsStream("/data/$name")) { "Datendatei fehlt: $name" }.use { it.readBytes().toString(Charsets.UTF_8) }
+    internal fun datenzeilen(name: String): List<String> = zeilen(name).toList()
     private fun zeilen(name: String) = lies(name).lineSequence().filter { it.isNotBlank() && !it.startsWith("#") }
 
     val wahlkreise: List<WkDaten> by lazy { json.decodeFromString<List<WkDaten>>(lies("wahlkreise.json")) }
@@ -122,6 +123,7 @@ object Inhalt {
             k[2].toDouble() == 0.0, merk.contains("#news"), Regex("#bild:(\\w+)").find(merk)?.groupValues?.get(1) ?: "")
     }
 
+    val chatNachArt: Map<String, List<ChatBaustein>> by lazy { chat.groupBy { it.absicht } }
     val chat: List<ChatBaustein> by lazy {
         zeilen("chat.txt").map { val a = it.split("|"); val (lo, hi) = a[3].split("-"); ChatBaustein(a[0], a[1], a[2], lo.toInt(), hi.toInt(), a.drop(4)) }.toList()
     }

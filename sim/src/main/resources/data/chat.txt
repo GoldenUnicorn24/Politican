@@ -3,7 +3,7 @@ smalltalk|*|f|0-100|Alles gut so weit, viel zu tun. Und bei dir?|Kann nicht klag
 smalltalk|POLITIK|f|0-34|Danke der Nachfrage. Viel los im Moment.|Es geht. Lass uns das kurz halten, ja?
 smalltalk|POLITIK|f|35-100|Hektisch wie immer. In {ort} brodelt es gerade beim Thema {feld}.|Gut! Hast du die neuen Umfragen gesehen?|Ich sitze seit Stunden an einem Antrag. Ablenkung kommt gelegen.|Wir sollten öfter reden, nicht nur vor Sitzungen.
 smalltalk|FAMILIE|f|0-100|Uns geht es gut. Isst du auch ordentlich?|Der Garten macht Arbeit, aber schöne. Wann kommst du mal wieder?|Alles beim Alten. Schön, dass du dich meldest.
-smalltalk|PRIVAT|f|0-100|Na du! Ich dachte schon, die Politik hat dich verschluckt.|Alles bestens. Am Wochenende war ich am See, du hast gefehlt.|Läuft. Neuer Job, alter Kaffee.
+smalltalk|PRIVAT|f|0-100|Na du! Ich dachte schon, die Politik hat dich verschluckt.|Alles bestens. Am Wochenende war ich am See, du hast gefehlt.|Läuft. Viel Arbeit, guter Kaffee.
 smalltalk|PARTNER|f|0-100|Besser, seit du schreibst.|Langer Tag, aber gleich habe ich Feierabend. Und du?|Ich habe gerade an dich gedacht.
 smalltalk|STAB|f|0-100|Alles unter Kontrolle. Fast alles.|Gut, danke. Zwei Rückrufe habe ich dir auf den Tisch gelegt.
 alltag|*|f|0-100|Ganz normaler Tag, ehrlich gesagt.|Viel Arbeit, wenig Pause.
@@ -44,18 +44,183 @@ lage|STAB|s|0-100|Am dringendsten sind die offenen Entscheidungen. Der Rest kann
 auftrag|*|s|0-100|Mache ich. Der nächste Termin ist vorbereitet: {termin}.|Unterlagen kommen heute Abend.
 presse+|*|s|0-100|Klingt spannend. Kommen Sie in die Redaktion, {feld} interessiert unsere Leser.|Gut, wir machen ein Interview daraus. Termin steht.
 presse-nein|*|s|0-100|Dafür fehlt mir gerade der Aufhänger.|Heute ist die Ausgabe voll. Bleiben Sie dran.
-offen|*|s|0-100|Verstehe. Erzähl mir mehr.|Hm, darüber muss ich nachdenken.|Wie genau meinst du das?|Interessanter Gedanke.
+offen|*|s|0-100|Verstehe. Erzähl mir mehr.|Hm, darüber muss ich nachdenken.|Wie genau meinst du das?|So habe ich das noch nicht betrachtet.
 offen|PARTNER|s|0-100|Erzähl mir das heute Abend in Ruhe, ja?|Du klingst nachdenklich. Alles in Ordnung?
 frage|*|s|0-100|Gute Frage. Ich weiß es ehrlich gesagt nicht genau.|Kommt darauf an. Was denkst du denn?|Lass mich kurz überlegen und später antworten.
-von_partei|POLITIK|s|0-100|{vor}, am Samstag fehlen uns Leute am Infostand. Bist du dabei?|Hast du die Tagesordnung gesehen? Punkt vier wird hitzig.|Dein Beitrag neulich war stark. Weiter so!|Im Landesverband wird über neue Gesichter geredet. Dein Name fiel.|Ein Neumitglied möchte dich kennenlernen. Kaffee nächste Woche?|Wir brauchen jemanden für die Bürgersprechstunde. Hast du Lust?|Der Bus zur Landeskonferenz ist fast voll. Soll ich dir einen Platz freihalten?|Kannst du nächste Woche zwei Sätze zu {feld} sagen? Dir hören sie zu.
-von_thema|POLITIK|s|0-100|Bei {feld} müssen wir uns bewegen. Ich bin für {linie}. Und du?|Hast du den Artikel über {feld} gelesen? Da steckt ein Antrag drin.|In {land} kocht das Thema {feld} hoch. Sollten wir etwas sagen?|Mich fragen ständig Leute nach {feld}. Haben wir eine Antwort?
+von_partei|POLITIK|s|0-100|{vor}, am Samstag fehlen uns Leute am Infostand. Bist du dabei?#infostand|Hast du die Tagesordnung gesehen? Punkt vier wird hitzig.|Dein Beitrag neulich war stark. Weiter so!|Im Landesverband wird über neue Gesichter geredet. Dein Name fiel.|Ein Neumitglied möchte dich kennenlernen. Kaffee nächste Woche?#treffen|Wir brauchen jemanden für die Bürgersprechstunde. Hast du Lust?|Der Bus zur Landeskonferenz ist fast voll. Soll ich dir einen Platz freihalten?|Kannst du nächste Woche zwei Sätze zu {feld} sagen? Dir hören sie zu.#meinung
+von_thema|POLITIK|s|0-100|Bei {feld} müssen wir uns bewegen. Ich bin für {linie}. Und du?#meinung|Hast du den Artikel über {feld} gelesen? Da steckt ein Antrag drin.|In {land} kocht das Thema {feld} hoch. Sollten wir etwas sagen?|Mich fragen ständig Leute nach {feld}. Haben wir eine Antwort?#meinung
 von_kritik|POLITIK|s|0-100|Man sieht dich selten in letzter Zeit. Das fällt auf.|Deine letzte Entscheidung hat hier niemand verstanden.|Ich hätte erwartet, dass du vorher mit uns redest.
 von_rivale|POLITIK|s|0-100|Nur damit du es nicht von anderen hörst: Ich trete beim nächsten Mal auch an.|Netter Auftritt. Aber mit Auftritten gewinnt man keine Mehrheiten.|Wir sollten klären, wer hier für {feld} spricht.
 von_stab|STAB|s|0-100|Ich habe den Kalender aufgeräumt. Donnerstagabend ist jetzt frei.|Die Rückmeldungen zu {feld} nehmen zu. Willst du dazu etwas machen?|Presseübersicht liegt bereit. Zwei Berichte, beide fair.|Kleiner Hinweis: Du hast seit Wochen keinen freien Sonntag gehabt.
 von_medien|MEDIEN|s|0-100|Guten Tag, wir arbeiten an einem Stück über {feld}. Hätten Sie Zeit für zwei Fragen?|Wir hören, in {partei} gibt es Diskussionen über {feld}. Möchten Sie etwas dazu sagen?|Danke für das Gespräch neulich. Der Text erscheint am Samstag.
-von_familie|FAMILIE|f|0-100|Sonntag gibt es Kuchen. Du bist eingeplant.|Hast du an den Geburtstag gedacht?|Ich habe dich im Radio gehört. Du klangst erschöpft.|Die Heizung macht wieder Geräusche. Aber erzähl, wie geht es dir?|Wir sind stolz auf dich. Das sagen wir zu selten.
-von_freund|PRIVAT|f|0-100|Lebst du noch? Freitag wäre ein Tisch frei.|Ich habe Karten für das Spiel. Lust?|Du musst dir diese Serie ansehen. Sie handelt von einer Politikerin.|Kannst du mir beim Regal helfen? Es gibt Pizza.|Rate mal, wen ich heute getroffen habe!|Wir grillen am Wochenende. Ohne Politik, versprochen.
-von_partner|PARTNER|f|0-100|Ich habe eingekauft. Es gibt heute etwas Gutes.|Kurze Frage: Lieber Meer oder Berge im Sommer?|Bin im Büro und denke an dich.|Meine Präsentation lief super!|Bringst du Brot mit? Und dich, pünktlich?|Ich habe unser Foto vom letzten Ausflug gefunden. Wir sahen glücklich aus.|Heute Abend Film oder Spaziergang?
-von_partner_kritisch|PARTNER|f|0-100|Ich esse heute wieder allein, oder?|Wir müssen reden. Nicht streiten, reden.|Ich vermisse uns.|Dein Kalender kennt dich besser als ich.
+von_familie|FAMILIE|f|0-100|Sonntag gibt es Kuchen. Du bist eingeplant, ja?#treffen|Hast du an den Geburtstag gedacht?|Ich habe dich im Radio gehört. Du klangst erschöpft.|Die Heizung macht wieder Geräusche. Aber erzähl, wie geht es dir?#tag|Wir sind stolz auf dich. Das sagen wir zu selten.
+von_freund|PRIVAT|f|0-100|Lebst du noch? Freitag wäre ein Tisch frei.#treffen|Ich habe Karten für das Spiel. Lust?#treffen|Du musst dir diese Serie ansehen. Sie handelt von einer Politikerin.|Kannst du mir beim Regal helfen? Es gibt Pizza.#treffen|Rate mal, wen ich heute getroffen habe!|Wir grillen am Wochenende. Ohne Politik, versprochen. Kommst du?#treffen
+von_partner|PARTNER|f|0-100|Ich habe eingekauft. Es gibt heute etwas Gutes.|Kurze Frage: Lieber Meer oder Berge im Sommer?#vorliebe|Bin im Büro und denke an dich.|Meine Präsentation lief super!|Bringst du Brot mit? Und dich, pünktlich?|Ich habe unser Foto vom letzten Ausflug gefunden. Wir sahen glücklich aus.|Heute Abend Film oder Spaziergang?#vorliebe
+von_partner_kritisch|PARTNER|f|0-100|Ich esse heute wieder allein, oder?#zeit|Wir müssen reden. Nicht streiten, reden.#zeit|Ich vermisse uns.|Dein Kalender kennt dich besser als ich.
 von_partner_sorge|PARTNER|f|0-100|Du hast letzte Nacht kaum geschlafen. Bitte mach langsamer.|Ich habe dir einen Termin zum Durchatmen eingetragen. Er ist nicht verhandelbar.|Du musst nicht alles allein schaffen.
-von_kennenlernen|PRIVAT|f|0-100|Ich musste gerade über deinen Witz von neulich lachen.|Kennst du das kleine Café am Kanal? Ich könnte es dir zeigen.|Wie war deine Woche?|Ich habe das Buch angefangen, von dem du erzählt hast.|Ich gehe morgen laufen. Falls du Gesellschaft magst …
+von_kennenlernen|PRIVAT|f|0-100|Ich musste gerade über deinen Witz von neulich lachen.|Kennst du das kleine Café am Kanal? Ich könnte es dir zeigen.#treffen|Wie war deine Woche?#tag|Ich habe das Buch angefangen, von dem du erzählt hast.|Ich gehe morgen laufen. Falls du Gesellschaft magst …#treffen
+# ---- Ab 1.2: mehr Absichten. Spalte 3: Charakterzug oder * für alle. {bezug} setzt das Spiel aus dem aktuellen Stand ein.
+smalltalk|PRIVAT|humorvoll|0-100|Mir geht es blendend, ich habe heute niemanden regieren müssen.|Gut! Ich habe eine Pflanze am Leben gehalten. Vier Wochen!
+smalltalk|PRIVAT|direkt|0-100|Ehrlich? Durchwachsen. Aber es wird.|Gut. Und ich merke, wenn du nur aus Höflichkeit fragst.
+smalltalk|PRIVAT|herzlich|60-100|Besser, wenn ich von dir höre.|Mir geht es gut. Ich hoffe, du passt auch auf dich auf.
+smalltalk|PRIVAT|zurückhaltend|0-100|Ganz gut. Es ist gerade ruhig, das mag ich.|Es geht. Schön, dass du fragst.
+smalltalk|BERUF|*|0-100|Du kennst das ja: volle Woche, leere Kaffeekanne.|Läuft. Bei uns im Haus gibt es wieder eine neue Software. Mehr sage ich nicht.|Gut. Ohne dich ist es in der Pause deutlich ruhiger.
+smalltalk|FAMILIE|humorvoll|0-100|Uns geht es gut. Der Backofen ist kaputt, also essen wir jetzt gesund.
+alltag|PRIVAT|*|0-100|Aufstehen, arbeiten, einkaufen, umfallen. Aber dazwischen war die Sonne schön.|Ich habe endlich den Keller aufgeräumt. Halb.|Nichts Besonderes, und genau das war gut.
+alltag|FAMILIE|*|0-100|Wir waren spazieren und haben über dich geredet. Nur Gutes.|Ich habe Marmelade gekocht. Du bekommst zwei Gläser.
+kummer|*|*|0-39|Das klingt nicht gut. Ich hoffe, es wird bald leichter.|Tut mir leid, das zu hören.
+kummer|*|*|40-100|Das tut mir leid. Du musst das nicht allein mit dir ausmachen.|Mist. Erzähl, wenn du magst. Ich habe Zeit.|Oh nein. Klingt nach einem Tag, den man streichen möchte.
+kummer|*|humorvoll|50-100|Soll ich jemanden verhauen? Ich bin schwach, aber entschlossen.
+kummer|*|direkt|40-100|Das ist blöd, und das darfst du auch so sagen.|Du klingst erschöpft. Mach heute einen Punkt, der Rest läuft nicht weg.
+kummer|PARTNER|*|0-100|Komm her. Heute muss nichts mehr perfekt sein.|Ach du. Ich mache uns etwas Warmes, und du erzählst.|Das tut mir leid. Ich bin da, auch wenn du gerade nicht reden magst.
+kummer|FAMILIE|*|0-100|Ach, mein Herz. Hast du wenigstens etwas gegessen?|Das hört man ja schon an deiner Schrift. Komm am Wochenende vorbei.
+kummer|STAB|*|0-100|Verstanden. Ich halte dir heute alles vom Hals, was warten kann.
+kummer|MEDIEN|*|0-100|Das tut mir leid. Das bleibt selbstverständlich unter uns.
+freude|*|*|0-39|Das freut mich für dich.|Glückwunsch, das klingt gut.
+freude|*|*|40-100|Das ist ja großartig! Ich freue mich mit dir.|Ja! Das hast du dir verdient.|Wie schön! Heute wird gefeiert, oder?
+freude|*|humorvoll|40-100|Großartig! Wirst du jetzt unausstehlich? Bitte nur ein bisschen.
+freude|PARTNER|*|0-100|Ich bin so stolz auf dich!|Ich wusste es! Heute Abend stoßen wir an.
+freude|FAMILIE|*|0-100|Das erzähle ich gleich der ganzen Straße.|Wir haben es immer gewusst. Na gut, fast immer.
+freude|STAB|*|0-100|Sehr gut. Das können wir gebrauchen.
+hobby|*|*|0-100|Wenn ich freihabe: {phobby}. Da bekomme ich den Kopf frei.|{phobby}, solange die Zeit reicht. Sie reicht nie.
+hobby|*|humorvoll|0-100|{phobby}! Talent habe ich keins, aber Ausdauer.
+hobby|PARTNER|*|0-100|Am liebsten {phobby}. Und am allerliebsten mit dir.
+beruf|*|*|0-100|Viel los, aber ich mag, was ich mache. Meistens.|Heute hat endlich mal etwas auf Anhieb funktioniert.|Anstrengend. Aber die Leute sind in Ordnung.
+beruf|PARTNER|*|0-100|Heute war es zäh, aber ich habe etwas geschafft, auf das ich stolz bin.|Mein Kopf ist voll. Lass uns lieber über das Wochenende reden.
+beruf|STAB|*|0-100|Wir kommen gut durch. Eine zweite Person für die Post wäre ein Traum.
+faden|*|*|0-100|{faden_lage}
+faden_leer|*|*|0-100|Bei mir ist es gerade ruhig. Ungewohnt, aber schön.|Nichts Neues, und das meine ich im besten Sinn.
+hilfe+|*|*|0-100|Das würde mir wirklich helfen. Danke!|Meinst du das ernst? Dann sehr gern.|Du bist ein Schatz. Ich melde mich mit der Uhrzeit.
+hilfe-nichts|*|*|0-100|Lieb von dir. Gerade komme ich gut zurecht.|Im Moment nicht, aber ich merke es mir.
+hilfe-schon|*|*|0-100|Du hast schon so viel geholfen. Jetzt muss ich da selbst durch.
+erinnerung|*|*|0-100|{erinnerung}
+erinnerung_leer|*|*|0-100|Wir müssen dringend mehr zusammen erleben, damit wir etwas zum Erinnern haben.|Hilf mir auf die Sprünge, was meinst du?
+witz|*|*|0-100|Haha, der war gut.|Ich habe laut gelacht. In der Bahn. Danke dafür.|Sehr witzig. Wirklich. Fast.
+witz|*|zurückhaltend|0-100|Jetzt musste ich doch grinsen.
+witz|POLITIK|*|0-100|Heb dir den für die Ortsversammlung auf. Oder besser nicht.
+gruss|*|*|0-100|Hallo {vor}! Schön, von dir zu lesen.|Hey {vor}!|Na, {vor}?
+gruss|PARTNER|*|0-100|Hallo, du.|Na, du? Gerade habe ich an dich gedacht.
+gruss|MEDIEN|*|0-100|Guten Tag! Womit kann ich dienen?
+ja|*|*|0-100|Gut, dann sind wir uns ja einig.|Schön!
+nein|*|*|0-100|In Ordnung.|Schade, aber kein Problem.
+wetter|*|*|0-100|Solange es nicht waagerecht regnet, beschwere ich mich nicht.|Ich habe Jacke und Sonnenbrille dabei. Man weiß ja nie.
+essen|*|*|0-100|Jetzt habe ich Hunger. Danke auch.|Bei mir gab es Brot. Aber gutes Brot.
+essen|FAMILIE|*|0-100|Du weißt, dass hier immer ein Teller für dich steht.
+essen|PARTNER|*|0-100|Ich koche, wenn du den Abwasch machst. Faires Angebot, oder?
+geld|*|*|0-100|Über Geld rede ich ungern. Aber wenn es eng wird, sag Bescheid.|Teurer wird alles, nur mein Gehalt hat das noch nicht gemerkt.
+kind|PARTNER|*|0-100|{kind} hat heute nach dir gefragt. Kommst du pünktlich?
+kind|*|*|0-100|Grüß {kind} von mir!
+wahl|*|*|0-100|Ich drücke dir die Daumen, egal wie es ausgeht.|Wahlkampf ist nichts für mich. Für dich offenbar schon.
+wahl|POLITIK|*|0-100|Am Ende entscheidet, wer an den Türen war.|Die Umfragen lese ich erst nach dem Frühstück.
+beziehung|*|*|0-39|Wir lernen uns ja gerade erst kennen.|Ich glaube, wir verstehen uns ganz gut.
+beziehung|*|*|40-69|Ich mag, dass man mit dir reden kann.|Wir sind auf einem guten Weg, finde ich.
+beziehung|*|*|70-100|Du gehörst zu den Menschen, auf die ich mich verlasse.|Ohne dich wäre mein Leben deutlich langweiliger.
+beziehung|PARTNER|*|0-100|Mit dir fühlt es sich leicht an. Selbst an schweren Tagen.|Ich möchte das mit niemandem lieber ausprobieren als mit dir.
+grenze|*|*|0-100|Das ist mir zu viel. Lass uns über etwas anderes reden.|So möchte ich nicht schreiben. Neues Thema?
+geheimnis|*|*|0-59|Danke für dein Vertrauen. Ich behalte es für mich.
+geheimnis|*|*|60-100|Das bleibt bei mir. Versprochen.|Gut, dass du es jemandem gesagt hast. Von mir erfährt das niemand.
+eifersucht|PARTNER|*|0-100|Ich will dir nichts verbieten. Ich will nur auch vorkommen.
+verstanden|*|*|0-100|Ah, jetzt verstehe ich.|Das leuchtet mir ein.|So habe ich das noch nicht gesehen.
+offen|PRIVAT|*|0-100|Du machst mich neugierig. Und dann?|Hm. Das muss ich kurz sacken lassen.|Erzähl weiter, ich höre zu.
+offen|FAMILIE|*|0-100|Das musst du uns am Sonntag genauer erzählen.|Soso. Und was sagst du selbst dazu?
+offen|STAB|*|0-100|Notiert. Soll ich etwas daraus machen?
+offen|MEDIEN|*|0-100|Darf ich das zitieren, oder ist das Hintergrund?
+frage|PRIVAT|*|0-100|Aus dem Bauch heraus: eher ja. Aber frag mich morgen noch mal.|Puh. Was sagt dein Gefühl?
+frage|STAB|*|0-100|Das kläre ich und gebe dir bis heute Abend Bescheid.
+streit|*|*|0-100|Zwischen uns steht noch etwas. Darüber müssten wir zuerst reden.|Ich bin noch nicht so weit, einfach weiterzumachen. {streit}.|Mir ist gerade nicht nach Plaudern. Du weißt, warum.
+streit|*|direkt|0-100|Ich sage es, wie es ist: {streit}. Das sitzt noch.
+streit|PARTNER|*|0-100|Ich kann nicht so tun, als wäre nichts. {streit}.|Lass uns erst darüber reden, was passiert ist. Bitte.
+versoehnt|*|*|0-100|Danke, dass du es ansprichst. Ich war wirklich verletzt. Lass es uns vergessen.|Gut. Ich nehme das an. Und beim nächsten Mal reden wir früher.|Weißt du, was? Schwamm drüber. Du bist mir wichtiger als der Streit.
+versoehnt|PARTNER|*|0-100|Danke. Genau das wollte ich hören. Komm her.|Ich will auch nicht streiten. Fangen wir den Abend neu an?
+versoehnt-nein|*|*|0-100|Ich glaube dir, dass es dir leidtut. Aber ich brauche noch etwas Zeit.|Ein Satz reicht mir da nicht. Lass uns das persönlich klären.
+frage:tag+|*|*|0-100|Das klingt gut. So darf es bleiben!|Schön, das freut mich ehrlich.|Na also! Das höre ich gern.
+frage:tag-|*|*|0-100|Oje. Willst du darüber reden, oder brauchst du Ablenkung?#ablenkung|Das klingt anstrengend. Was ist denn passiert?#erzaehl
+frage:tag*|*|*|0-100|Danke, dass du erzählst.|Ah, so sieht es also bei dir aus.
+frage:erzaehl*|*|*|0-100|Danke, dass du mir das erzählst. Das hätte mich auch getroffen.|Verstehe. Kein Wunder, dass dich das beschäftigt.|Gut, dass es raus ist. Morgen sieht es ein kleines Stück besser aus.
+frage:ablenkung+|*|*|0-100|Also gut, Ablenkung: Ich habe heute Zucker und Salz verwechselt. Im Kaffee. Vor Gästen.|Gut. Stell dir vor, ich sollte gestern singen. Vor Leuten. Den Rest kannst du dir denken.
+frage:ablenkung-|*|*|0-100|In Ordnung. Ich bin da, falls du es dir anders überlegst.
+frage:ablenkung*|*|*|0-100|Ich höre dir zu. Lass dir Zeit.
+frage:treffen-|*|*|0-100|Schade! Dann ein andermal.|Kein Problem. Sag Bescheid, wenn es wieder ruhiger ist.
+frage:treffen-|PARTNER|*|0-100|Schade. Dann nehme ich mir ein Buch und bin nur ein bisschen beleidigt.
+frage:hilfe-|*|*|0-100|Verstehe ich. Ich frage jemand anderen.|Schon gut, du hast genug um die Ohren.
+frage:rat+|*|*|0-100|Du hast wohl recht. Ich rufe an.|Ja. Einer muss ja anfangen.
+frage:rat-|*|*|0-100|Vielleicht warte ich wirklich noch ein paar Tage.
+frage:rat*|*|*|0-100|Danke. Das hilft mir beim Sortieren.|So habe ich es noch gar nicht betrachtet.
+frage:meinung|*|*|0-100|Gut, dass du klar sagst, wo du stehst. Bei {feld} {naehe}.|Danke für die Antwort. Bei {feld} {naehe}.
+frage:infostand+|*|*|0-100|Stark! Zehn Uhr, vor dem Markt. Ich bringe Kaffee mit.|Danke! Dann sind wir zu viert und es wird sogar lustig.
+frage:infostand-|*|*|0-100|Schade. Beim nächsten Mal zähle ich auf dich.
+frage:vorliebe*|*|*|0-100|Das hätte ich fast erraten. Gemerkt!|Gute Wahl. Das schreibe ich mir auf.
+frage:ziel*|*|*|0-100|Das finde ich gut. Ich frage dich in ein paar Monaten, was daraus geworden ist.|Schönes Ziel. Ich erinnere dich dran, ob du willst oder nicht.
+frage:zeit+|PARTNER|*|0-100|Danke. Mehr wollte ich gar nicht.|Dann stelle ich zwei Teller hin.
+frage:zeit-|PARTNER|*|0-100|Hm. Das habe ich befürchtet.
+frage:zeit*|PARTNER|*|0-100|Lass uns heute Abend weiterreden, ohne Telefone.
+frage:hobby+|*|*|0-100|Dann nehme ich dich beim Wort!
+frage:hobby-|*|*|0-100|Auch gut. Dann erzähle ich dir nur davon. Ausführlich.
+frage:hobby*|*|*|0-100|Das wusste ich noch nicht über dich.
+# Anschluss: Rückfrage oder Bezug, der eine Antwort weiterführt
+folge:smalltalk|*|*|20-100|Und bei dir?#tag|Wie läuft es bei dir?#tag|Und selbst?#tag
+folge:smalltalk|PRIVAT|*|45-100|Wann sehen wir uns eigentlich mal wieder?#treffen|Und du? Ehrliche Antwort, bitte.#tag
+folge:alltag|*|*|0-100|Und deiner?#tag|Wie war deiner?#tag
+folge:kummer|*|*|30-100|Was ist passiert?#erzaehl|Magst du erzählen, was los ist?#erzaehl
+folge:freude|*|*|40-100|Darauf müssen wir anstoßen. Bald?#treffen
+folge:hobby|*|*|0-100|Und du, was machst du, wenn niemand etwas von dir will?#vorliebe|Willst du mal mitkommen?#treffen
+folge:thema|*|*|30-100|Wie siehst du das?#meinung|Und du, wo stehst du da?#meinung
+folge:beruf|*|*|0-100|Und bei dir, auch so voll?#tag
+folge:gruss|*|*|0-100|Was gibt es Neues?#tag|Wie geht es dir?#tag
+folge:essen|*|*|40-100|Wollen wir mal wieder zusammen essen?#treffen
+von_familie|FAMILIE|*|0-100|Deine Tante fragt, ob du jetzt berühmt bist. Was soll ich sagen?|Ich habe alte Fotos gefunden. Du mit Zahnlücke und Wahlplakat aus Pappe.|Rufst du mal an? Es ist nichts. Man darf ja auch so anrufen.
+von_freund|PRIVAT|*|0-100|Ich stehe vor dem Regal und kann mich nicht entscheiden. Was war noch mal deine Lieblingssorte?#vorliebe|Ich habe heute an dich gedacht. Ohne Grund, einfach so.|Lust, mal wieder etwas zu unternehmen? Ich plane, du kommst nur mit.#treffen|Sag mal, wie geht es dir wirklich?#tag
+von_beruf|BERUF|*|0-100|Der Drucker ist wieder kaputt. Ich dachte, das interessiert dich.|Kommst du am Donnerstag mit in die Mittagspause?#treffen|Weißt du noch, wo der Schlüssel für den Besprechungsraum liegt?|Wir haben im Team über dich geredet. Nur Gutes, größtenteils.|Bei uns wird jemand verabschiedet. Unterschreibst du auf der Karte?
+von_partner|PARTNER|*|0-100|Wie war dein Tag bis jetzt?#tag|Ich habe Karten für ein kleines Konzert gesehen. Hättest du Lust?#treffen|Weißt du, was ich heute gemerkt habe? Dass ich dich gern habe. Das wollte ich nur sagen.
+von_kennenlernen|PRIVAT|*|0-100|Erzähl mir etwas über dich, das nicht im Internet steht.#vorliebe|Ich habe heute etwas gekocht, das man vorzeigen kann. Beim nächsten Mal für zwei?#treffen
+ruf_amt|*|*|0-100|Ich habe es gerade gehört: {amtneu}! Ich freue mich so für dich.|Glückwunsch! {amtneu}, das klingt richtig nach dir.
+ruf_amt|FAMILIE|*|0-100|Wir haben angestoßen, als wir es gehört haben. {amtneu}! Vergiss uns nicht.
+ruf_amt|PARTNER|*|0-100|{amtneu}. Ich bin unglaublich stolz auf dich. Und ein bisschen nervös.
+ruf_niederlage|*|*|0-100|Ich habe es gelesen. Das tut mir leid. Willst du reden oder lieber Ablenkung?#ablenkung|Heute ist blöd. Aber du hast gekämpft, und das haben alle gesehen.
+ruf_niederlage|PARTNER|*|0-100|Komm nach Hause. Das Ergebnis ist morgen auch noch da.
+ruf_stress|*|*|0-100|Du klangst zuletzt ziemlich erschöpft. Was brauchst du gerade?#erzaehl|Ich mache mir ein bisschen Sorgen um dich. Schläfst du genug?#tag
+ruf_gesetz_gut|*|*|0-100|Ich habe von deinem Gesetz gelesen: „{gesetz}“. Endlich traut sich jemand.|„{gesetz}“ ist durch! Bei uns reden alle darüber, und ich sage: Das war gut so.
+ruf_gesetz_schlecht|*|*|0-100|Ich habe „{gesetz}“ gelesen. Ich muss dir ehrlich sagen: Das halte ich für falsch.#meinung|„{gesetz}“ … Ich hatte gehofft, dass du das anders siehst. Können wir darüber reden?#treffen
+ruf_geburtstag|*|*|0-100|Alles Gute zum Geburtstag, {vor}! Ich hoffe, heute lässt man dich mal in Ruhe.|Herzlichen Glückwunsch, {vor}! Kuchen folgt.
+ruf_geburtstag|PARTNER|*|0-100|Alles Liebe zum Geburtstag! Heute Abend gehörst du mir.
+ruf_hilfe|*|*|0-100|Danke noch mal für deine Hilfe. Das vergesse ich dir nicht.
+ruf_vergessen|*|*|0-100|Gestern war mein Geburtstag. Ich sage es nur, falls du dich wunderst, warum ich still bin.
+ruf_versetzt|*|*|0-100|Ich habe auf dich gewartet. Schade, dass du nicht abgesagt hast.
+ruf_lange|*|*|0-100|Bist du untergetaucht? Ich hoffe, es geht dir gut.#tag|Wir haben ewig nichts voneinander gehört. Wollen wir das ändern?#treffen
+ruf_streit|*|*|0-100|Ich denke oft an unseren Streit. So möchte ich das eigentlich nicht stehen lassen.
+wohl|*|*|0-100|Das freut mich.|Schön, das hört man gern.|Gut so. Bleib dabei.|Na also!
+wohl|*|humorvoll|0-100|Verdächtig gut gelaunt. Was hast du angestellt?
+wohl|PARTNER|*|0-100|Dann geht es mir gleich auch besser.|Das ist das Wichtigste.
+wohl|FAMILIE|*|0-100|Gott sei Dank. Man macht sich ja Gedanken.
+rat|PRIVAT|*|0-100|Frag dich, was du in einem Jahr gern getan hättest. Und dann tu das.|Mach es klein. Heute nur den ersten Schritt, morgen den zweiten.|Ich würde eine Liste machen. Und sie dann verlieren und nach Gefühl entscheiden.|Rede mit jemandem, der nichts davon hat. Also zum Beispiel mit mir.
+rat|PARTNER|*|0-100|Hör auf dein Gefühl. Das ist meistens schneller als dein Terminkalender.|Was auch immer du machst, ich stehe hinter dir. Und manchmal davor.
+rat|BERUF|*|0-100|Frag die Kollegin aus der Buchhaltung. Die weiß alles.|Schriftlich geben lassen. Immer.
+abschied|PRIVAT|*|0-100|Bis dann! Und iss was Vernünftiges.|Mach's gut, du!|Bis bald, ich freue mich drauf.
+abschied|PARTNER|*|0-100|Bis nachher!|Ich denke an dich. Bis später.
+abschied|FAMILIE|*|0-100|Bis bald, und zieh dich warm an.|Bis Sonntag vielleicht?
+hilfe-nichts|PRIVAT|*|0-100|Gerade nicht. Aber du könntest mir schreiben, wenn dir langweilig ist.|Alles im Griff. Ausnahmsweise.
+hilfe-nichts|PARTNER|*|0-100|Du hilfst mir schon, wenn du heute pünktlich bist.
+essen|PRIVAT|*|0-100|Um die Ecke hat ein neuer Laden aufgemacht. Ich sage nur: Dumplings.|Ich habe Suppe für drei Tage. Wenn du Pech hast, lade ich dich ein.
+witz|PARTNER|*|0-100|Du bist so albern. Hör bitte nie damit auf.
+dank|PRIVAT|*|0-100|Dafür sind wir doch da.|Kein Ding!
+dank|PARTNER|*|0-100|Immer. Das weißt du doch.
+dank|FAMILIE|*|0-100|Ach was, dafür nicht.
+faden_leer|FAMILIE|*|0-100|Bei uns ist alles beim Alten. In unserem Alter ist das eine gute Nachricht.|Der Nachbar hat ein neues Auto. Das ist hier die Nachricht der Woche.
+faden_leer|PRIVAT|*|0-100|Ich habe angefangen, früher aufzustehen. Heute war Tag eins und auch der letzte.|Nicht viel. Ich habe ein Buch zu Ende gelesen, ist das eine Nachricht?|Neu ist nur mein Haarschnitt. Reden wir nicht darüber.
+faden_leer|PARTNER|*|0-100|Ich habe heute einen Weg nach Hause gefunden, der an einer Bäckerei vorbeiführt. Das verändert alles.
+politiker|*|*|0-100|Über echte Leute aus der Politik rede ich nicht gern. Erzähl mir lieber, was du selbst vorhast.|Da halte ich mich raus. Mich interessiert mehr, wie es dir damit geht.|Zu Personen sage ich nichts. Über Themen können wir gern reden.
+politiker|MEDIEN|*|0-100|Personen kommentiere ich nicht, darüber berichte ich. Haben Sie etwas zur Sache?
+parteifrage|*|*|0-100|Das bleibt in der Wahlkabine. Auch bei dir.|Netter Versuch. Meine Stimme verrate ich nicht.|Ich lese erst die Programme, und dann verrate ich es trotzdem niemandem.
+parteifrage|PARTNER|*|0-100|Das weißt du doch längst. Und wenn nicht, bleibt es spannend.
+wfrage|*|*|0-100|Gute Frage. Darüber habe ich ehrlich noch nie nachgedacht.|Da muss ich passen. Was würdest du sagen?#vorliebe|Schwer zu sagen. Es kommt auf den Tag an.|Das verrate ich dir, wenn wir uns das nächste Mal sehen.
+wfrage|STAB|*|0-100|Das suche ich dir raus.|Ich frage nach und schreibe es dir auf.
+wfrage|MEDIEN|*|0-100|Eigentlich stelle ich hier die Fragen.
+sauer|*|*|0-100|Nein, alles gut zwischen uns.|Quatsch. Wie kommst du darauf?#erzaehl|Nein. Wenn etwas wäre, würde ich es dir sagen.
+sauer|PARTNER|*|0-100|Nein. Müde bin ich, das ist alles.|Auf dich? Heute ausnahmsweise nicht.
+erzaehlt|*|*|0-100|Echt? Erzähl mal genauer.#erzaehl|Ach was! Und wie war das für dich?#erzaehl|Das hätte ich nicht gedacht. Wie ging es weiter?#erzaehl|Das merke ich mir. Und was machst du jetzt?#erzaehl
+erzaehlt|*|humorvoll|0-100|Dir passieren Sachen. Und dann?#erzaehl
+erzaehlt|PARTNER|*|0-100|Ich will alles wissen. Von vorn, bitte.#erzaehl|Und da sagst du mir erst jetzt Bescheid? Erzähl!#erzaehl
+erzaehlt|FAMILIE|*|0-100|Na so was. Und dann?#erzaehl|Das erzähle ich gleich weiter. Wie ging es aus?#erzaehl
+erzaehlt|STAB|*|0-100|Gut zu wissen. Soll das in den Kalender oder in die Presseübersicht?
+schritt|*|*|0-100|Das ist eine große Frage. So etwas bespricht man nicht am Telefon.|Darüber möchte ich in Ruhe mit dir reden, nicht hier im Chat.
+schritt|PARTNER|*|0-100|Das fragst du mich im Chat? Schau mir dabei in die Augen.|Darüber reden wir, wenn wir uns sehen. Versprochen.

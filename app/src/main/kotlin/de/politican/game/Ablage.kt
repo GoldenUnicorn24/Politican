@@ -46,9 +46,12 @@ class Ablage(private val basis: File) {
 }
 
 private val Context.speicher by preferencesDataStore("einstellungen")
-class Optionen(val modus: String = "system", val text: Float = 1f, val ruhig: Boolean = false, val ton: Boolean = false, val hilfen: Boolean = true, val hinweise: String = "wichtig", val gesehen: Set<String> = emptySet(), val letzter: String = "")
+data class Optionen(val modus: String = "system", val text: Float = 1f, val ruhig: Boolean = false, val ton: Boolean = false, val hilfen: Boolean = true, val hinweise: String = "wichtig", val gesehen: Set<String> = emptySet(), val letzter: String = "",
+    /** Sprachmodell: eingeschaltet, welches, ob der Grafikchip rechnen darf. */
+    val ki: Boolean = false, val kiModell: String = "", val kiGpu: Boolean = true)
 class Einstellungen(private val c: Context) {
     private val m = stringPreferencesKey("modus"); private val t = floatPreferencesKey("text"); private val r = booleanPreferencesKey("ruhig"); private val a = booleanPreferencesKey("ton"); private val h = booleanPreferencesKey("hilfen"); private val hi = stringPreferencesKey("hinweise"); private val g = stringSetPreferencesKey("gesehen"); private val l = stringPreferencesKey("letzter")
-    val fluss: Flow<Optionen> = c.speicher.data.map { Optionen(it[m] ?: "system", it[t] ?: 1f, it[r] ?: false, it[a] ?: false, it[h] ?: true, it[hi] ?: "wichtig", it[g] ?: emptySet(), it[l] ?: "") }
-    suspend fun setze(o: Optionen) { c.speicher.edit { it[m] = o.modus; it[t] = o.text; it[r] = o.ruhig; it[a] = o.ton; it[h] = o.hilfen; it[hi] = o.hinweise; it[g] = o.gesehen; it[l] = o.letzter } }
+    private val k1 = booleanPreferencesKey("ki"); private val k2 = stringPreferencesKey("kiModell"); private val k3 = booleanPreferencesKey("kiGpu")
+    val fluss: Flow<Optionen> = c.speicher.data.map { Optionen(it[m] ?: "system", it[t] ?: 1f, it[r] ?: false, it[a] ?: false, it[h] ?: true, it[hi] ?: "wichtig", it[g] ?: emptySet(), it[l] ?: "", it[k1] ?: false, it[k2] ?: "", it[k3] ?: true) }
+    suspend fun setze(o: Optionen) { c.speicher.edit { it[m] = o.modus; it[t] = o.text; it[r] = o.ruhig; it[a] = o.ton; it[h] = o.hilfen; it[hi] = o.hinweise; it[g] = o.gesehen; it[l] = o.letzter; it[k1] = o.ki; it[k2] = o.kiModell; it[k3] = o.kiGpu } }
 }

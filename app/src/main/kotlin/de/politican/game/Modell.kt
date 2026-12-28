@@ -15,10 +15,12 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 class PoliticanApp : Application()
+/** Läuft gerade für `person`: `gesagt` ist eine Nachricht, die noch eingeordnet wird, `nr` eine Antwort, die noch formuliert wird. */
+class Tippt(val person: String, val gesagt: String = "", val nr: Int = 0)
 
 /** Navigationsziele. Der Stapel liegt im Modell und übersteht Konfigurationswechsel. */
 sealed class Ziel(val key: String) {
-    data object Start : Ziel("start"); data object Neu : Ziel("neu"); data object Staende : Ziel("staende"); data object Optionen : Ziel("optionen"); data object Quellen : Ziel("quellen"); data object Glossar : Ziel("glossar"); data object Datenstand : Ziel("datenstand")
+    data object Start : Ziel("start"); data object Neu : Ziel("neu"); data object Staende : Ziel("staende"); data object Optionen : Ziel("optionen"); data object Ki : Ziel("ki"); data object Quellen : Ziel("quellen"); data object Glossar : Ziel("glossar"); data object Datenstand : Ziel("datenstand")
     data class Haupt(val tab: Int) : Ziel("haupt$tab")
     data object Kalender : Ziel("kalender"); data object Aktionen : Ziel("aktionen"); data object Entscheidungen : Ziel("entscheidungen"); data object Buero : Ziel("buero"); data object Landesetat : Ziel("landesetat"); data object Zeitstrahl : Ziel("zeitstrahl")
     data class ParteiZ(val id: String) : Ziel("partei$id"); data object Gruenden : Ziel("gruenden"); data object ParteiAufbau : Ziel("aufbau"); data object Gremien : Ziel("gremien")
@@ -50,7 +52,7 @@ class Modell(app: Application) : AndroidViewModel(app) {
     init { viewModelScope.launch { einst.fluss.collect { optionen = it } }; viewModelScope.launch { staende = withContext(Dispatchers.IO) { ablage.liste() } } }
 
     fun setze(o: Optionen) { optionen = o; viewModelScope.launch { einst.setze(o) } }
-    fun gesehen(k: String) = setze(Optionen(optionen.modus, optionen.text, optionen.ruhig, optionen.ton, optionen.hilfen, optionen.hinweise, optionen.gesehen + k, optionen.letzter))
+    fun gesehen(k: String) = setze(optionen.copy(gesehen = optionen.gesehen + k))
     // ---- Navigation
     fun zu(z: Ziel) { if (stapel.lastOrNull() != z) stapel += z }
     fun haupt(i: Int) { while (stapel.isNotEmpty()) stapel.removeAt(stapel.lastIndex); stapel += Ziel.Haupt(i) }
@@ -62,6 +64,23 @@ class Modell(app: Application) : AndroidViewModel(app) {
     fun meldungWeg() { meldung = null }
     // ---- Befehle: einziger Schreibweg der Oberfläche
     fun tu(b: Befehl, still: Boolean = false, danach: (Ergebnis) -> Unit = {}) { viewModelScope.launch(Dispatchers.Main.immediate) { sperre.withLock { val g = spiel ?: return@withLock; val r = g.fuehreAus(b); rev++; if (!still) melde(r.text, r.ok, r.faktoren); danach(r) }; if (!still) speichern() } }
+    val ki = Ki(app, viewModelScope)
+    var tippt by mutableStateOf<Tippt?>(null); private set
+    /**
+     * Nachricht an eine Figur. Das Spiel entscheidet zuerst über Bedeutung, Wirkung und Inhalt. Ist das Sprachmodell an,
+     * formuliert es danach den Wortlaut; was die Prüfung nicht besteht, wird verworfen und der Text des Spiels bleibt.
+     */
+    fun schreibe(id: String, text: String, absicht: String? = null, ton: String = "sachlich") {
+        if (tippt != null) return; val g = spiel ?: return; val an = optionen.ki && ki.kann(optionen) && g.s.personen[id]?.real == false
+        if (!an) { tu(Befehl.Schreibe(id, text, absicht, ton)); return }
+        viewModelScope.launch(Dispatchers.Main.immediate) { try {
+            var b = Befehl.Schreibe(id, text, absicht, ton)
+            if (absicht == null) { val a = Kontakte.deute(text); if (Regie.unklar(a, text)) { tippt = Tippt(id, text); val zuvor = g.s.threads[id]?.nachrichten?.lastOrNull { !it.ich && !it.hinweis }?.text ?: ""; ki.frage(optionen, "", Regie.deutfrage(text, zuvor), 1, 0.1)?.let { r -> val d = Regie.deutung(r, text); b = Befehl.Schreibe(id, text, d.art, d.ton, d.feld) } } }
+            var au: Regie.Auftrag? = null
+            sperre.withLock { val r = g.fuehreAus(b); au = g.s.threads[id]?.auftrag; tippt = au?.let { Tippt(id, nr = it.nr) }; rev++; melde(r.text, r.ok) }
+            au?.let { a -> for (versuch in 0..1) { val roh = ki.frage(optionen, a.system, a.frage, a.nr * 31 + versuch * 977, 0.6) ?: break; val u = Regie.pruefe(roh, a); if (u.ok) { sperre.withLock { if (spiel === g) { g.fuehreAus(Befehl.Formuliere(id, a.nr, u.text, u.rueckfrage)); rev++ } }; break } } }
+        } finally { tippt = null; rev++; speichern() } }
+    }
     fun weiter(tage: Int, bisTermin: Boolean = false) {
         val g = spiel ?: return; if (fortschritt != null) return
         viewModelScope.launch(Dispatchers.Main.immediate) {
@@ -89,6 +108,8 @@ class Modell(app: Application) : AndroidViewModel(app) {
     fun importiere(uri: Uri) = liesDatei(uri, { b -> val s = Speicher.lies(b); val da = ablage.liste().any { it.uuid == s.uuid }; val z = if (da) Speicher.kopieMit(s, java.util.UUID.randomUUID().toString(), s.titel + " (Import)") else s; ablage.speichere(z); z }) { viewModelScope.launch { staende = withContext(Dispatchers.IO) { ablage.liste() }; melde("Spielstand importiert.") } }
     fun bild(uri: Uri, danach: (String) -> Unit) { viewModelScope.launch { val r = withContext(Dispatchers.IO) { BildImport.importiere(getApplication(), uri) }; r.onSuccess(danach).onFailure { melde(it.message ?: "Das Bild konnte nicht gelesen werden.", false) } } }
     fun bilderLoeschen() { viewModelScope.launch { withContext(Dispatchers.IO) { BildImport.alle(getApplication()).forEach { BildImport.loesche(getApplication(), it) } }; spiel?.s?.let { s -> s.personen.values.forEach { it.foto = null }; s.parteien.values.forEach { it.logo = null }; s.ich.partnerschaft?.fotos?.clear(); rev++; speichern() }; melde("Alle importierten Bilder wurden gelöscht.") } }
+
+    override fun onCleared() { ki.schliesse() }
 
     /** Kurzer, selbst erzeugter Bestätigungston; standardmäßig aus. */
     private fun klang(ok: Boolean) { viewModelScope.launch(Dispatchers.Default) { runCatching { val sr = 22050; val n = sr / 9; val h = if (ok) doubleArrayOf(523.25, 783.99) else doubleArrayOf(311.13, 261.63); val p = ShortArray(n) { i -> val x = i / sr.toDouble(); val fr = h[if (i < n / 2) 0 else 1]; (kotlin.math.sin(2 * Math.PI * fr * x) * 4200 * kotlin.math.exp(-14.0 * (i % (n / 2)) / sr.toDouble() * 2) * minOf(1.0, (i % (n / 2)) / 90.0)).toInt().toShort() }

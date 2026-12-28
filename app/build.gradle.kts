@@ -22,8 +22,8 @@ android {
         applicationId = "de.politican.game"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10101
-        versionName = "1.1.1"
+        versionCode = 10200
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     androidResources { localeFilters += listOf("de") }
@@ -51,7 +51,7 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     buildFeatures { compose = true; buildConfig = true }
     testOptions { unitTests { isIncludeAndroidResources = true } }
-    packaging { resources.excludes += setOf("META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin") }
+    packaging { jniLibs.excludes += setOf("lib/x86_64/liblitertlm_jni.so"); resources.excludes += setOf("META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin") }
     lint { abortOnError = true; warningsAsErrors = false; checkReleaseBuilds = false }
 }
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
@@ -70,6 +70,7 @@ dependencies {
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.datastore)
     implementation(libs.coroutines.android)
+    implementation(libs.litertlm.android)
     testImplementation(testFixtures(project(":sim")))
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.junit)

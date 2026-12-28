@@ -16,9 +16,6 @@ import androidx.compose.ui.unit.dp
 import de.politican.game.*
 import de.politican.game.design.*
 import de.politican.sim.*
-
-fun paarstufe(x: String) = mapOf("beziehung" to "Ein Paar", "zusammen" to "Ihr wohnt zusammen", "verlobt" to "Verlobt", "verheiratet" to "Verheiratet", "freundschaft" to "Gute Freunde", "bekannt" to "Bekannt", "getrennt" to "Getrennt")[x] ?: x.replaceFirstChar { it.uppercase() }
-
 @Composable
 fun PrivatTab(ui: Ui) { val s = ui.s; val i = s.ich; val ps = i.partnerschaft; var tagebuch by remember { mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp)) {
@@ -27,18 +24,18 @@ fun PrivatTab(ui: Ui) { val s = ui.s; val i = s.ich; val ps = i.partnerschaft; v
         if (i.kinder.isNotEmpty() || i.geburtAm > s.tag) item { Abschnitt("Kinder"); Block { i.kinder.forEachIndexed { n, k -> if (n > 0) Linie(50.dp); val a = java.time.Period.between(k.geb.datum, s.tag.datum); Zeile(k.vor, if (a.years < 1) "${a.months} Monate" else "${a.years} Jahre", vorn = { Icon(Sym.Kind, f.akzent) }, wert = "Bindung ${k.bindung}") }; if (i.geburtAm > s.tag) Zeile("Ihr erwartet ein Kind", "voraussichtlich ${i.geburtAm.text()}", vorn = { Icon(Sym.Kind, f.akzent) }) } }
         item { Abschnitt("Freie Zeit"); Block { Aktionen.LISTE.filter { it.gruppe == "Persönlich" && (it.id != "kinder" || i.kinder.isNotEmpty()) }.forEachIndexed { n, t -> val h = Aktionen.hindernis(s, t); if (n > 0) Linie(); Zeile(t.titel, h ?: t.wirkung, aktiv = h == null, wert = if (t.kosten > 0) "${t.kosten.toInt()} €" else null) { if (h != null) ui.m.melde(h, false) else if (t.id in Aktionen.MIT_ATTR) ui.zu(Ziel.Entwicklung) else ui.tu(Befehl.Tun(t.id)) } } } }
         item { Abschnitt("Alltag"); Block { Zeile("Finanzen", "Konto ${i.konto.euro()} · Erspartes ${i.erspartes.euro()}", vorn = { Icon(Sym.Geldboerse, f.akzent) }, pfeil = true) { ui.zu(Ziel.Finanzen) }; Linie(50.dp); Zeile("Wohnen und Besitz", listOf(i.wohnung.titel, i.fahrzeug).filter { it.isNotBlank() }.joinToString(", "), vorn = { Icon(Sym.Haus, f.akzent) }, pfeil = true) { ui.zu(Ziel.Wohnen) }; Linie(50.dp); Zeile("Beruf und Fähigkeiten", s.spieler.berufText, vorn = { Icon(Sym.Koffer, f.akzent) }, pfeil = true) { ui.zu(Ziel.Entwicklung) }; Linie(50.dp); Zeile("Lebenslauf", "Stationen, Erfolge, Rückblick", vorn = { Icon(Sym.Akte, f.akzent) }, pfeil = true) { ui.zu(Ziel.Lebenslauf) } } }
-        val fam = s.personen.values.filter { it.aktiv && it.id != ps?.person && it.kreis in setOf(Kreis.FAMILIE, Kreis.PRIVAT) && it.beziehung != null }.sortedWith(compareBy<Person> { it.kreis != Kreis.FAMILIE }.thenByDescending { it.beziehung!!.gesamt }).take(8); if (fam.isNotEmpty()) item { Abschnitt("Familie und Freunde"); Block { fam.forEachIndexed { n, p -> if (n > 0) Linie(74.dp); PersonZeile(ui, p, "${p.kreis.titel} · Verhältnis ${p.beziehung!!.gesamt}") } } }
+        val fam = s.personen.values.filter { it.aktiv && it.id != ps?.person && it.kreis in setOf(Kreis.FAMILIE, Kreis.PRIVAT) && it.beziehung != null }.sortedWith(compareBy<Person> { it.kreis != Kreis.FAMILIE }.thenByDescending { it.beziehung!!.gesamt }).take(8); if (fam.isNotEmpty()) item { Abschnitt("Familie und Freunde"); Block { fam.forEachIndexed { n, p -> if (n > 0) Linie(74.dp); PersonZeile(ui, p, Bindung.faden(p)?.let { "${Netzwerk.stand(s, p)} · ${it.titel}" } ?: Netzwerk.stand(s, p)) } } }
         item { Abschnitt("Tagebuch", "Schreiben", { tagebuch = true }); val l = s.chronik.filter { it.privat }.take(6); Block { if (l.isEmpty()) Zeile("Noch leer", "Halte fest, was dir wichtig ist.", vorn = { Icon(Sym.Buch, f.tinte2) }) { tagebuch = true }; l.forEachIndexed { n, c -> if (n > 0) Linie(); Zeile(c.titel, "${c.tag.kurz()}${if (c.text.isNotBlank()) " · ${c.text}" else ""}", zeilen = 4) } } }
     }
     if (tagebuch) Blatt({ tagebuch = false }, "Tagebuch") { var t by rememberSaveable { mutableStateOf("") }; Eingabe(t, { t = it }, "Eintrag für heute", mehrzeilig = true, max = 800); Spacer(Modifier.height(14.dp)); Knopf("Speichern", Modifier.fillMaxWidth(), aktiv = t.isNotBlank()) { ui.tu(Befehl.Tagebuch(t)); tagebuch = false } }
 }
 
 @Composable
-private fun PartnerBlock(ui: Ui, ps: Partnerschaft?) { val s = ui.s; if (!s.ich.romantik && ps == null) return; var schritt by remember { mutableStateOf<String?>(null) }; val erinnerung = rememberBildwahl(ui.m) { ui.tu(Befehl.ErinnerungsFoto(it, true), still = true) }
+private fun PartnerBlock(ui: Ui, ps: Partnerschaft?) { val s = ui.s; if (!s.ich.romantik && ps == null) return; val erinnerung = rememberBildwahl(ui.m) { ui.tu(Befehl.ErinnerungsFoto(it, true), still = true) }
     Abschnitt(if (ps != null && ps.stufe !in Leben.PAARSTUFEN) "Bekanntschaft" else "Beziehung"); val p = ps?.let { s.personen[it.person] }
     if (p == null) { Block { Zeile("Single", "Neue Menschen triffst du beim Ausgehen oder über Freunde.", vorn = { Icon(Sym.Privat, f.tinte2) }); Linie(50.dp); Zeile("Partnerin oder Partner selbst erstellen", "Fiktive erwachsene Person mit eurer Geschichte", vorn = { Icon(Sym.Stift, f.akzent) }, pfeil = true) { ui.zu(Ziel.PartnerNeu) } }; return }
     Block(innen = 16.dp) {
-        Row(Modifier.clip(RundKlein).clickable { ui.zu(Ziel.PersonZ(p.id)) }, verticalAlignment = Alignment.CenterVertically) { Portraet(p, 76.dp, s.tag); Spacer(Modifier.width(14.dp)); Column(Modifier.weight(1f)) { T(p.name, Schrift.titel); T("${paarstufe(ps.stufe)} · ${p.alter(s.tag)} Jahre · ${p.berufText}", Schrift.klein, f.tinte2); if (ps.hobbys.isNotEmpty()) T("Mag ${ps.hobbys.joinToString()}", Schrift.klein, f.tinte2) }; SymbolKnopf(Sym.Kontakte, "${p.vor} schreiben", farbe = f.akzent) { ui.zu(Ziel.Chat(p.id)) } }
+        Row(Modifier.clip(RundKlein).clickable { ui.zu(Ziel.PersonZ(p.id)) }, verticalAlignment = Alignment.CenterVertically) { Portraet(p, 76.dp, s.tag); Spacer(Modifier.width(14.dp)); Column(Modifier.weight(1f)) { T(p.name, Schrift.titel); WegPunkte(ps, Modifier.padding(vertical = 4.dp)); T("${Leben.standtitel(ps.stufe)} · ${p.alter(s.tag)} Jahre · ${p.berufText}", Schrift.klein, f.tinte2); if (ps.hobbys.isNotEmpty()) T("Mag ${ps.hobbys.joinToString()}", Schrift.klein, f.tinte2) }; SymbolKnopf(Sym.Kontakte, "${p.vor} schreiben", farbe = f.akzent) { ui.zu(Ziel.Chat(p.id)) } }
         Spacer(Modifier.height(8.dp)); Messbalken("Nähe", ps.naehe.toDouble()); Messbalken("Zufriedenheit von ${p.vor}", ps.zufrieden.toDouble()); if (ps.kennenlernen.isNotBlank()) T("Eure Geschichte: ${ps.kennenlernen}", Schrift.klein, f.tinte2); if (ps.jahrestag > 0 && ps.stufe in Leben.PAARSTUFEN) T("Jahrestag: ${ps.jahrestag.datum.dayOfMonth}. ${ps.jahrestag.monatsname()}", Schrift.klein, f.tinte2)
     }
     Spacer(Modifier.height(10.dp))
@@ -50,11 +47,10 @@ private fun PartnerBlock(ui: Ui, ps: Partnerschaft?) { val s = ui.s; if (!s.ich.
                 if (frei) "Gemeinsam frei" else if (status == "Frei") "Du bist beschäftigt" else status)
         }
     }
-    Spacer(Modifier.height(10.dp)); T("Zeit zusammen", Schrift.zeile, modifier = Modifier.padding(4.dp)); Chips { for (a in Leben.PARTNERAKTIONEN) if (!a.nurPaar || ps.stufe in Leben.PAARSTUFEN) Chip(a.titel + if (a.kosten > 0) " · ${a.kosten.toInt()} €" else "", false) { ui.tu(Befehl.MitPartner(a.id)) } }
-    val sch = Leben.moeglicheSchritte(s); if (sch.isNotEmpty()) { T("Gemeinsame Schritte", Schrift.zeile, modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 4.dp)); Block { sch.forEachIndexed { i, x -> val (n, b) = Leben.SCHRITTE.getValue(x); if (i > 0) Linie(); Zeile(n, if (b > 0) (if (ps.naehe >= b) "Der Moment könnte passen." else "Dafür braucht es mehr Nähe.") else null, pfeil = true) { schritt = x } } } }
+    p.beziehung?.streit?.let { x -> Spacer(Modifier.height(10.dp)); Block { Zeile("Zwischen euch steht ein Streit", "„${x.grund}“", vorn = { Icon(Sym.Handschlag, f.schlecht) }, pfeil = true) { ui.zu(Ziel.PersonZ(p.id)) } } }
+    WegBlock(ui, ps, p); ZeitZuZweit(ui, ps)
     if (ps.meilensteine.isNotEmpty()) { Spacer(Modifier.height(10.dp)); Block { ps.meilensteine.take(5).forEachIndexed { i, m -> if (i > 0) Linie(50.dp); Zeile(m.text, m.tag.text(), vorn = { Icon(Sym.Privat, f.schlecht, 18.dp) }) } } }
     Row(Modifier.padding(top = 10.dp).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { for (x in ps.fotos) DateiBild(x, Modifier.size(92.dp).clip(RundKlein).clickable { ui.tu(Befehl.ErinnerungsFoto(x, false)) ; ui.m.melde("Aus dem Album entfernt.") }, text = "Erinnerungsfoto, antippen zum Entfernen"); Knopf("Erinnerungsfoto", art = "ruhig", symbol = Sym.Kamera) { erinnerung() } }
-    schritt?.let { x -> Bestaetigung(Leben.SCHRITTE.getValue(x).first, if (x == "trennung") "Das beendet eure Beziehung. Gemeinsame Kinder bleiben Teil deines Lebens." else "${p.vor} entscheidet selbst. Ein Nein ist möglich und braucht Zeit.", if (x == "trennung") "Beenden" else "Ansprechen", { schritt = null }) { ui.tu(Befehl.Beziehungsschritt(x)); schritt = null } }
 }
 
 @Composable

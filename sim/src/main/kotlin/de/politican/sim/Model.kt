@@ -76,11 +76,19 @@ class Beziehung(
     /** Ab Schema 2: Arbeitsbeziehung, politische Übereinstimmung, Stufe 0..4 und Verlauf der simulierten Begegnungen. */
     var arbeit: Int = 0, var einig: Int = -1, var stufe: Int = 0, var seit: Tag = 0, var begegnungen: Int = 0, var persoenlich: Int = 0, val gemeinsam: MutableMap<String, Int> = mutableMapOf(),
     val zuletztJe: MutableMap<String, Tag> = mutableMapOf(), val verlauf: MutableList<Erinnerung> = mutableListOf(), var distanz: Boolean = false, var favorit: Boolean = false, var absagen: Int = 0, var meldung: Tag = 0, val startbekannt: Boolean = false,
+    /** Ab 1.2: was die Person gerade beschäftigt, was zwischen euch steht, was vertraulich ist und was man voneinander weiß. */
+    var faden: Faden? = null, val faeden: MutableList<String> = mutableListOf(), var streit: Streit? = null, val vertraulich: MutableList<Vertrauliches> = mutableListOf(),
+    val wissen: MutableList<String> = mutableListOf(), val gemerkt: MutableList<Erinnerung> = mutableListOf(),
 ) {
     val gesamt: Int get() = ((sympathie * 3 + vertrauen * 3 + respekt * 2 + loyalitaet - rivalitaet * 2) / 9).coerceIn(0, 100)
 }
 
 @Serializable class Erinnerung(val tag: Tag, val text: String, val wert: Int)
+/** Ein Lebensfaden einer erfundenen Figur: Umzug, Prüfung, Stellensuche. Hilfe verändert den Ausgang. */
+@Serializable class Faden(val art: String, val seit: Tag, var phase: Int = 0, var naechste: Tag = 0, var hilfe: Int = 0, var gefragt: Tag = 0)
+@Serializable class Streit(val grund: String, val seit: Tag, var schwere: Int, var versuche: Int = 0, var letzter: Tag = 0)
+/** `eigen`: Die Spielfigur hat sich anvertraut. `stand`: offen, gehalten, erzaehlt. */
+@Serializable class Vertrauliches(val art: String, val tag: Tag, val eigen: Boolean, var stand: String = "offen")
 
 @Serializable
 class Person(
@@ -251,8 +259,16 @@ class Entscheidung(
 )
 
 @Serializable class ChatOption(val text: String, val absicht: String, val ton: String = "sachlich")
-@Serializable class Nachricht(val tag: Tag, val ich: Boolean, val text: String, val hinweis: Boolean = false)
-@Serializable class Thread(val person: String, val nachrichten: MutableList<Nachricht> = mutableListOf(), var ungelesen: Int = 0, var offen: String = "", var archiviert: Boolean = false, var optionen: List<ChatOption> = emptyList(), var heute: Tag = 0, var heuteAnzahl: Int = 0)
+/** `nr` ist je Unterhaltung eindeutig. `ki`: Der Wortlaut stammt vom Sprachmodell auf dem Gerät, der Inhalt vom Spiel. */
+@Serializable class Nachricht(val tag: Tag, val ich: Boolean, var text: String, val hinweis: Boolean = false, val nr: Int = 0, var ki: Boolean = false)
+@Serializable class Thread(val person: String, val nachrichten: MutableList<Nachricht> = mutableListOf(), var ungelesen: Int = 0, var offen: String = "", var archiviert: Boolean = false, var optionen: List<ChatOption> = emptyList(), var heute: Tag = 0, var heuteAnzahl: Int = 0,
+    /** Offene Rückfrage der anderen Person, auf die sich die nächste Nachricht beziehen darf. */
+    var frage: String = "", var frageTag: Tag = 0, var nr: Int = 0,
+) {
+    /** Vorgabe für das Sprachmodell zur jüngsten Nachricht. Nicht Teil des Spielstands. */
+    @kotlinx.serialization.Transient var auftrag: Regie.Auftrag? = null
+    fun neu(tag: Tag, ich: Boolean, text: String, hinweis: Boolean = false): Nachricht = Nachricht(tag, ich, text, hinweis, ++nr).also { nachrichten += it; while (nachrichten.size > 120) nachrichten.removeAt(0) }
+}
 
 @Serializable
 class Artikel(val id: String, val tag: Tag, val rubrik: String, val titel: String, val text: String, val medium: String, val prio: Int, val bild: String = "", val ebene: Ebene = Ebene.BUND, val meinungen: List<Pair<String, String>> = emptyList(), var gelesen: Boolean = false)
@@ -276,6 +292,7 @@ class Partnerschaft(
     val person: String, var stufe: String, var naehe: Int, var zufrieden: Int, var seit: Tag, var einkommen: Double, var wohntHier: Boolean = false,
     val meilensteine: MutableList<Erinnerung> = mutableListOf(), val fotos: MutableList<String> = mutableListOf(), var letzteZeit: Tag = 0, var kennenlernen: String = "",
     val hobbys: MutableList<String> = mutableListOf(), val zuege: MutableList<String> = mutableListOf(), var jahrestag: Tag = 0, var grenze: Int = 0, var karriere: String = "", var haltung: String = "unpolitisch",
+    var eifersucht: Int = 0, var anlass: String = "",
 )
 
 @Serializable

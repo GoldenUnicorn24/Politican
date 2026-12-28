@@ -44,7 +44,8 @@ class MainActivity : ComponentActivity() {
             BackHandler(modell.stapel.size > 1 || modell.stapel.lastOrNull() is Ziel.Haupt || modell.fortschritt != null) { modell.zurueck() }
             Wurzel(modell) } }
     }
-    override fun onStop() { super.onStop(); modell.speichern() }
+    override fun onStop() { super.onStop(); modell.speichern(); modell.ki.pause() }
+    override fun onStart() { super.onStart(); modell.ki.zurueck() }
 }
 
 @Composable

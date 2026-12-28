@@ -61,6 +61,15 @@ class BilderTest {
         zeige(g, Ziel.PersonZ(beste)); bild("26_freund"); zeige(g, Ziel.Chat(beste)); bild("26_chat"); zeige(g, Ziel.PersonZ(beste), modus = "dunkel", text = 1.3f); bild("26_freund_gross"); zeige(g, Ziel.Haupt(0)); bild("26_heute"); zeige(g, Ziel.Zeitstrahl); bild("26_zeitstrahl")
         zeige(g, Ziel.PersonZ(Netzwerk.suche(s, gruppe = "bt", max = 900).first { it.person == null }.id)); bild("26_katalog")
     }
+    /** Partnerfigur, enge Freundschaft, Streit, Gespräch und Sprachmodell. */
+    @Test @Config(qualifiers = "w393dp-h1400dp-xhdpi") fun beziehungen() {
+        val g = Neu.spiel(21, ds = 202612, partner = PartnerEntwurf("Jette", "Marquardt", tag(2005, 3, 3), Geschlecht.W, "Studiert Architektur", listOf("herzlich", "neugierig"), listOf("Wandern", "Kochen"), listOf("Toleranz"), "bekannt")); val s = g.s; val ps = s.ich.partnerschaft!!; val j = s.personen.getValue(ps.person)
+        s.tag = s.tag.naechster(5); s.ich.belegt = 0; s.ich.energie = 90; Bindung.beginne(s, j, Bindung.FAEDEN.getValue("pruefung")); g.fuehreAus(Befehl.MitPartner("spaziergang")); s.entscheidungen.clear(); zeige(g, Ziel.PersonZ(j.id)); bild("70_partner")
+        for (x in listOf("Ja, sehr gern!", "Ich habe heute zum ersten Mal vor hundert Leuten geredet.", "Es war gut, aber ich war furchtbar nervös.", "Was machst du gern in deiner Freizeit?")) g.fuehreAus(Befehl.Schreibe(j.id, x)); zeige(g, Ziel.Chat(j.id)); bild("71_chat")
+        val p = s.personen.values.first { it.kreis == Kreis.PRIVAT && it.beziehung != null && it.id != j.id }; val b = p.beziehung!!; b.sympathie = 84; b.vertrauen = 83; b.begegnungen = 20; b.persoenlich = 9; b.wissen += listOf("humorvoll", "mag Schach"); b.gemerkt += Erinnerung(s.tag, "ich liebe alte Krimis", 1); b.vertraulich += Vertrauliches("ausland", s.tag, false); Bindung.beginne(s, p, Bindung.FAEDEN.getValue("cafe")); zeige(g, Ziel.PersonZ(p.id)); bild("72_freund")
+        Bindung.streite(s, p, "Du hast mich mehrmals versetzt", 34); zeige(g, Ziel.PersonZ(p.id), modus = "dunkel"); bild("73_streit"); zeige(g, Ziel.Chat(p.id), text = 1.3f); bild("74_streitchat"); zeige(g, Ziel.Haupt(4)); bild("75_privat"); zeige(g, Ziel.Ki); bild("76_ki"); zeige(g, Ziel.PersonZ(j.id), text = 1.3f); bild("77_partner_gross")
+        zeige(g, Ziel.Chat(j.id)); regel.onNodeWithContentDescription("Gemeinsam etwas tun").performClick(); ganz("78_zusammen")
+    }
     @Test @Config(qualifiers = "w393dp-h852dp-xhdpi") fun spaeter() { val g = Lagen.spiel(Lagen.laufbahn); val k = Lagen.spiel(Lagen.kanzler)
         for (t in 0..4) { zeige(g, Ziel.Haupt(t), modus = "dunkel"); bild("30_haupt$t") }
         g.s.wahlen.firstOrNull { !it.real && it.parlament == "BT" }?.let { zeige(g, Ziel.Wahlabend(it.id)); bild("31_abend"); zeige(g, Ziel.Wahl(it.id)); bild("31_wahl") }

@@ -30,6 +30,20 @@ object Leben {
         else s.termine += Termin(s.neu("t"), (s.tag + 3).naechster(4), 2, "Gemeinsamer Abend mit ${x.vor}", "Zuhause", "partner", listOf(x.id), privat = true)
         return x
     }
+    /** Der Weg einer Beziehung in der Reihenfolge, wie er in der Oberfläche erscheint. */
+    val WEG = linkedMapOf("erste Begegnung" to "Kennenlernen", "bekannt" to "Näher kennengelernt", "freundschaft" to "Gut befreundet", "beziehung" to "Ein Paar", "zusammen" to "Zusammen wohnen", "verlobt" to "Verlobt", "verheiratet" to "Verheiratet")
+    fun standtitel(stufe: String) = WEG[stufe] ?: stufe.replaceFirstChar { it.uppercase() }
+    /** Schwelle der Nähe für den nächsten Abschnitt, der sich von allein ergibt. Alles ab „Ein Paar“ braucht ein Gespräch. */
+    fun naechsteNaehe(ps: Partnerschaft): Int? = when (ps.stufe) { "erste Begegnung" -> 20; "bekannt" -> 45; else -> null }
+    /** Hält Beziehungsstand, Nähe und Kontaktstufe zusammen, egal ob geschrieben, telefoniert oder etwas unternommen wurde. */
+    fun abgleich(s: Spielstand) {
+        val ps = s.ich.partnerschaft ?: return; val b = s.personen[ps.person]?.beziehung ?: return
+        // Wer sich mag und vertraut, ist sich auch nah: Zuneigung zieht die Nähe nach, ohne sie zu ersetzen.
+        val erwartet = ((b.sympathie + b.vertrauen) / 2 - 22).coerceIn(0, 62); if (b.streit == null && ps.naehe < erwartet && ps.stufe !in PAARSTUFEN && s.tag - s.personen.getValue(ps.person).zuletzt <= 14) ps.naehe = minOf(erwartet, ps.naehe + if (erwartet - ps.naehe > 20) 6 else 3)
+        if (ps.stufe == "erste Begegnung" && ps.naehe >= 20) { ps.stufe = "bekannt"; erinner(s, ps, "Ihr habt euch näher kennengelernt.", 5) }
+        if (ps.stufe == "bekannt" && ps.naehe >= 45) { ps.stufe = "freundschaft"; erinner(s, ps, "Aus Bekanntschaft wird Freundschaft.", 6) }
+        val st = when (ps.stufe) { "erste Begegnung" -> 1; "bekannt" -> if (ps.naehe >= 34) 3 else 2; "getrennt" -> b.stufe.coerceIn(1, 2); else -> 4 }; if (st > b.stufe || ps.stufe !in PAARSTUFEN) b.stufe = maxOf(st, if (b.distanz) 1 else st); if (b.distanz && b.sympathie > 40) b.distanz = false
+    }
     val PAARSTUFEN = setOf("beziehung", "zusammen", "verlobt", "verheiratet")
     fun paar(s: Spielstand) = s.ich.partnerschaft?.takeIf { it.stufe in PAARSTUFEN }
 
@@ -83,8 +97,12 @@ object Leben {
         p.beziehung?.let { it.sympathie = (it.sympathie + 2).coerceAtMost(100); it.vertrauen = (it.vertrauen + 2).coerceAtMost(100) }
         s.ich.stress = (s.ich.stress - 7 - a.slots * 3).coerceAtLeast(0); s.ich.zufrieden = (s.ich.zufrieden + 3 + a.slots).coerceAtMost(100)
         if (a.id == "urlaub") { s.ich.urlaubBis = s.tag + 7; s.ich.stress = (s.ich.stress - 25).coerceAtLeast(0); erinner(s, ps, "Gemeinsamer Urlaub", 8) } else if (a.id == "ausflug") erinner(s, ps, "Tagesausflug", 4)
-        if (ps.stufe == "erste Begegnung" && ps.naehe >= 20) { ps.stufe = "bekannt" }; if (ps.stufe == "bekannt" && ps.naehe >= 45) { ps.stufe = "freundschaft"; erinner(s, ps, "Aus Bekanntschaft wird Freundschaft.", 6) }
-        return (if (passt) "Genau das Richtige für euch beide. " else "Schöne Zeit zu zweit. ") + "Nähe +$plus."
+        val b = Personal.kenne(s, p); b.begegnungen++; b.persoenlich++; val art = mapOf("kultur" to "kino", "ausflug" to "tagesausflug")[a.id] ?: a.id; b.gemeinsam.merge(art, 1, Int::plus); b.zuletztJe["erlebt:$art"] = s.tag; p.zuletzt = s.tag; ps.eifersucht = (ps.eifersucht - 12).coerceAtLeast(0)
+        b.verlauf.add(0, Erinnerung(s.tag, Netzwerk.titel(art), 5)); while (b.verlauf.size > 24) b.verlauf.removeAt(b.verlauf.lastIndex)
+        val vers = if (a.id == "aussprache" && b.streit != null) Bindung.versoehne(s, p, true) else null; val vor = ps.stufe; abgleich(s); val neu = if (ps.stufe != vor) " Ihr seid einen Schritt weiter: ${standtitel(ps.stufe)}." else ""
+        if (vers != null) return if (vers) "Ihr redet, bis alles gesagt ist. Der Streit ist vorbei.$neu" else "Ihr redet, aber ${p.vor} braucht noch Zeit."
+        Bindung.danach(s, p, art)
+        return (if (Bindung.SZENEN.containsKey(art)) Bindung.szene(s, p, art) + " " else if (passt) "Genau das Richtige für euch beide. " else "Schöne Zeit zu zweit. ") + "Nähe +$plus.$neu"
     }
 
     /** Gemeinsame Schritte brauchen Zustimmung beider Seiten. */
@@ -156,7 +174,7 @@ object Leben {
         i.stress = (i.stress + kotlin.math.round((zielStress - i.stress) * 0.07 - (if (urlaub) 5 else 0)).toInt()).coerceIn(0, 100)
         if (s.tag.wochentag == 0) { val alter = s.spieler.alter(s.tag); val z = 88 - (alter - 40).coerceAtLeast(0) * 0.55 - i.stress * 0.22 + (i.statistik["sportwoche"] ?: 0) * 4; i.gesundheit = (i.gesundheit + kotlin.math.round((z - i.gesundheit) * 0.12).toInt()).coerceIn(12, 100); i.statistik["sportwoche"] = 0; i.zufrieden = (i.zufrieden + kotlin.math.round((60 + (i.wohnung.komfort - 50) * 0.12 - (i.stress - 30) * 0.25 + (if (paar(s) != null) 5 else 0) - i.zufrieden) * 0.08).toInt()).coerceIn(5, 100) }
         if (!krank && s.chance(0.0016 + (i.stress / 100.0) * 0.004 + (60 - i.gesundheit).coerceAtLeast(0) * 0.0001)) { i.krankBis = s.tag + s.zwischen(2, 6); s.chronik.add(0, Chronik(s.tag, "Privat", "Erkältet", "Ein paar Tage Ruhe tun dir gut.", privat = true)) }
-        geburt(s); partnerTag(s)
+        geburt(s); partnerTag(s); abgleich(s); Bindung.tag(s)
     }
     private fun geburt(s: Spielstand) {
         val i = s.ich; if (i.geburtAm == 0 || s.tag < i.geburtAm) return; i.geburtAm = 0
@@ -169,13 +187,13 @@ object Leben {
         if (s.tag.wochentag == 0) {
             val druck = if (paar) (if (lang > 14) 2 else if (lang > 7) 1 else 0) else if (lang > 25) 2 else 0; ps.naehe = (ps.naehe - druck + (if (ps.wohntHier && lang <= 14) 1 else 0)).coerceIn(0, 100); ps.zufrieden = (ps.zufrieden + (if (lang <= 7) 2 else if (lang > 21) -3 else -1) - (if (s.ich.stress > 70) 1 else 0)).coerceIn(0, 100)
             if (ps.wohntHier && lang > 14 && ps.zufrieden < 48) ps.zufrieden++ // Verständnis im gemeinsamen Alltag
-            if (s.chance(0.012)) { ps.einkommen *= 1.08; ps.karriere = s.waehle(listOf("Beförderung", "neues Projekt", "Weiterbildung", "Wechsel des Arbeitgebers")); if (paar) Kontakte.nachrichtVon(s, p, "Ich habe Neuigkeiten aus der Arbeit: ${ps.karriere}! Lass uns das heute Abend feiern, ja?") }
+            if (s.chance(0.012)) { ps.einkommen *= 1.08; ps.karriere = s.waehle(listOf("Beförderung", "neues Projekt", "Weiterbildung", "Wechsel des Arbeitgebers")); if (paar) Kontakte.nachrichtVon(s, p, "Ich habe Neuigkeiten aus der Arbeit: ${ps.karriere}! Lass uns das heute Abend feiern, ja?#zeit") }
             if (paar && ps.zufrieden < 14 && ps.naehe < 30 && s.chance(0.3)) { trennen(s, "${p.vor} hat die Beziehung beendet. Ihr hattet euch auseinandergelebt."); Kontakte.nachrichtVon(s, p, "Es fällt mir schwer, das zu schreiben. Ich glaube, wir sollten getrennte Wege gehen."); return }
             if (!paar && ps.naehe <= 2 && lang > 120) { s.ich.partnerschaft = null; return }
         }
         // Eigenständige Nachrichten und Terminvorschläge
         if (s.chance(if (paar) 0.11 else 0.05) && (s.threads[ps.person]?.ungelesen ?: 0) < 2) Kontakte.partnerNachricht(s, ps, p)
-        if (paar && s.chance(0.05) && s.termine.none { it.status == "offen" && ps.person in it.personen }) { val t = partnerAbend(s, s.tag + s.zwischen(2, 6)) ?: return; s.termine += Termin(s.neu("t"), t, 2, s.waehle(listOf("Abendessen mit ${p.vor}", "Filmabend mit ${p.vor}", "Verabredung mit ${p.vor}", "Besuch bei Freunden mit ${p.vor}")), "", "partner", listOf(p.id), privat = true); Kontakte.nachrichtVon(s, p, "Hast du ${WOCHENTAGE[t.wochentag]} Zeit für uns? Ich habe es in unseren Kalender eingetragen.") }
+        if (paar && s.chance(0.05) && s.termine.none { it.status == "offen" && ps.person in it.personen }) { val t = partnerAbend(s, s.tag + s.zwischen(2, 6)) ?: return; s.termine += Termin(s.neu("t"), t, 2, s.waehle(listOf("Abendessen mit ${p.vor}", "Filmabend mit ${p.vor}", "Verabredung mit ${p.vor}", "Besuch bei Freunden mit ${p.vor}")), "", "partner", listOf(p.id), privat = true); Kontakte.nachrichtVon(s, p, "Ich habe uns ${WOCHENTAGE[t.wochentag]} in den Kalender eingetragen. Nur du und ich.") }
         val d = s.tag.datum; val gb = p.geb.datum
         if (paar && ps.jahrestag > 0 && ps.jahrestag.datum.let { it.dayOfMonth == d.dayOfMonth && it.monthValue == d.monthValue } && s.tag > ps.jahrestag + 300) s.termine += Termin(s.neu("t"), s.tag, 2, "Jahrestag mit ${p.vor}", "", "partner", listOf(p.id), privat = true, vorbereitung = 1)
         if (gb.dayOfMonth == d.dayOfMonth && gb.monthValue == d.monthValue && ps.naehe > 25) s.termine += Termin(s.neu("t"), s.tag, 2, "Geburtstag von ${p.vor}", "", "partner", listOf(p.id), privat = true, vorbereitung = 1)

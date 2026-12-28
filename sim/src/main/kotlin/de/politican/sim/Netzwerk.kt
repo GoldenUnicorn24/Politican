@@ -11,8 +11,9 @@ object Netzwerk {
     const val UNBEKANNT = 0; const val BEKANNT = 1; const val BERUFLICH = 2; const val VERTRAUT = 3; const val FREUND = 4
     val STUFEN = listOf("Unbekannt", "Bekannt", "Beruflicher Kontakt", "Vertrauter politischer Kontakt", "Freundschaft")
 
-    /** `persoenlich`: zählt als private Zeit und damit für eine Freundschaft. `treffen`: legt einen Termin an, sonst wirkt der Kontakt sofort. */
-    class Kontaktart(val id: String, val titel: String, val text: String, val ab: Int, val slots: Int, val energie: Int, val treffen: Boolean, val persoenlich: Boolean, val sympathie: Int, val vertrauen: Int, val respekt: Int, val arbeit: Int, val kosten: Double = 0.0)
+    /** `persoenlich`: zählt als private Zeit und damit für eine Freundschaft. `treffen`: legt einen Termin an, sonst wirkt der Kontakt sofort.
+     * `wer`: "" alle, "nah" Privatleben und vertraute politische Kontakte, "fiktiv" nur erfundene Personen aus dem eigenen Leben. */
+    class Kontaktart(val id: String, val titel: String, val text: String, val ab: Int, val slots: Int, val energie: Int, val treffen: Boolean, val persoenlich: Boolean, val sympathie: Int, val vertrauen: Int, val respekt: Int, val arbeit: Int, val kosten: Double = 0.0, val wer: String = "")
     val ARTEN = listOf(
         Kontaktart("anfrage", "Kontakt aufnehmen", "Kurze Vorstellung und Bitte um einen Austausch", UNBEKANNT, 1, 5, false, false, 2, 2, 3, 2),
         Kontaktart("gratulation", "Gratulieren", "Zum neuen Amt oder Mandat", UNBEKANNT, 0, 2, false, false, 4, 1, 2, 0),
@@ -23,20 +24,35 @@ object Netzwerk {
         Kontaktart("essen", "Zum Abendessen einladen", "Zeit abseits der Tagesordnung", BERUFLICH, 0, 2, true, true, 8, 6, 1, 0, 65.0),
         Kontaktart("spaziergang", "Spaziergang", "Reden ohne Protokoll", VERTRAUT, 0, 2, true, true, 7, 7, 2, 0),
         Kontaktart("feier", "Zu einer Feier einladen", "Im Kreis deiner Freunde", VERTRAUT, 0, 2, true, true, 9, 6, 1, 0, 40.0),
+        Kontaktart("anruf", "Anrufen", "Einfach mal hören, wie es geht", BEKANNT, 0, 2, false, false, 3, 3, 0, 0, wer = "nah"),
+        Kontaktart("sport", "Zusammen Sport machen", "Laufen, Rad fahren oder ein Spiel", BEKANNT, 0, 2, true, true, 7, 4, 3, 0, wer = "nah"),
+        Kontaktart("kino", "Ins Kino oder Konzert gehen", "Karten besorgst du", BEKANNT, 0, 2, true, true, 8, 3, 0, 0, 34.0, "nah"),
+        Kontaktart("kochen", "Zusammen kochen", "Ein Abend in deiner Küche", BERUFLICH, 0, 2, true, true, 8, 5, 0, 0, 22.0, "nah"),
+        Kontaktart("spieleabend", "Spieleabend", "Brettspiele und Knabberzeug", BERUFLICH, 0, 2, true, true, 8, 5, 0, 0, 12.0, "nah"),
+        Kontaktart("runde", "Freundeskreis einladen", "Mehrere Freunde an einem Tisch", BERUFLICH, 0, 2, true, true, 8, 5, 2, 0, 60.0, "fiktiv"),
+        Kontaktart("geschenk", "Eine kleine Freude machen", "Eine Aufmerksamkeit ohne Anlass", BEKANNT, 0, 1, false, false, 6, 3, 0, 0, 25.0, "fiktiv"),
+        Kontaktart("tagesausflug", "Tagesausflug", "Ein ganzer Tag unterwegs", VERTRAUT, 0, 4, true, true, 11, 8, 1, 0, 65.0, "nah"),
+        Kontaktart("wochenende", "Zusammen wegfahren", "Zwei Tage ohne Termine", FREUND, 0, 4, true, true, 14, 11, 2, 0, 240.0, "fiktiv"),
+        Kontaktart("helfen", "Hilfe anbieten", "Bei dem, was gerade ansteht", BEKANNT, 1, 8, false, false, 0, 0, 0, 0, wer = "fiktiv"),
+        Kontaktart("anvertrauen", "Etwas anvertrauen", "Was dich gerade beschäftigt", VERTRAUT, 1, 4, false, false, 0, 0, 0, 0, wer = "fiktiv"),
+        Kontaktart("vorstellen", "Um eine Vorstellung bitten", "Freunde von Freunden kennenlernen", VERTRAUT, 1, 5, false, false, 0, 0, 0, 0, wer = "fiktiv"),
         Kontaktart("rat", "Um Rat fragen", "Einschätzung zu deiner Laufbahn", BERUFLICH, 1, 4, false, false, 2, 4, 1, 2),
         Kontaktart("widerspruch", "Sachlich widersprechen", "Eine andere Position offen vertreten", BEKANNT, 0, 4, false, false, -2, 1, 5, 2),
         Kontaktart("aussprache", "Aussprache anbieten", "Einen Konflikt klären", BEKANNT, 1, 9, false, false, 6, 7, 3, 0),
     )
     val NACH_ID = ARTEN.associateBy { it.id }
     /** Nur Protokollname, keine eigene Aktion: Begegnungen, die aus Veranstaltungen und gemeinsamer Arbeit entstehen. */
-    private val ANLASS = mapOf("empfang" to "Begegnung bei einem Empfang", "parteitag" to "Begegnung am Rand des Parteitags", "sitzung" to "Zusammenarbeit in Sitzung und Ausschuss", "parteiarbeit" to "Gemeinsame Parteiarbeit", "treffen" to "Treffen", "arbeitsgespraech" to "Arbeitsgespräch", "start" to "Startbekanntschaft (Sandbox)", "vorgestellt" to "Vorstellung durch gemeinsame Bekannte", "besuch" to "Einladung angenommen")
-    fun titel(art: String) = NACH_ID[art]?.titel ?: ANLASS[art] ?: "Begegnung"
+    private val ANLASS = mapOf("empfang" to "Begegnung bei einem Empfang", "parteitag" to "Begegnung am Rand des Parteitags", "sitzung" to "Zusammenarbeit in Sitzung und Ausschuss", "parteiarbeit" to "Gemeinsame Parteiarbeit", "treffen" to "Treffen", "arbeitsgespraech" to "Arbeitsgespräch", "start" to "Startbekanntschaft (Sandbox)", "vorgestellt" to "Vorstellung durch gemeinsame Bekannte", "besuch" to "Einladung angenommen", "geburtstag" to "Geburtstag gefeiert", "ueberraschung" to "Kleine Überraschung", "urlaub" to "Gemeinsamer Urlaub", "infostand" to "Gemeinsam am Infostand")
+    private val KURZ = mapOf("kaffee" to "Kaffee getrunken", "essen" to "Zusammen gegessen", "feier" to "Bei dir gefeiert", "sport" to "Zusammen Sport gemacht", "kino" to "Kino oder Konzert", "kochen" to "Zusammen gekocht", "runde" to "Abend in großer Runde", "wochenende" to "Zusammen weggefahren", "anruf" to "Telefoniert", "geschenk" to "Eine kleine Freude gemacht", "rat" to "Rat geholt")
+    fun titel(art: String) = KURZ[art] ?: NACH_ID[art]?.titel ?: ANLASS[art] ?: "Begegnung"
 
     fun stufe(p: Person): Int = p.beziehung?.stufe ?: UNBEKANNT
     fun stufenname(p: Person): String {
         val b = p.beziehung ?: return STUFEN[0]
-        return when { b.distanz -> if (b.rivalitaet > 50) "Rivalität" else "Distanz"; p.kreis == Kreis.FAMILIE -> "Familie"; p.kreis == Kreis.STAB -> "Dein Team"; p.kreis == Kreis.MEDIEN && b.stufe < VERTRAUT -> "Medienkontakt"; p.kreis != Kreis.POLITIK && b.stufe == VERTRAUT -> "Vertrauter Kontakt"; else -> STUFEN[b.stufe] }
+        return when { b.distanz -> if (b.rivalitaet > 50) "Rivalität" else "Distanz"; b.streit != null -> "Streit"; Bindung.eng(p) && p.kreis != Kreis.FAMILIE -> "Enge Freundschaft"; p.kreis == Kreis.FAMILIE -> "Familie"; p.kreis == Kreis.STAB -> "Dein Team"; p.kreis == Kreis.MEDIEN && b.stufe < VERTRAUT -> "Medienkontakt"; p.kreis != Kreis.POLITIK && b.stufe == VERTRAUT -> "Vertrauter Kontakt"; p.kreis != Kreis.POLITIK && b.stufe == BERUFLICH -> "Guter Kontakt"; else -> STUFEN[b.stufe] }
     }
+    /** Wie [stufenname], aber für die Partnerfigur mit dem Stand der Beziehung. */
+    fun stand(s: Spielstand, p: Person): String { val ps = s.ich.partnerschaft?.takeIf { it.person == p.id } ?: return stufenname(p); return if (p.beziehung?.streit != null) "Streit" else Leben.standtitel(ps.stufe) }
     /** Politische Übereinstimmung 0..100. Bei realen Personen ist das die modellierte Nähe zum Parteiprogramm. */
     fun einigkeit(s: Spielstand, p: Person) = Kontakte.uebereinstimmung(s, p)
 
@@ -82,18 +98,27 @@ object Netzwerk {
     }
     fun chance(f: List<Faktor>): Int = f.sumOf { it.wert }.coerceIn(3, 96)
 
-    fun pause(art: String) = when (art) { "anfrage" -> 21; "gratulation" -> 300; "fachaustausch" -> 9; "rat" -> 30; "widerspruch" -> 25; "aussprache" -> 30; "projekt" -> 45; "feier" -> 90; "essen" -> 24; "spaziergang" -> 14; else -> 12 }
+    fun pause(art: String) = when (art) { "anfrage" -> 21; "gratulation" -> 300; "fachaustausch" -> 9; "rat" -> 30; "widerspruch" -> 25; "aussprache" -> 30; "projekt" -> 45; "feier" -> 90; "essen" -> 24; "spaziergang" -> 14; "anruf" -> 3; "sport", "kino", "kochen" -> 10; "spieleabend" -> 14; "runde" -> 45; "geschenk" -> 60; "tagesausflug" -> 40; "wochenende" -> 150; "helfen" -> 6; "anvertrauen" -> 45; "vorstellen" -> 120; else -> 12 }
+    val PRIVATSTUFEN = listOf("Unbekannt", "Bekannt", "Guter Kontakt", "Vertrauter Kontakt", "Freundschaft")
+    /** Was auch mit der Partnerfigur über das Profil geht; alles Übrige sind Unternehmungen zu zweit. */
+    val PARTNERARTEN = setOf("aussprache", "helfen", "anvertrauen", "anruf", "rat")
 
     fun hindernis(s: Spielstand, p: Person, a: Kontaktart): String? {
         val b = p.beziehung; val st = b?.stufe ?: 0
         return when {
             p.id == ICH -> "Das bist du selbst."
-            p.id == s.ich.partnerschaft?.person -> "Gemeinsame Zeit planst du im Bereich Privat."
+            p.id == s.ich.partnerschaft?.person && a.id !in PARTNERARTEN -> "Das plant ihr als Paar unter „Zeit zu zweit“."
+            a.wer == "nah" && p.kreis == Kreis.POLITIK && st < VERTRAUT -> "Dafür braucht es mindestens die Stufe „${STUFEN[VERTRAUT]}“."
+            a.wer == "fiktiv" && !Bindung.nah(s, p) -> "Das passt nur im privaten Umfeld."
+            b?.streit != null && a.id != "aussprache" -> "Zwischen euch steht noch ein Streit. Sprecht euch zuerst aus."
+            a.id == "helfen" && b?.faden == null -> "Gerade steht nichts an, wobei du helfen könntest."
+            a.id == "helfen" && b!!.faden!!.hilfe >= 3 -> "Du hast hier schon alles getan, was du konntest."
+            a.id == "runde" && Bindung.runde(s, p).size < 3 -> "Dafür brauchst du mindestens zwei weitere gute Kontakte."
             a.id == "anfrage" && st >= BEKANNT -> "Ihr kennt euch bereits."
             a.id == "gratulation" && s.aemterVon(p.id).none { s.tag - it.seit in 0..75 && it.seit > s.szenario.start } -> "Derzeit gibt es keinen Anlass."
-            a.id == "aussprache" && b?.distanz != true && (b?.rivalitaet ?: 0) < 30 -> "Zwischen euch gibt es keinen offenen Konflikt."
+            a.id == "aussprache" && b?.distanz != true && b?.streit == null && (b?.rivalitaet ?: 0) < 30 -> "Zwischen euch gibt es keinen offenen Konflikt."
             a.id != "aussprache" && b?.distanz == true && a.persoenlich -> "Euer Verhältnis ist angespannt. Biete zuerst eine Aussprache an."
-            st < a.ab -> "Dafür braucht es mindestens die Stufe „${STUFEN[a.ab]}“."
+            st < a.ab -> "Dafür braucht es mindestens die Stufe „${if (p.kreis == Kreis.POLITIK) STUFEN[a.ab] else PRIVATSTUFEN[a.ab]}“."
             s.termine.any { it.status == "offen" && p.id in it.personen && a.treffen } -> "Ihr habt bereits einen Termin."
             else -> { val l = b?.zuletztJe?.get(a.id); if (l != null && s.tag - l < pause(a.id)) "Lass etwas Zeit vergehen, möglich wieder ab ${(l + pause(a.id)).kurz()}." else if (Aktionen.frei(s) < a.slots) "Heute ist nicht genug Zeit frei." else if (s.ich.energie < a.energie) "Dir fehlt heute die Energie dafür." else if (a.kosten > s.ich.konto) "Dein Konto reicht nicht (${a.kosten.euro()})." else null }
         }
@@ -104,7 +129,7 @@ object Netzwerk {
         hindernis(s, p, a)?.let { return Ergebnis(false, it) }
         val f = zugang(s, p, a); val b = p.beziehung ?: neu(s, p); b.zuletztJe[a.id] = s.tag
         if (a.slots > 0) Aktionen.belege(s, a.slots); s.ich.energie = (s.ich.energie - a.energie).coerceAtLeast(0)
-        val ja = a.id == "widerspruch" || s.chance(chance(f) / 100.0)
+        val ja = a.id in setOf("widerspruch", "helfen", "anvertrauen", "geschenk", "anruf", "vorstellen") || b.streit != null || s.chance(chance(f) / 100.0)
         if (!ja) {
             val grund = ablehnung(s, p, f); notiz(s, p, "$grund ${if (b.stufe == 0) "Ein neuer Versuch ist in drei Wochen sinnvoll." else ""}".trim(), a.titel); b.absagen++
             if (b.stufe == 0) b.verlauf.add(0, Erinnerung(s.tag, "${a.titel}: keine Zusage", 0))
@@ -117,7 +142,10 @@ object Netzwerk {
         val vorher = b.stufe
         val text = when (a.id) {
             "widerspruch" -> { val e = einigkeit(s, p); val gut = s.spieler.attr[Attr.RHETORIK.ordinal] + b.respekt / 2 + s.normal() * 14 > 62; begegnung(s, p, a.id, 0, if (gut) 1.0 else -0.4); if (gut) "${wer(p)} nimmt deinen Widerspruch ernst. Der Respekt wächst${if (e < 50) ", auch ohne Einigung" else ""}." else "Der Austausch bleibt kühl. ${wer(p)} sieht es anders." }
-            "aussprache" -> { b.rivalitaet = (b.rivalitaet - 26).coerceAtLeast(0); b.distanz = false; begegnung(s, p, a.id, 1); "Ein offenes Gespräch. Der Ton zwischen euch entspannt sich." }
+            "helfen" -> Bindung.helfen(s, p); "anvertrauen" -> Bindung.anvertrauen(s, p); "vorstellen" -> { begegnung(s, p, a.id, 0); Bindung.vorstellen(s, p) }
+            "anruf" -> { begegnung(s, p, a.id, 0); s.ich.partnerschaft?.takeIf { it.person == p.id }?.let { it.naehe = (it.naehe + 1).coerceAtMost(100); it.zufrieden = (it.zufrieden + 1).coerceAtMost(100) }; if (p.real) "Ein kurzes, freundliches Telefonat." else Bindung.szene(s, p, "anruf") + Bindung.entdecke(s, p) }
+            "geschenk" -> { s.ich.konto -= a.kosten; begegnung(s, p, a.id, 0); "${p.vor} hat damit nicht gerechnet und strahlt." + Bindung.entdecke(s, p) }
+            "aussprache" -> if (b.streit != null) { val gut = Bindung.versoehne(s, p, true); Leben.abgleich(s); if (gut) { begegnung(s, p, a.id, 1); "Ihr redet lange und sagt euch auch das Unbequeme. Danach ist es wieder gut." } else "Ihr redet, aber es sitzt noch zu tief. ${wer(p)} braucht mehr Zeit." } else { b.rivalitaet = (b.rivalitaet - 26).coerceAtLeast(0); b.distanz = false; begegnung(s, p, a.id, 1); "Ein offenes Gespräch. Der Ton zwischen euch entspannt sich." }
             "rat" -> { begegnung(s, p, a.id, 0); val x = Attr.entries.filter { it != Attr.GLAUBWUERDIGKEIT }.minBy { s.spieler.attr[it.ordinal] }; Leben.lerne(s, x, 8); "Ein nützlicher Hinweis zu ${x.titel}." }
             "gratulation" -> { begegnung(s, p, a.id, 0); "${wer(p)} dankt für die Glückwünsche." }
             "fachaustausch" -> { begegnung(s, p, a.id, 1); val fe = p.pos.indices.maxBy { kotlin.math.abs(p.pos[it]) * 0.4 + s.themen[it] * 30 }; s.ich.fachgebiete.merge(fe, 2, Int::plus); Leben.lerne(s, Attr.FACHWISSEN, 5); "Ein konzentrierter Austausch über ${Feld.entries[fe].titel}." }
@@ -135,9 +163,9 @@ object Netzwerk {
     /** Termin am nächsten Tag, an dem beide können. Persönliches abends, Berufliches tagsüber, keine Doppelbelegung. */
     fun termin(s: Spielstand, p: Person, a: Kontaktart, eigen: Boolean): Termin {
         val zeit = if (a.persoenlich) 2 else 1; var t = s.tag + if (a.persoenlich) 2 + s.zufall(6) else 4 + s.zufall(9); if (verfuegbar(s, p).faktor < 0.8) t += 5
-        while (s.termine.any { it.status == "offen" && it.tag == t && it.zeit == zeit } || (!a.persoenlich && !t.arbeitstag)) t++
-        val ort = when (a.id) { "kaffee" -> "Café"; "essen" -> "Restaurant"; "spaziergang" -> "Park"; "feier" -> "Bei dir zu Hause"; else -> "Büro" }
-        return Termin(s.neu("t"), t, zeit, "${if (a.id == "arbeitstermin") "Arbeitsgespräch" else if (a.id == "projekt") "Gemeinsames Vorhaben" else if (a.id == "essen") "Abendessen" else if (a.id == "kaffee") "Kaffee" else a.titel.removePrefix("Zu einer ").removeSuffix(" einladen")} mit ${p.name}", ort, "kontakt", listOf(p.id), privat = a.persoenlich, ref = a.id).also { s.termine += it; if (!eigen) p.zuletzt = s.tag }
+        if (a.id in setOf("tagesausflug", "wochenende")) t = t.naechster(5); while (s.termine.any { it.status == "offen" && it.tag == t && it.zeit == zeit } || (!a.persoenlich && !t.arbeitstag)) t++
+        val ort = when (a.id) { "kaffee" -> "Café"; "essen" -> "Restaurant"; "spaziergang" -> "Park"; "feier", "kochen", "spieleabend", "runde" -> "Bei dir zu Hause"; "sport" -> "Sportplatz"; "kino" -> "Kino am Markt"; "tagesausflug", "wochenende" -> "Unterwegs"; else -> "Büro" }
+        return Termin(s.neu("t"), t, zeit, "${if (a.id == "arbeitstermin") "Arbeitsgespräch" else if (a.id == "projekt") "Gemeinsames Vorhaben" else if (a.id == "essen") "Abendessen" else if (a.id == "kaffee") "Kaffee" else if (a.id == "sport") "Sport" else if (a.id == "kino") "Kino oder Konzert" else if (a.id == "kochen") "Kochabend" else if (a.id == "runde") "Abend mit Freunden" else if (a.id == "wochenende") "Wochenende" else a.titel.removePrefix("Zu einer ").removeSuffix(" einladen")} mit ${p.name}", ort, "kontakt", if (a.id == "runde") Bindung.runde(s, p) else listOf(p.id), privat = a.persoenlich, ref = a.id).also { s.termine += it; if (!eigen) p.zuletzt = s.tag }
     }
 
     // ------------------------------------------------------------------ Wirkung und Stufen
@@ -147,9 +175,9 @@ object Netzwerk {
     fun begegnung(s: Spielstand, p: Person, art: String, qualitaet: Int = 0, richtung: Double = 1.0) {
         val b = neu(s, p); val a = NACH_ID[art]; val erste = b.seit == 0
         if (erste) { b.seit = s.tag }
-        val mal = b.gemeinsam[art] ?: 0; b.gemeinsam[art] = mal + 1; b.begegnungen++; if (a?.persoenlich == true || art == "treffen" || art == "besuch") b.persoenlich++
+        val mal = b.gemeinsam[art] ?: 0; b.gemeinsam[art] = mal + 1; b.begegnungen++; if (a?.persoenlich == true || art in setOf("treffen", "besuch", "geburtstag")) { b.persoenlich++; Bindung.andere(s, p) }; b.zuletztJe["erlebt:$art"] = s.tag
         // Wiederholung nutzt sich ab, Abwechslung trägt weiter. Übereinstimmung hilft, ist aber keine Bedingung.
-        val e = einigkeit(s, p); val h = harmonie(s, p); val f = richtung * (0.72 + e / 360.0 + (h - 60) / 200.0 + s.spieler.attr[Attr.EMPATHIE.ordinal] / 500.0) / (1 + mal * 0.05) / enge(s, p)
+        val e = einigkeit(s, p); val h = harmonie(s, p); val f = richtung * (0.72 + e / 360.0 + (h - 60) / 200.0 + s.spieler.attr[Attr.EMPATHIE.ordinal] / 500.0) / (1 + mal * 0.05) / enge(s, p) * (if (Bindung.passt(s, p, art)) 1.35 else 1.0)
         fun plus(alt: Int, x: Double, decke: Int) = if (x >= 0) (alt + (x * (1.12 - alt / decke.toDouble()).coerceIn(0.08, 1.0) + s.zufall(100) / 100.0).toInt()).coerceIn(0, maxOf(decke, alt)) else (alt + x.toInt()).coerceIn(0, 100)
         val sy = a?.sympathie ?: 3; val ve = a?.vertrauen ?: 2; val re = a?.respekt ?: 2; val ar = a?.arbeit ?: 4
         b.sympathie = plus(b.sympathie, (sy + qualitaet * 0.5) * f, 74 + h / 4); b.vertrauen = plus(b.vertrauen, (ve + qualitaet * 0.4) * f, 94); b.respekt = plus(b.respekt, (re + qualitaet * 0.6) * f, 96); b.arbeit = plus(b.arbeit, (ar + qualitaet * 0.5) * f, 98)
@@ -174,12 +202,13 @@ object Netzwerk {
             else -> emptyList()
         }
     }
-    private fun pruefeStufe(s: Spielstand, p: Person) {
+    internal fun pruefeStufe(s: Spielstand, p: Person) {
         val b = p.beziehung ?: return; if (b.distanz && b.sympathie > 32 && b.rivalitaet < 35) b.distanz = false
-        if (b.stufe >= FREUND || b.distanz || !bedingungen(s, p).all { it.erfuellt }) return
+        if (b.stufe >= FREUND || b.distanz || b.streit != null || p.id == s.ich.partnerschaft?.person || !bedingungen(s, p).all { it.erfuellt }) return
         b.stufe++
         if (b.stufe >= VERTRAUT && p.kreis == Kreis.POLITIK) { val t = if (b.stufe == FREUND) "Freundschaft mit ${p.name}" else "Vertrauter Kontakt: ${p.name}"; s.chronik.add(0, Chronik(s.tag, "Kontakt", t, if (p.real) "Teil deiner simulierten Geschichte, keine Aussage über die reale Person." else "", privat = b.stufe == FREUND)); s.ich.werdegang += Chronik(s.tag, "Kontakt", t); p.merke(s.tag, "Aus Zusammenarbeit wurde Vertrauen", 10) }
-        if (b.stufe == FREUND) { s.ich.zufrieden = (s.ich.zufrieden + 6).coerceAtMost(100); notiz(s, p, "Aus vielen Begegnungen ist in diesem Spielstand eine Freundschaft geworden.", "") }
+        if (p.kreis != Kreis.POLITIK && b.stufe in BERUFLICH..VERTRAUT) b.verlauf.add(0, Erinnerung(s.tag, "Neue Stufe: ${PRIVATSTUFEN[b.stufe]}", 4))
+        if (b.stufe == FREUND) { if (p.kreis != Kreis.POLITIK) s.chronik.add(0, Chronik(s.tag, "Privat", "Freundschaft mit ${p.name}", "", privat = true)); s.ich.zufrieden = (s.ich.zufrieden + 6).coerceAtMost(100); notiz(s, p, "Aus vielen Begegnungen ist in diesem Spielstand eine Freundschaft geworden.", "") }
     }
 
     /** Monatliche Entwicklung: Kontakte brauchen Pflege, Freundschaften halten länger. */
@@ -238,8 +267,8 @@ object Netzwerk {
     /** Reale Personen erhalten keine erfundene wörtliche Rede, nur eine als Simulation gekennzeichnete Notiz. */
     fun wer(p: Person) = if (p.kreis == Kreis.POLITIK) p.name else p.vor
     private fun notiz(s: Spielstand, p: Person, t: String, anlass: String) {
-        val th = s.threads.getOrPut(p.id) { Thread(p.id) }; if (anlass.isNotBlank()) th.nachrichten += Nachricht(s.tag, true, anlass, hinweis = true)
-        th.nachrichten += Nachricht(s.tag, false, if (p.real) "(Simulation) $t" else t, hinweis = p.real || anlass.isNotBlank()); if (anlass.isBlank()) th.ungelesen++; th.archiviert = false; th.optionen = Kontakte.standardoptionen(s, p); while (th.nachrichten.size > 80) th.nachrichten.removeAt(0)
+        val th = s.threads.getOrPut(p.id) { Thread(p.id) }; if (anlass.isNotBlank()) th.neu(s.tag, true, anlass, hinweis = true)
+        th.neu(s.tag, false, if (p.real) "(Simulation) $t" else t, hinweis = p.real || anlass.isNotBlank()); if (anlass.isBlank()) th.ungelesen++; th.archiviert = false; th.optionen = Kontakte.standardoptionen(s, p)
     }
 
     // ------------------------------------------------------------------ Kontaktbuch und Suche

@@ -168,6 +168,7 @@ object Parlamente {
             if (v.haushalt == null && v.einsatz == null) for (p in s.parteien.values.filter { it.id in reg.parteien }) { val n = module(v).map { it.naehe(p.pos) }.average(); Waehler.impuls(s, p.id, (n - 5) / 100 * 0.035, "Gesetz „${v.titel}“", s.parlamente[v.parlament]?.land) }
         }
         for (m in module(v)) for ((f, _) in m.linien) s.themen[f] = (s.themen[f] + 0.06).coerceAtMost(2.2)
+        if (v.ich && v.haushalt == null && v.einsatz == null) Bindung.gesetz(s, v.titel) { p -> module(v).map { it.naehe(p.pos) }.average().let { x -> if (x.isNaN()) 0.0 else x.toDouble() } }
         if (v.ich) { s.ich.statistik.merge("gesetze", 1, Int::plus); s.ich.ansehen = (s.ich.ansehen + 3).coerceAtMost(100.0); s.ich.bekannt = (s.ich.bekannt + when (v.ebene) { Ebene.KOMMUNE -> 0.8; Ebene.LAND -> 1.8; else -> 3.0 }).coerceAtMost(100.0); s.ich.werdegang += Chronik(s.tag, "Gesetz", "Durchgesetzt: ${v.titel}"); s.chronik.add(0, Chronik(s.tag, "Gesetz", "In Kraft: ${v.titel}", "Die Wirkung baut sich über Monate auf.")) }
         if (v.haushalt == null || v.ich) Medien.gesetz(s, v, true, "")
     }

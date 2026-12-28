@@ -5,3 +5,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Politican"
 include(":sim", ":app")
+
+if (providers.gradleProperty("kiprobe").isPresent) include(":kiprobe")

@@ -24,5 +24,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Eigener Prozess: Geht dem Sprachmodell der Speicher aus, läuft das Spiel weiter. -->
+        <service android:name=".KiDienst" android:exported="false" android:process=":ki" />
+        <uses-native-library android:name="libOpenCL.so" android:required="false" />
+        <uses-native-library android:name="libvndksupport.so" android:required="false" />
     </application>
 </manifest>
