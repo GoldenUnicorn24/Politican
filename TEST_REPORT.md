@@ -90,9 +90,14 @@ Vier echte Stände aus 1.0.2 liegen als Testdaten im Repository. Sie laden, beha
 
 Der private Release-Schlüssel lag nicht vor. Diese APK ist deshalb **kein Update** für eine anders signierte Installation. Spielstände vorher exportieren.
 
+## Emulator in GitHub Actions
+
+Lauf [52365448338](https://github.com/GoldenUnicorn24/Politican/actions/runs/52365448338), Commit `18c0863`, Flugmodus: `GeraeteTest` auf Android 8.0 (API 26) und Android 14 (API 34) bestanden. Geprüft werden neue Laufbahn, Tageswechsel, alle fünf Bereiche, Neuaufbau der Activity, Fortsetzen und Bildimport. Installiert war die Debug-Variante, nicht die ausgelieferte Release-APK.
+
+Im Lauf davor ([52363443131](https://github.com/GoldenUnicorn24/Politican/actions/runs/52363443131), Commit `751662e`) bestanden Simulationstests, Oberflächentests, Lint und APK-Bau. Der Gerätetest schlug dort fehl, weil er auf den Filter „Privat“ der Kontaktseite tippte statt auf die Navigation; geändert wurde nur der Test. Der App-Code der ausgelieferten APK entspricht beiden Commits.
+
 ## Nicht geprüft
 
 - Installation und Bedienung auf einem physischen Telefon oder Tablet
-- Emulator in dieser Umgebung (keine Virtualisierung); `GeraeteTest` läuft in GitHub Actions auf Android 8 und 14
 - Kaltstart, Bildrate, Arbeitsspeicher und Akku auf einem Gerät
 - TalkBack, echte Dateiauswahl des Systems

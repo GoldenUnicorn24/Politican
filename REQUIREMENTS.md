@@ -65,7 +65,7 @@
 | 08 | Tag für Tag gleich Zeitsprung, Migration, abgebrochenes Schreiben | DONE | `RegelTest`, `AblageTest` |
 | E | Original vor Umstellung gesichert und exportierbar | DONE | `alterStandBleibtVorDerUmstellungErhalten` |
 | E | Installierbare APK, Prüfsumme, Zertifikat geprüft | **PARTIAL** | Test-APK mit Debug-Schlüssel, Release-Schlüssel nicht verfügbar |
-| E | Prüfung auf echtem Gerät | **NOT DONE** | kein Gerät und hier kein Emulator; Emulatortest läuft nur in GitHub Actions |
+| E | Prüfung auf echtem Gerät | **NOT DONE** | kein physisches Gerät verfügbar; Emulator Android 8 und 14 in GitHub Actions bestanden |
 
 ## Restplan
 
