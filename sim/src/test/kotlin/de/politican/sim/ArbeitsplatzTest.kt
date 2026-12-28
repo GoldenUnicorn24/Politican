@@ -54,7 +54,8 @@ class ArbeitsplatzTest {
     /** Gleicher Spielstand, einmal mit und einmal ohne Wahlkampf. Derselbe Einsatz gibt jeder Partei denselben Schub. */
     @Test fun `Wahlkampf hebt die eigene Partei und fuer alle Parteien gleich`() {
         val schub = HashMap<String, Double>(); val bund = HashMap<String, Double>()
-        for (partei in listOf("afd", "spd", "lin", "cdu", "gru")) { val n = 6; for (vorsitz in listOf(false, true)) { var mit = 0.0; var ohne = 0.0; var dyn = 0.0
+        for (partei in listOf("afd", "spd", "lin", "cdu", "gru")) { for (vorsitz in listOf(false, true)) { val n = if (vorsitz) 18 else 6; // Bundesweit ist der Schub kleiner, deshalb mehr Läufe gegen das Rauschen einzelner Wahlen.
+             var mit = 0.0; var ohne = 0.0; var dyn = 0.0
             for (seed in 1L..n) { val g = if (vorsitz) Neu.spiel(seed, partei, "erfahren", ort = "NW-köln", ds = 2025, modus = Modus.SANDBOX, startamt = "PARTEIVORSITZ") else Neu.spiel(seed, partei, "erfahren", ort = "NW-köln", ds = 202612); val w = g.s.wahltermine.filter { !it.erledigt && (if (vorsitz) it.art == "BT" else it.ref == "LT-NW") }.minBy { it.tag }
                 assertTrue(g.fuehreAus(Befehl.Kandidiere(w.id)).ok); while (g.s.kampagne == null) { g.s.entscheidungen.clear(); g.vorlauf() }; val roh = Speicher.schreibe(g.s)
                 for (aktiv in listOf(true, false)) { val h = Spiel(Speicher.lies(roh)); if (aktiv) { h.fuehreAus(Befehl.KampagnenBudget(20000.0)); h.fuehreAus(Befehl.KampagnenThemen(listOf(0, 1, 2))) }; while (h.s.tag < w.tag) { h.s.entscheidungen.clear(); if (aktiv) for (a in listOf("debatte", "haustuer", "plakate", "kundgebung")) h.fuehreAus(Befehl.Tun(a)); if (h.s.tag == w.tag - 1) dyn += (if (aktiv) 1 else -1) * h.s.parteien.getValue(partei).let { if (vorsitz) it.dyn else it.dynLand["NW"] ?: 0.0 } / n; h.vorlauf() }; while (h.s.wahlen.none { it.tag == w.tag && it.parlament == w.ref.ifBlank { "BT" } }) { h.s.entscheidungen.clear(); h.vorlauf() }

@@ -46,12 +46,14 @@ class Ki(private val app: Application, private val bereich: CoroutineScope) {
     private var kopierjob: Job? = null; private var testjob: Job? = null
     init { bereich.launch(Dispatchers.IO) { ordner.listFiles()?.filter { it.name.endsWith(".teil") }?.forEach { it.delete() } } }
 
+    /** Nur für Oberflächentests: ersetzt das Modell durch eine Funktion. */
+    internal var ersatz: (suspend (String, String) -> String?)? = null
     fun datei(k: KiSorte) = File(ordner, k.id + ".litertlm")
     fun da(k: KiSorte) = datei(k).length() == k.bytes
     fun sorte(o: Optionen): KiSorte? = (KI_SORTEN.firstOrNull { it.id == o.kiModell && da(it) } ?: KI_SORTEN.firstOrNull { da(it) })
-    fun kann(o: Optionen) = passt() && sorte(o) != null
+    fun kann(o: Optionen) = ersatz != null || passt() && sorte(o) != null
     /** Die Laufzeit gibt es hier nur für 64-Bit-ARM. */
-    fun passt() = "arm64-v8a" in Build.SUPPORTED_64_BIT_ABIS && android.os.Process.is64Bit()
+    fun passt() = ersatz != null || "arm64-v8a" in Build.SUPPORTED_64_BIT_ABIS && android.os.Process.is64Bit()
     fun ram(): Double { val m = ActivityManager.MemoryInfo(); (app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(m); return m.totalMem / 1e9 }
     fun kurztext(o: Optionen) = when { !passt() -> "Auf diesem Gerät nicht verfügbar"; sorte(o) == null -> "Nicht eingerichtet, das Spiel schreibt selbst"; !o.ki -> "Ausgeschaltet"; else -> "An: ${sorte(o)!!.titel}" }
 
@@ -71,9 +73,9 @@ class Ki(private val app: Application, private val bereich: CoroutineScope) {
         for (gpu in folge) { val soll = "${k.id}|$gpu"; if (bereit == soll) return true; val r = sende(KiDienst.LADE, Bundle().apply { putString("pfad", datei(k).path); putBoolean("gpu", gpu) }, 120_000); if (r.isSuccess) { bereit = soll; laeuftMit = r.getOrThrow(); fehler = ""; return true }; fehler = r.exceptionOrNull()?.message?.lineSequence()?.first()?.take(140) ?: "" }
         return false }
     /** Eine Anfrage nach der anderen. Null heißt: Das Spiel bleibt bei seinem eigenen Text. */
-    suspend fun frage(o: Optionen, system: String, text: String, seed: Int, waerme: Double): String? = schloss.withLock { if (!passt() || abstuerze >= 4 || !bereite(o)) null else sende(KiDienst.FRAGE, Bundle().apply { putString("system", system); putString("frage", text); putInt("seed", seed); putDouble("waerme", waerme) }, 45_000).onFailure { fehler = it.message?.take(140) ?: "" }.getOrNull() }
+    suspend fun frage(o: Optionen, system: String, text: String, seed: Int, waerme: Double): String? = ersatz?.let { return it(system, text) } ?: schloss.withLock { if (!passt() || abstuerze >= 4 || !bereite(o)) null else sende(KiDienst.FRAGE, Bundle().apply { putString("system", system); putString("frage", text); putInt("seed", seed); putDouble("waerme", waerme) }, 45_000).onFailure { fehler = it.message?.take(140) ?: "" }.getOrNull() }
     /** Lädt das Modell schon beim Öffnen einer Unterhaltung, damit die erste Antwort nicht warten muss. */
-    fun waermeVor(o: Optionen) { if (o.ki && kann(o) && bereit.isEmpty() && !schloss.isLocked && abstuerze < 4) bereich.launch { schloss.withLock { bereite(o) } } }
+    fun waermeVor(o: Optionen) { if (ersatz == null && o.ki && kann(o) && bereit.isEmpty() && !schloss.isLocked && abstuerze < 4) bereich.launch { schloss.withLock { bereite(o) } } }
     /** Beim Verlassen der App gibt das Modell nach einer Minute seinen Speicher frei. */
     fun pause() { pausiert?.cancel(); if (verbindung != null) pausiert = bereich.launch { delay(60_000); testjob?.cancel(); schloss.withLock { loese() } } }
     fun zurueck() { pausiert?.cancel(); pausiert = null }
