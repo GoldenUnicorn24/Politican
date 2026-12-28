@@ -36,7 +36,7 @@
 | 05 | EU, Diplomatie, Verteidigung auf strategischer Ebene | DONE | aus 1.0 übernommen, `RegelTest`; keine operativen Inhalte |
 | 06 | NPCs mit Kalender, Zielen, Erinnerung und Initiative | DONE | `NPCs erinnern sich …`, `NetzwerkTest` |
 | 06 | Partner und Privatleben nur mit fiktiven Erwachsenen | DONE | `Partnerin oder Partner entscheidet mit`, `Reale Personen … nie Partner` |
-| 06 | Kleines Sprachmodell auf dem Gerät | **NOT DONE** | im Auftrag optional; Regeln aus dem Spielzustand reichen, kein nachgewiesener Mehrwert |
+| 06 | Kleines Sprachmodell auf dem Gerät | **PARTIAL** | seit 1.2.0 freiwillig: Gemma 4 auf dem Gerät, `Regie.kt`, `KiDienst.kt`; auf dem Entwicklungsrechner mit dem echten Modell geprüft, auf keinem Telefon |
 | 06A | Siegmund, Weidel, Chrupalla, Merz, Klingbeil, Söder, Reichinnek, Wagenknecht, Habeck, Lindner geprüft | DONE | `DATA_UPDATE_REPORT.md`, `Amtsinhaber stimmen je Stichtag` |
 | 06A | Vollständiger Abgeordnetenkatalog | DONE | `Bundestag stimmt …`, `Suche findet …` |
 | 06A | 16 Landesregierungen | **PARTIAL** | Regierungschefs an allen Stichtagen, Ministerien nur 28.12.2026 |

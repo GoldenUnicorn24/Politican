@@ -75,10 +75,10 @@ class Modell(app: Application) : AndroidViewModel(app) {
         if (!an) { tu(Befehl.Schreibe(id, text, absicht, ton)); return }
         viewModelScope.launch(Dispatchers.Main.immediate) { try {
             var b = Befehl.Schreibe(id, text, absicht, ton)
-            if (absicht == null) { val a = Kontakte.deute(text); if (Regie.unklar(a, text)) { tippt = Tippt(id, text); val zuvor = g.s.threads[id]?.nachrichten?.lastOrNull { !it.ich && !it.hinweis }?.text ?: ""; ki.frage(optionen, "", Regie.deutfrage(text, zuvor), 1, 0.1)?.let { r -> val d = Regie.deutung(r, text); b = Befehl.Schreibe(id, text, d.art, d.ton, d.feld) } } }
+            if (absicht == null) { val a = Kontakte.deute(text); if (Regie.unklar(a, text)) { tippt = Tippt(id, text); val zuvor = g.s.threads[id]?.nachrichten?.lastOrNull { !it.ich && !it.hinweis }?.text ?: ""; withTimeoutOrNull(12_000) { ki.frage(optionen, "", Regie.deutfrage(text, zuvor), 1, 0.1) }?.let { r -> val d = Regie.deutung(r, text); b = Befehl.Schreibe(id, text, d.art, d.ton, d.feld) } } }
             var au: Regie.Auftrag? = null
             sperre.withLock { val r = g.fuehreAus(b); au = g.s.threads[id]?.auftrag; tippt = au?.let { Tippt(id, nr = it.nr) }; rev++; melde(r.text, r.ok) }
-            au?.let { a -> for (versuch in 0..1) { val roh = ki.frage(optionen, a.system, a.frage, a.nr * 31 + versuch * 977, 0.6) ?: break; val u = Regie.pruefe(roh, a); if (u.ok) { sperre.withLock { if (spiel === g) { g.fuehreAus(Befehl.Formuliere(id, a.nr, u.text, u.rueckfrage)); rev++ } }; break } } }
+            au?.let { a -> withTimeoutOrNull(30_000) { for (versuch in 0..1) { val roh = ki.frage(optionen, a.system, a.frage, a.nr * 31 + versuch * 977, 0.6) ?: break; val u = Regie.pruefe(roh, a); if (u.ok) { sperre.withLock { if (spiel === g) { g.fuehreAus(Befehl.Formuliere(id, a.nr, u.text, u.rueckfrage)); rev++ } }; break } } } }
         } finally { tippt = null; rev++; speichern() } }
     }
     fun weiter(tage: Int, bisTermin: Boolean = false) {

@@ -102,6 +102,11 @@ Maschinenlesbar: [`app/src/main/assets/assets_manifest.json`](app/src/main/asset
 
 Bezogen über Fontsource 5.3.1.
 
+## Software und Sprachmodell
+
+- LiteRT-LM 0.16.1, Google, Apache-Lizenz 2.0. In der APK enthalten (nur `arm64-v8a`).
+- Gemma 4 E4B und E2B, Google DeepMind, LiteRT-Fassung der LiteRT Community, Apache-Lizenz 2.0. **Nicht** in der APK und nicht im Repository. Bezug: [E4B](https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm), [E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm), Stände und Prüfsummen in `Ki.kt`.
+
 ## Eigene Arbeiten
 
 App-Symbol und Wortbildmarke, gezeichnete Porträts fiktiver Personen, Parteizeichen im Editor und die kurzen Bestätigungstöne entstehen im Quelltext dieses Projekts. Es gibt keine Musik.

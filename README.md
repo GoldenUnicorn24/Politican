@@ -17,8 +17,9 @@ Politische Lebenssimulation für Android. Du spielst eine Person, keinen Staat: 
 - **Wahlen:** Bundestag mit 299 Wahlkreisen und Zweitstimmendeckung, 16 Länder, Europa, Kommunen, Bürgermeisteramt mit Stichwahl, Bundesversammlung.
 - **Staat:** Gesetzgebung mit Bundesrat und Vermittlung, 99 Maßnahmen, Haushalt mit Schuldenregel, Koalitionsverhandlungen, Vertrauensfrage, Misstrauensvotum.
 - **Welt:** Wirtschaftsmodell, 201 weitere Staaten und Gebiete, EU-Vorhaben, NATO, Bundeswehr auf strategischer Ebene.
-- **Privat:** Partnereditor, Beziehung, Kinder, Wohnen, Finanzen, Gesundheit, Tagebuch.
-- **Inhalte:** 158 Ereignisvorlagen, lokaler Chat mit Stichwortauswertung, Nachrichten aus dem Spielzustand.
+- **Privat:** Partnereditor, Kinder, Wohnen, Finanzen, Gesundheit, Tagebuch. Erfundene Freunde, Familie und Partner haben Charakter, eigene Sorgen, Geheimnisse, Streit und ein Gedächtnis; über 20 gemeinsame Unternehmungen und Gesten.
+- **Inhalte:** 158 Ereignisvorlagen, Gespräche mit Rückfragen und Erinnerung, Nachrichten aus dem Spielzustand.
+- **Sprachmodell (freiwillig):** Gemma 4 formuliert auf 64-Bit-ARM-Geräten die Antworten erfundener Figuren, vollständig auf dem Gerät. Einmal von Hand laden, siehe „Einstellungen › Gespräche“. Ohne Modell schreibt das Spiel selbst.
 
 ## Installieren
 
@@ -51,6 +52,6 @@ In GitHub Actions kommen dieselben Werte aus den Secrets `POLITICAN_KEYSTORE_BAS
 
 ## Weiterlesen
 
-[Architektur](ARCHITECTURE.md) · [Formeln](FORMULAS.md) · [Abnahmematrix](REQUIREMENTS.md) · [Testbericht](TEST_REPORT.md) · [Datenquellen](DATA_SOURCES.md) · [Datenupdate](DATA_UPDATE_REPORT.md) · [Plan und Fehlermatrix](docs/PLAN_1.1.0.md) · [Bildnachweise](ASSET_CREDITS.md) · [Inhalte erweitern](docs/INHALTE.md) · [Versionshinweise](RELEASE_NOTES_V1.1.1.md), [1.1.0](RELEASE_NOTES_V1.1.0.md)
+[Architektur](ARCHITECTURE.md) · [Formeln](FORMULAS.md) · [Abnahmematrix](REQUIREMENTS.md) · [Testbericht](TEST_REPORT.md) · [Datenquellen](DATA_SOURCES.md) · [Datenupdate](DATA_UPDATE_REPORT.md) · [Plan und Fehlermatrix](docs/PLAN_1.1.0.md) · [Bildnachweise](ASSET_CREDITS.md) · [Inhalte erweitern](docs/INHALTE.md) · [Versionshinweise](RELEASE_NOTES_V1.2.0.md), [1.1.1](RELEASE_NOTES_V1.1.1.md), [1.1.0](RELEASE_NOTES_V1.1.0.md)
 
 Für den Quelltext ist keine Lizenz festgelegt; das entscheidet die Inhaberin oder der Inhaber des Repositorys. Für Bilder, Daten, Schriften und Symbole gelten die genannten Lizenzen.

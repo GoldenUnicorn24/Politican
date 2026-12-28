@@ -53,6 +53,8 @@ object Bindung {
         val neu = (listOf("mag ${w.hobbys[0]}", w.zuege[0], "mag ${w.hobbys.last()}", w.zuege.last())).distinct().firstOrNull { it !in b.wissen } ?: return ""
         b.wissen += neu; return if (neu.startsWith("mag ")) " Du erfährst: ${Netzwerk.wer(p)} $neu." else " Du merkst: ${Netzwerk.wer(p)} ist $neu."
     }
+    /** Nur was die Spielfigur schon weiß, darf die Oberfläche als passend anzeigen. */
+    fun passtBekannt(s: Spielstand, p: Person, art: String): Boolean = !p.real && PASST[art]?.any { h -> "mag $h" in bekanntes(s, p) } == true
     private val PASST = mapOf("sport" to setOf("Laufen", "Radfahren", "Fußball", "Segeln", "Wandern"), "kino" to setOf("Musik", "Theater", "Lesen", "Fotografie"), "spaziergang" to setOf("Wandern", "Fotografie", "Garten", "Laufen"), "tagesausflug" to setOf("Wandern", "Fotografie", "Reisen", "Segeln", "Radfahren"), "wochenende" to setOf("Reisen", "Wandern", "Segeln", "Fotografie"), "kochen" to setOf("Kochen", "Garten"), "essen" to setOf("Kochen", "Reisen"), "spieleabend" to setOf("Schach", "Handwerken", "Lesen"))
     fun passt(s: Spielstand, p: Person, art: String): Boolean = !p.real && PASST[art]?.any { it in wesen(s, p).hobbys } == true
     /** Beschreibt eine gemeinsame Unternehmung als kleine Szene, immer anders als beim letzten Mal. */
@@ -98,7 +100,7 @@ object Bindung {
     fun streite(s: Spielstand, p: Person, grund: String, schwere: Int) {
         val b = p.beziehung ?: return; if (p.real || p.kreis in setOf(Kreis.MEDIEN, Kreis.STAB)) return; val x = b.streit
         if (x == null) { b.streit = Streit(grund, s.tag, schwere.coerceIn(10, 80)); b.verlauf.add(0, Erinnerung(s.tag, "Streit: „$grund“", -5)); s.chronik.add(0, Chronik(s.tag, "Privat", "Streit mit ${p.name}", "„$grund“, sagt ${p.vor}.", privat = true)) } else x.schwere = (x.schwere + schwere / 2).coerceAtMost(90)
-        partner(s, p)?.let { it.zufrieden = (it.zufrieden - schwere / 5).coerceAtLeast(0) }
+        partner(s, p)?.let { it.zufrieden = (it.zufrieden - schwere / 5).coerceAtLeast(0) }; s.threads[p.id]?.let { it.frage = ""; it.optionen = Kontakte.standardoptionen(s, p) }
     }
     /** Aussicht auf Versöhnung 0..100: Vertrauen, Einfühlung und etwas Abstand helfen, Schwere und Druck schaden. */
     fun aussicht(s: Spielstand, p: Person, persoenlich: Boolean): Int { val b = p.beziehung!!; val x = b.streit ?: return 100; val w = wesen(s, p).zuege; val tage = s.tag - x.seit
@@ -108,7 +110,7 @@ object Bindung {
         val b = p.beziehung!!; val x = b.streit ?: return true; val ja = w.zahl() * 100 < aussicht(s, p, persoenlich) - malus; x.versuche++; x.letzter = s.tag
         if (!ja) { x.schwere = (x.schwere - if (persoenlich) 14 else 8).coerceAtLeast(5); return false }
         b.streit = null; b.distanz = false; b.rivalitaet = (b.rivalitaet - 15).coerceAtLeast(0); b.plus(5, 7, 3); b.verlauf.add(0, Erinnerung(s.tag, "Ihr habt euch versöhnt", 6)); p.merke(s.tag, "Aussprache nach dem Streit", 9)
-        partner(s, p)?.let { it.zufrieden = (it.zufrieden + 12).coerceAtMost(100); it.naehe = (it.naehe + 4).coerceAtMost(100); it.eifersucht = 0; it.grenze = (it.grenze - 1).coerceAtLeast(0) }; return true
+        partner(s, p)?.let { it.zufrieden = (it.zufrieden + 12).coerceAtMost(100); it.naehe = (it.naehe + 4).coerceAtMost(100); it.eifersucht = 0; it.grenze = (it.grenze - 1).coerceAtLeast(0) }; s.threads[p.id]?.let { it.optionen = Kontakte.standardoptionen(s, p) }; return true
     }
     /** Termin versäumt: einmal ist ärgerlich, mehrmals wird es ein Streit. */
     fun versetzt(s: Spielstand, p: Person) { if (!nah(s, p)) return; val m = "versetzt:${p.id}"; val n = if (s.tag - (s.story.marken["$m:tag"] ?: -999) < 120) (s.story.marken[m] ?: 0) + 1 else 1; s.story.marken[m] = n; s.story.marken["$m:tag"] = s.tag; if (n >= 2) { streite(s, p, "Du hast mich mehrmals versetzt", 22 + n * 5); s.story.marken[m] = 0 } else if (p.beziehung!!.streit == null && ruhig(s, p)) schreib(s, p, "ruf_versetzt") }

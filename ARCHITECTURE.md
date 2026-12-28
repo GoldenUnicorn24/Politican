@@ -25,7 +25,10 @@ Zwei Module genügen: Die Grenze, auf die es ankommt, liegt zwischen Regeln und 
 | `Netzwerk.kt` | Zugang, Verfügbarkeit, Begegnungen, Beziehungsstufen, Suche |
 | `Arbeitsplatz.kt` | Aufgaben, Delegation, Ausschuss, Änderungs- und Parteitagsanträge, Landeshaushalt, Bilanzen |
 | `Tagesplan.kt` | Die eine Hauptsache für heute |
-| `Leben.kt`, `Kontakte.kt` | Privatleben, Finanzen, Chat |
+| `Leben.kt`, `Kontakte.kt` | Privatleben, Finanzen, Wirkung von Nachrichten |
+| `Bindung.kt` | Erfundene Figuren: Wesen, Lebensfäden, Vertrauliches, Streit, Eifersucht, Freundeskreis |
+| `Gespraech.kt` | Freitext verstehen, Rückfragen behalten, Antworten zusammensetzen |
+| `Regie.kt` | Vorgabe an das Sprachmodell und Prüfung seiner Antwort |
 | `Story.kt`, `Medien.kt`, `Aktionen.kt` | Ereignisse, Nachrichten, Tätigkeiten |
 | `Speicher.kt` | Spielstandformat, Prüfsumme, Migration, Vorlagen |
 
@@ -68,6 +71,24 @@ Wichtige Entscheidungen blockieren den Takt (`Spiel.blockiert`). Unwichtige fall
 Schema 2 leitet beim Laden älterer Stände die Beziehungsstufen aus den vorhandenen Werten ab (`Netzwerk.ableiten`). Die Originaldatei bleibt vorher als `stand.original` erhalten und lässt sich unter „Spielstände“ exportieren.
 
 Beim Laden wird die Prüfsumme geprüft; ist die aktuelle Fassung beschädigt, wird die vorherige geladen und das gemeldet. Importierte Dateien sind in der Größe begrenzt und werden nur als Daten gelesen.
+
+## Gespräche und Sprachmodell
+
+```
+Nachricht → Gespraech.deute → Kontakte.antworte (Wirkung, Zusage, Text) → Regie.antwort (Vorgabe)
+          → KiDienst (eigener Prozess) → Regie.pruefe → Befehl.Formuliere, sonst bleibt der Text des Spiels
+```
+
+- Das Spiel ist nach `antworte` fertig. Das Modell ändert höchstens den Wortlaut einer schon gespeicherten Antwort, nie Werte, Termine oder Zufall.
+- Enthält die Antwort eine Entscheidung (Zusage, Absage, Wochentag, Hilfe), bleibt dieser Satz wörtlich stehen. Das Modell darf nur eine Reaktion davor schreiben.
+- `Regie.pruefe` verwirft Antworten mit fremden Namen, realen Personen, Parteien, erfundenen Zahlen, Uhrzeiten oder Tagen, eigenen Verabredungen, falscher Anrede, Fremdsprache, Wiederholung, Floskeln und Selbstbezug. Zwei Versuche, danach gilt der Text des Spiels.
+- Reale Personen, Streit, Beleidigungen, große Beziehungsschritte und Hinweise auf eine Notlage gehen nie an das Modell.
+- `KiDienst` läuft im Prozess `:ki`. Stürzt er ab oder fehlt Speicher, läuft das Spiel weiter. Eine Minute nach Verlassen der App endet er.
+- Die App hat weiterhin keine Internetberechtigung. Der Browser lädt die Datei, die App übernimmt sie nach Prüfung von Größe und SHA-256 (`KI_SORTEN` in `Ki.kt`).
+- LiteRT-LM bleibt auf 0.16.1. Neuere Fassungen brauchen Kotlin 2.4 oder Java 25; die Modellstände sind passend dazu festgelegt.
+- `kiprobe/` ist ein Prüfstand für den Entwicklungsrechner und nur mit `-Pkiprobe` Teil des Baus.
+
+`Bindung` nutzt einen eigenen, aus Spielstand und Tag abgeleiteten Zufall (`Wurf`). Privates verbraucht daher keinen Zufall der politischen Welt.
 
 ## Oberfläche
 

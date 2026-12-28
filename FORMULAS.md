@@ -125,6 +125,19 @@ Zulässige Nettokreditaufnahme: `BIP · (0,35 % + 0,22 % · negative Lücke)`, m
 - Stress nähert sich täglich um 7 % einem Zielwert aus Amt, Arbeit, Geldsorgen und Beziehung.
 - Netto: vereinfachter gestaffelter Abzug, keine Steuerberechnung. Partei-, Wahlkampf- und Staatsgeld sind getrennte Konten.
 - Beziehungsschritte brauchen Nähe und die Zustimmung der anderen Person.
+- Nähe wächst auch durch Zuneigung: Ziel `(Sympathie + Vertrauen)/2 − 22`, höchstens 62, solange der letzte Kontakt keine 14 Tage her ist. Ab 20 „Näher kennengelernt“, ab 45 „Gut befreundet“.
+
+## Beziehungen zu erfundenen Figuren (`Bindung.kt`)
+
+| Größe | Regel |
+|---|---|
+| Stufen im Privaten | Begegnungen `2 + 2·Stufe`, Sympathie `44 + 6·Stufe`, Vertrauen `38 + 7·Stufe` |
+| Enge Freundschaft | Freundschaft, Vertrauen 80, Sympathie 76, 16 Begegnungen, davon 8 persönlich |
+| Lebensfaden | 26 bis 58 Tage, Aussicht `0,46 + 0,17 · Hilfe`, höchstens 0,94; höchstens drei gleichzeitig |
+| Versöhnung | `52 + 22 (persönlich) + Vertrauen/4 + Empathie/5 + 8 (2 bis 40 Tage Abstand) ± Charakter − Schwere − 25 (unter 3 Tagen erneut)`, 4 bis 96 % |
+| Geheimnis verraten | 65 % Entdeckung: Vertrauen −20, Streit mit Schwere 48 |
+| Eifersucht | je Treffen mit anderen +2, nach 7 Tagen ohne gemeinsame Zeit +8, nach 14 Tagen +14; Gespräch ab 42 |
+| Eigenes Gesetz | Übereinstimmung über 34: Respekt +5; unter −34: Vertrauen −3; unter −58 bei direkten, skeptischen oder ehrgeizigen Figuren Streit |
 
 ## Bundeswehr und Außenpolitik
 

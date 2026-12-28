@@ -19,7 +19,11 @@ Die erste Zeile der Datei nennt die Spalten. Kosten in Mrd. EUR je Jahr bei Umfa
 
 ## Gespräche (`chat.txt`)
 
-`absicht|kreis|ton|Beziehung von-bis|Text|Text…`. Absichten erkennt `Kontakte.deute`.
+`absicht|kreis|ton|Beziehung von-bis|Text|Text…`. Absichten erkennt `Gespraech.deute`. In der dritten Spalte steht `*` oder ein Charakterzug, dessen Träger den Text bevorzugen. Endet ein Text mit `#tag`, `#treffen`, `#hilfe`, `#meinung`, `#vorliebe`, `#erzaehl`, `#ablenkung`, `#rat`, `#zeit` oder `#infostand`, wartet die Figur auf eine Antwort; `frage:tag+`, `frage:tag-` und `frage:tag*` enthalten, was sie dann sagt. `folge:absicht` hängt eine Rückfrage an.
+
+## Beziehungen (`faeden.txt`, `momente.txt`, `szenen.txt`)
+
+Lebensfäden, kleine Entscheidungen beim Treffen und Beschreibungen gemeinsamer Unternehmungen. Die erste Zeile nennt die Spalten, `BindungTest` prüft die Vollständigkeit.
 
 ## Neue Ausgangslage
 

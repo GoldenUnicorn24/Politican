@@ -82,3 +82,29 @@ class BindungTest {
             assertEquals(emptyList<String>(), Pruefung.maengel(s)); assertTrue("Fäden $faeden", faeden > 300); assertTrue("Streit $streit", streit <= 3); assertTrue(s.termine.size < 80 + l0); assertTrue("Marken ${s.story.marken.size}", s.story.marken.size < 900); println("BINDUNG seed $seed: Kreis ${Bindung.kreis(s).size}, Fadentage $faeden, Streit max $streit, Größe ${Speicher.schreibe(s).size / 1024} KB") }
     }
 }
+
+/** Vorgabe und Prüfung für das Sprachmodell. Das Modell selbst läuft hier nicht; geprüft wird, dass nichts Falsches durchkommt. */
+class RegieTest {
+    private fun auftrag(text: String, partner: Boolean = false, vor: (Spielstand, Person) -> Unit = { _, _ -> }): Triple<Spiel, Person, Regie.Auftrag?> { val g = Neu.spiel(31, partner = if (partner) Neu.partner() else null); val s = g.s; val p = if (partner) s.personen.getValue(s.ich.partnerschaft!!.person) else s.personen.values.first { it.kreis == Kreis.PRIVAT && it.beziehung != null }; s.termine.clear(); s.threads[p.id]?.frage = ""; vor(s, p); g.fuehreAus(Befehl.Schreibe(p.id, text)); return Triple(g, p, s.threads.getValue(p.id).auftrag) }
+
+    @Test fun `Freie Antworten werden geprueft`() {
+        val a = auftrag("Ich weiß nicht, ob ich das alles noch will mit der Politik.").third!!; assertEquals("", a.fest); fun ok(t: String) = Regie.pruefe(t, a)
+        assertTrue(ok("Das ist eine große Entscheidung. Lass dir ruhig Zeit damit.").ok); assertEquals("Lass dir ruhig Zeit damit.", ok("Hey Mara, lass dir ruhig Zeit damit 😊").text); assertEquals("erzaehl", ok("Das kommt überraschend. Was ist denn passiert?").rueckfrage)
+        for ((t, g) in listOf("I think you should take a break and relax with your friends." to "Englisch", "Als Sprachmodell kann ich dir dabei nicht helfen." to "Selbstbezug", "Olaf Scholz hätte das auch so gemacht, da bin ich sicher." to "reale Person", "Die CDU ist daran schuld, das weißt du doch." to "Partei", "Ich habe das schon 37 Mal erlebt, das geht vorbei." to "Zahl", "Dann reden wir am Donnerstag in Ruhe darüber." to "Tag", "Wollen wir uns morgen treffen?" to "Verabredung", "Als Bürgermeister hast du doch schon alles erreicht." to "Amt",
+            "Ach mein Schatz, das wird schon wieder werden." to "Kosewort", "Bitte melden Sie sich, wenn Sie Zeit haben." to "Sie", "[Name], das wird schon wieder." to "Platzhalter", "Das ist doch alles" + " und dann noch viel mehr".repeat(25) to "Länge", "" to "leer")) assertFalse("$g: $t", ok(t).ok)
+    }
+    @Test fun `Entscheidungen des Spiels bleiben woertlich stehen`() {
+        val (g, p, a) = auftrag("Der Tag war furchtbar lang, und alle haben auf mich eingeredet. Hast du morgen Zeit für mich?"); a!!; assertTrue(a.fest.isNotBlank()); val u = Regie.pruefe("Das klingt nach einem langen Tag.", a); assertTrue(u.grund, u.ok); assertTrue(u.text.endsWith(a.fest)); assertEquals("Das klingt nach einem langen Tag. ${a.fest}", u.text)
+        assertFalse(Regie.pruefe("Leider habe ich keine Zeit.", a).ok); assertFalse(Regie.pruefe("Abgemacht, ich komme!", a).ok); assertFalse(Regie.pruefe("Hast du Hunger?", a).ok)
+        val vorher = Inhalt.json.encodeToString(Spielstand.serializer(), g.s); val b = Speicher.lies(Speicher.schreibe(g.s)); assertTrue(g.fuehreAus(Befehl.Formuliere(p.id, a.nr, u.text, u.rueckfrage)).ok); assertNotEquals(vorher, Inhalt.json.encodeToString(Spielstand.serializer(), g.s))
+        // Nur der Wortlaut ändert sich, Werte, Termine und Zufall nicht.
+        assertEquals(b.rng, g.s.rng); assertEquals(b.termine.map { it.titel to it.tag }, g.s.termine.map { it.titel to it.tag }); assertEquals(b.personen.getValue(p.id).beziehung!!.vertrauen, p.beziehung!!.vertrauen)
+    }
+    @Test fun `Heikle Lagen gehen nie an das Modell`() {
+        for (x in listOf("Ich will nicht mehr leben", "Willst du mich heiraten?", "Du bist ein Idiot!", "Bist du eine KI?", "Was hältst du von Friedrich Merz?", "Wen würdest du wählen, AfD oder CDU?", "Hallo!", "Bist du sauer auf mich?")) assertNull(x, auftrag(x, partner = true).third)
+        assertNull(auftrag("Ich habe heute zum ersten Mal vor hundert Leuten geredet.") { s, p -> Bindung.streite(s, p, "Du hast mich mehrmals versetzt", 40) }.third)
+        val d = Regie.deutung("treffen", "Ich will nicht mehr leben"); assertEquals("notfall", d.art); assertEquals("offen", Regie.deutung("angriff", "Naja, so lala").art); assertEquals("treffen", Regie.deutung("treffen.", "Wann hast du mal wieder Luft für mich?").art)
+    }
+    @Test fun `Im Chat wird niemand aus Versehen verheiratet`() { val (g, _, _) = auftrag("Willst du mich heiraten?", partner = true); assertEquals("beziehung", g.s.ich.partnerschaft!!.stufe) }
+    @Test fun `Selbsttest baut eigene Welt`() { val l = Regie.proben(); assertTrue("${l.size}", l.size >= 8); assertTrue(l.all { it.system.isNotBlank() && it.frage.contains("Nachricht:") && it.system.length + it.frage.length < 5200 }) }
+}

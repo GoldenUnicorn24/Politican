@@ -90,7 +90,7 @@ beruf|PARTNER|*|0-100|Heute war es zäh, aber ich habe etwas geschafft, auf das 
 beruf|STAB|*|0-100|Wir kommen gut durch. Eine zweite Person für die Post wäre ein Traum.
 faden|*|*|0-100|{faden_lage}
 faden_leer|*|*|0-100|Bei mir ist es gerade ruhig. Ungewohnt, aber schön.|Nichts Neues, und das meine ich im besten Sinn.
-hilfe+|*|*|0-100|Das würde mir wirklich helfen. Danke!|Meinst du das ernst? Dann sehr gern.|Du bist ein Schatz. Ich melde mich mit der Uhrzeit.
+hilfe+|*|*|0-100|Das würde mir wirklich helfen. {tag} passt mir gut, danke!|Meinst du das ernst? Dann {tag}, sehr gern.|Du rettest mich. Sagen wir {tag}?
 hilfe-nichts|*|*|0-100|Lieb von dir. Gerade komme ich gut zurecht.|Im Moment nicht, aber ich merke es mir.
 hilfe-schon|*|*|0-100|Du hast schon so viel geholfen. Jetzt muss ich da selbst durch.
 erinnerung|*|*|0-100|{erinnerung}

@@ -65,12 +65,15 @@ class Ki(private val app: Application, private val bereich: CoroutineScope) {
     private val antwort = Messenger(Handler(Looper.getMainLooper()) { m -> wartend.remove(m.arg1)?.complete(if (m.what == KiDienst.OK) Result.success(m.data.getString("text") ?: "") else Result.failure(IllegalStateException(m.data.getString("text") ?: ""))); true })
     private suspend fun sende(was: Int, d: Bundle, frist: Long): Result<String> { val p = try { verbinde() } catch (e: CancellationException) { if (e is TimeoutCancellationException) { loese(); return Result.failure(e) }; throw e } catch (e: Exception) { return Result.failure(e) }; val nr = nummer.incrementAndGet(); val c = CompletableDeferred<Result<String>>(); wartend[nr] = c
         try { p.send(Message.obtain(null, was, nr, 0).apply { data = d; replyTo = antwort }) } catch (e: android.os.RemoteException) { wartend.remove(nr); return Result.failure(e) }
-        return withTimeoutOrNull(frist) { c.await() } ?: run { wartend.remove(nr); runCatching { p.send(Message.obtain(null, KiDienst.ABBRUCH)) }; Result.failure(IllegalStateException("Zeit überschritten")) } }
+        val e = try { withTimeoutOrNull(frist) { c.await() } } catch (x: CancellationException) { wartend.remove(nr); if (was == KiDienst.FRAGE) runCatching { p.send(Message.obtain(null, KiDienst.ABBRUCH)) }; throw x }
+        return e ?: run { wartend.remove(nr); runCatching { p.send(Message.obtain(null, KiDienst.ABBRUCH)) }; Result.failure(IllegalStateException("Zeit überschritten")) } }
     private suspend fun bereite(o: Optionen): Boolean { val k = sorte(o) ?: return false; val folge = if (o.kiGpu && abstuerze < 2) listOf(true, false) else listOf(false)
         for (gpu in folge) { val soll = "${k.id}|$gpu"; if (bereit == soll) return true; val r = sende(KiDienst.LADE, Bundle().apply { putString("pfad", datei(k).path); putBoolean("gpu", gpu) }, 120_000); if (r.isSuccess) { bereit = soll; laeuftMit = r.getOrThrow(); fehler = ""; return true }; fehler = r.exceptionOrNull()?.message?.lineSequence()?.first()?.take(140) ?: "" }
         return false }
     /** Eine Anfrage nach der anderen. Null heißt: Das Spiel bleibt bei seinem eigenen Text. */
     suspend fun frage(o: Optionen, system: String, text: String, seed: Int, waerme: Double): String? = schloss.withLock { if (!passt() || abstuerze >= 4 || !bereite(o)) null else sende(KiDienst.FRAGE, Bundle().apply { putString("system", system); putString("frage", text); putInt("seed", seed); putDouble("waerme", waerme) }, 45_000).onFailure { fehler = it.message?.take(140) ?: "" }.getOrNull() }
+    /** Lädt das Modell schon beim Öffnen einer Unterhaltung, damit die erste Antwort nicht warten muss. */
+    fun waermeVor(o: Optionen) { if (o.ki && kann(o) && bereit.isEmpty() && !schloss.isLocked && abstuerze < 4) bereich.launch { schloss.withLock { bereite(o) } } }
     /** Beim Verlassen der App gibt das Modell nach einer Minute seinen Speicher frei. */
     fun pause() { pausiert?.cancel(); if (verbindung != null) pausiert = bereich.launch { delay(60_000); testjob?.cancel(); schloss.withLock { loese() } } }
     fun zurueck() { pausiert?.cancel(); pausiert = null }
