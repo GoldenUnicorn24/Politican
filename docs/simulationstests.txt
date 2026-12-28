@@ -31,7 +31,7 @@ DatenTest > Gespraeche und Glossar PASSED
 DatenTest > Massnahmen sind vollstaendig und eindeutig PASSED
 DatenTest > laendernamenGehoerenZumMutterland PASSED
 DatenTest > feiertage PASSED
-    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.31 größter Spielstand=304 KB
+    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.3 größter Spielstand=304 KB
     LANGLAUF Inflation min=0.39 max=3.7 Mittel=1.72 | Schuldenquote Ende min=43.9 max=84.9 Mittel=55.3 | vorgezogene Wahlen=134
     LANGLAUF stärkste Partei am Ende: {cdu=66, spd=6, p_bnw=7, gru=8, afd=13}
     LANGLAUF erreichte Ämter: [Landesvorsitzende=80, Kreisvorsitzende=80, Mitglied im Landesvorstand=80, Mitglied im Bundesvorstand=80, Mitglied im Ortsvorstand=80, Bundesvorsitzende=77, Mitglied des Bundestages=68, Bundesministerin=39, Sprecherin=31, Mitglied des Landtags=30, Bundeskanzlerin=28, Ausschussvorsitz=28, Fraktionsvorstand=27, Kommunales Mandat=27, Landesministerin=23, Mitglied im Ausschuss Umwelt=19]

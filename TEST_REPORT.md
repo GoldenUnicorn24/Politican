@@ -1,91 +1,98 @@
-# Testbericht 1.0.0
+# Testbericht 1.1.0
 
-Stand 22. Dezember 2026. Umgebung: Linux, 2 Kerne ohne Virtualisierung, OpenJDK 21, Gradle 8.14.3, Android SDK 36.
+28. Dezember 2026. Umgebung: Linux, 2 Kerne, 8 GB, keine Virtualisierung, OpenJDK 21, Gradle 8.14.3, Android SDK 36. Alle Zahlen stammen aus den Läufen unmittelbar vor der Auslieferung.
 
-## Abnahmebau
+## Ergebnis
 
-```
-./gradlew clean test lint assembleRelease
-BUILD SUCCESSFUL in 6m 12s
-106 actionable tasks: 62 executed, 42 from cache, 2 up-to-date
-```
+| Befehl | Ergebnis |
+|---|---|
+| `./gradlew :sim:test --rerun-tasks` | bestanden, 85 Tests, 5 min 28 s |
+| `./gradlew :app:testDebugUnitTest --rerun-tasks` | bestanden, 28 Tests, 127 Bildschirmbilder |
+| `./gradlew :app:lintRelease` | 0 Fehler, 16 Warnungen |
+| `./gradlew :app:assembleRelease` | erfolgreich |
+| `python3 -I tools/manifest.py . --pruefen` | keine Mängel |
 
-Auszug: [`docs/abnahmebau.txt`](docs/abnahmebau.txt). `:sim:test` kam dabei aus dem Gradle-Zwischenspeicher, weil sich der Quelltext der Simulation seit dem vollständigen Lauf davor nicht geändert hatte (`BUILD SUCCESSFUL in 4m 44s`, [`docs/simulationstests.txt`](docs/simulationstests.txt)). Der erste Lauf in GitHub Actions hat den Test selbst ausgeführt.
+Der `BenchTest` läuft nur auf Anforderung und ist im normalen Lauf übersprungen. Kein Test wurde abgeschaltet. Protokolle: [`docs/simulationstests.txt`](docs/simulationstests.txt), [`docs/abnahmebau.txt`](docs/abnahmebau.txt).
 
-| Testklasse | Tests | Fehler | Prüft |
-|---|---|---|---|
-| `RegelTest` | 36 | 0 | Rechte, Parteien, Wahlen, Koalition, Gesetze, Haushalt, Privatleben, Determinismus, Spielstandformat |
-| `DatenTest` | 11 | 0 | Kennungen, Stichtage, Karten, Bilder, Ereignisse, Maßnahmen |
-| `LanglaufTest` | 1 | 0 | 100 Seeds über mehrere Jahrzehnte |
-| `AblageTest` | 7 | 0 | mehrere Stände, Beschädigung, Abbruch beim Schreiben, Kopie |
-| `BedienungTest` | 9 | 0 | Neues Spiel, Parteigründung, Chat, Zeitsprung, alle Seiten, Export, Import, Foto, Berechtigungen |
-| `BilderTest` | 7 | 0 | Bildschirme in 360, 393, 412 und 480 dp, hell und dunkel, bis 130 % Schrift |
-
-Die 23 App-Tests liefen für die Debug- und die Release-Variante. Übersprungen wurde keiner. Lint: 0 Fehler, 16 Warnungen (vor allem Parameterreihenfolge und die feste Hochformatausrichtung).
+| Testklasse | Tests | Prüft |
+|---|---|---|
+| `RegelTest` | 37 | Rechte, Parteien, Wahlen, Koalition, Gesetze, Haushalt, Privatleben, Determinismus, Migration |
+| `SzenarioTest` | 12 | Stichtage, amtliche Sitze, Wahlrecht, Umfragen, alte Spielstände, keine Zeitdrift |
+| `DatenTest` | 11 | Kennungen, Karten, Bilder, Ereignisse, Maßnahmen |
+| `ArbeitsplatzTest` | 8 | Aufgaben, Delegation, Ausschuss, Anträge, Landeshaushalt, Bezirke |
+| `NetzwerkTest` | 8 | Freundschaft in allen Lagern, gleiche Regeln, keine wörtliche Rede realer Personen |
+| `BeobachtungTest` | 5 | 30 Jahre, eigene Partei, Kanzleramt bis Machtverlust, Neumitglied, Gleichstand |
+| `NachtragTest`, `ZufallsprofilTest`, `LanglaufTest` | 4 | Nachtragshaushalt, Profile, 100 Seeds |
+| `BedienungTest` | 12 | Neues Spiel, Ausgangslage, Hauptsache, Kontakt über die Suche, Export, Import, alle Seiten |
+| `AblageTest` | 8 | Beschädigung, abgebrochenes Schreiben, Kopie, Original vor der Umstellung |
+| `BilderTest` | 8 | 360, 393, 412, 480 dp, hell und dunkel, bis 130 % Schrift |
 
 ## Langlauf
 
-```
-LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.36 größter Spielstand=272 KB
-LANGLAUF Inflation min=0.26 max=3.7 Mittel=1.73 | Schuldenquote Ende min=41.1 max=58.3 Mittel=48.4 | vorgezogene Wahlen=87
-LANGLAUF stärkste Partei am Ende: {cdu=48, spd=42, p_bnw=2, gru=4, afd=4}
-```
+100 Seeds, je 20 oder 30 Jahre, 767.020 Tage, vier Ausgangslagen und eine fiktive Welt, nur reguläre Befehle.
 
-Der Testspieler nutzt nur reguläre Befehle. Er erreichte in 73 Läufen den Bundestag und in 24 das Kanzleramt. Werte außerhalb festgelegter Grenzen, Sackgassen, NaN oder unendliche Zahlen lassen den Test scheitern.
-
-## Bildschirmprüfung
-
-Aufnahmen der gerenderten Oberfläche wurden angesehen und Mängel behoben, darunter:
-
-- Frankreich, Australien und Brasilien trugen den Namen eines Außengebiets und ihr Umriss fehlte auf der Weltkarte
-- abgeschnittene Zahlen und Kopfzeile bei großer Schrift auf 360 dp
-- verdeckte Energieanzeige bei großer Schrift
-- unpassendes Kabinett beim Sandbox-Start im Kanzleramt
-- Lieferverzug in Tagen, beschriftet als Monate
-
-## Release-APK auf Emulator
-
-Android 11 (API 30), x86_64, Softwareemulation, Flugmodus vor dem ersten Start eingeschaltet. Bedient über Tippen und Texteingabe per `adb`.
-
-| Schritt | Ergebnis |
+| Größe | Ergebnis |
 |---|---|
-| Installation und erster Start im Flugmodus | erfolgreich |
-| Neues Spiel mit Partei und Partner anlegen, dabei zurück und wieder vor | Eingaben erhalten |
-| Tätigkeit, Tag beenden, alle fünf Hauptbereiche, Woche vorspulen | erfolgreich |
-| App beenden erzwingen, neu starten, fortsetzen | gleicher Spieltag |
-| Finale APK über die vorige Version installiert | Spielstand erhalten, danach weitergespielt |
-| Export ohne Dateiauswahl im System | Vorversion stürzte ab, finale APK läuft weiter |
+| Unmögliche Werte, Sackgassen, Abstürze | 0 |
+| Rechenzeit je Tag | 0,3 ms |
+| Größter Spielstand | 304 KB |
+| Inflation | 0,4 bis 3,7 %, Mittel 1,7 |
+| Arbeitslosigkeit | 4,2 bis 7,2 %, Mittel 5,5 |
+| Wachstum | −1,1 bis 2,9 %, Mittel 1,1 |
+| Schuldenquote am Ende | 44 bis 85 %, Mittel 55 |
+| Vorgezogene Wahlen | 134 |
+| Stärkste Partei am Ende | CDU 66, AfD 13, Grüne 8, eigene 7, SPD 6 |
+| Bundestag erreicht | 68 Läufe |
+| Kanzleramt erreicht | 28 Läufe, nach 3 bis 29 Jahren |
+| Freundschaften | 32, davon 28 über Parteigrenzen |
+| Abspaltungen | 69 |
 
-Der Emulator hat keine Dateiauswahl. Export und Import sind deshalb nur mit nachgestellter Auswahl geprüft (`exportUndImportUeberSystemauswahl`).
+Die CDU liegt so oft vorn, weil der Großteil der Läufe 2024 beginnt, als CDU und CSU in Umfragen bei 32 % standen.
 
-## Messwerte
+**Ohne Zutun, sechs Jahre, Mittel aus 14 Läufen:** Keine der geprüften Parteien weicht mehr als 18 % von ihrem Ausgangswert ab (Start 2026: AfD 28,0 → 26,8, CDU 16,0 → 16,7, Grüne 15,6 → 16,9, SPD 13,7 → 13,7, Linke 10,0 → 9,8).
 
-| Messung | Wert | Umgebung |
+**Tage bis zur Freundschaft, je drei Läufe:** Siegmund 407 bis 938, Weidel 492 bis 1.184, Merz 433 bis 1.420, Klingbeil 553 bis 834, Söder 406 bis 940, Reichinnek 406 bis 533, Brantner 406 bis 599, Kubicki 322 bis 868, Wagenknecht 429 bis 700, Habeck 490 bis 788, Lindner 637 bis 809, Chrupalla 408 bis 743. Der Testspieler gehört jeweils einer anderen Partei an.
+
+Beobachtete Verläufe zum Nachlesen: [30 Jahre](docs/verlauf/30_jahre_ab_2026.md), [eigene Partei](docs/verlauf/eigene_partei_seed_1.md), [Kanzleramt bis Machtverlust](docs/verlauf/kanzleramt_seed_1.md), [Neumitglied](docs/verlauf/neumitglied_seed_1.md).
+
+## Leistung vorher und nachher
+
+`BenchTest`, dieselbe Maschine, dieselbe JVM, Seed 7, Start 2024, abwechselnd zwei Durchgänge je Version, 25 Messungen je Durchgang (10 Jahre: 10). Angegeben sind beide Mediane, dahinter beide p95-Werte in Millisekunden.
+
+| Vorgang | 1.0.2 | 1.1.0 |
 |---|---|---|
-| Simulation je Tag | 0,36 ms | JVM |
-| Speichern, 204 KB nach 6 Jahren | 73 bis 149 ms | JVM |
-| Laden desselben Stands | 33 bis 87 ms | JVM |
-| Kaltstart | 6,4 bis 8,8 s | Softwareemulation ohne KVM |
-| Spielstand öffnen | rund 60 s einschließlich Messwerkzeug | Softwareemulation ohne KVM |
-| Arbeitsspeicher im Spiel | 55 MB PSS | Emulator |
+| Neue Laufbahn | 26 / 26 (p95 36 / 42) | 30 / 23 (p95 68 / 43) |
+| Spielstand schreiben | 41 / 48 (p95 60 / 73) | 65 / 39 (p95 85 / 69) |
+| Spielstand lesen | 30 / 29 (p95 45 / 48) | 27 / 25 (p95 36 / 33) |
+| 7 Tage | 6,3 / 6,9 (p95 12 / 12) | 6,1 / 4,0 (p95 11 / 5) |
+| 30 Tage | 10 / 12 (p95 16 / 16) | 10 / 7 (p95 17 / 12) |
+| 365 Tage | 121 / 115 (p95 167 / 154) | 108 / 100 (p95 155 / 176) |
+| 10 Jahre | 874 / 695 (p95 957 / 823) | 643 / 474 (p95 803 / 637) |
+| Spielstand nach zwei Jahren | 158 KB | 170 KB |
+| APK (Release, Debug-Schlüssel) | 13,83 MB | 13,99 MB |
 
-Die Emulatorzeiten sagen nichts über echte Telefone aus. Dort wurde nicht gemessen.
+Zehn Jahre rechnen rund 30 % schneller, obwohl Aufgaben, Netzwerk und Landeshaushalte hinzukamen. Schreiben und Neustart schwanken stärker als der Unterschied der Versionen. Der Start 2026 braucht für zehn Jahre 565 ms (p95 832 ms). Diese Werte gelten für eine JVM auf einem Server, nicht für ein Telefon.
 
-## Kontinuierliche Prüfung
+## Spielstände
 
-Der Workflow `Politican prüfen und bauen` führt Tests, Lint und APK-Bau aus und startet `GeraeteTest` auf Emulatoren mit Android 8.0 (API 26) und Android 14 (API 34). Lauf [51157011143](https://github.com/GoldenUnicorn24/Politican/actions/runs/51157011143) für Commit `4a356a1` und Lauf [51166301504](https://github.com/GoldenUnicorn24/Politican/actions/runs/51166301504) für Commit `1025da2` waren in allen drei Teilen erfolgreich. Der zweite übernahm `:sim:test` aus dem Zwischenspeicher. Die APK aus GitHub Actions trägt den Debug-Schlüssel und hat deshalb eine andere Prüfsumme.
+Vier echte Stände aus 1.0.2 liegen als Testdaten im Repository. Sie laden, behalten Datum und Ausgangslage, laufen weiter und lassen sich erneut speichern. Beim Speichern wird atomar ersetzt; beim Laden eines älteren Schemas bleibt die Originaldatei Byte für Byte erhalten.
 
 ## Ausgelieferte APK
 
-Gebaut aus dem Stand von `1025da2`, 11.813.266 Byte, Signaturschema v2, Zertifikat SHA-256 `6a98755a45705a82ff795044fef6242904ffb7bc40d7202bd4daad77d304e7dc`.
+| | |
+|---|---|
+| Datei | `Politican-v1.1.0-TEST-debugsigniert.apk` |
+| Version | 1.1.0-test (10100), `de.politican.game`, ab Android 8.0 |
+| Größe | 13.993.411 Byte |
+| SHA-256 | `ad74358b5777398d9886802f67b17e5126111628479c27c2f5ed16b8d45115d5` |
+| Zertifikat | Android Debug, SHA-256 `0b8b8ebd2c8f60dbb8cff226d93fe7ee1f0a51c7a0a58a472a0a10219b876497`, Schema v2 |
+| Internetberechtigung | keine |
 
-```
-7c0152c58c2da75877a01a0ab47992a0a4c4a09e254dc0c58e0ca74973eec188  Politican-v1.0.0.apk
-```
+Der private Release-Schlüssel lag nicht vor. Diese APK ist deshalb **kein Update** für eine anders signierte Installation. Spielstände vorher exportieren.
 
 ## Nicht geprüft
 
-- physisches Telefon, insbesondere Galaxy S26 Ultra
-- Tablets und TalkBack
-- Export und Import mit der echten Dateiauswahl
-- Bildrate und Akkuverbrauch
+- Installation und Bedienung auf einem physischen Telefon oder Tablet
+- Emulator in dieser Umgebung (keine Virtualisierung); `GeraeteTest` läuft in GitHub Actions auf Android 8 und 14
+- Kaltstart, Bildrate, Arbeitsspeicher und Akku auf einem Gerät
+- TalkBack, echte Dateiauswahl des Systems

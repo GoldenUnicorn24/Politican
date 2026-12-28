@@ -118,6 +118,8 @@ object Oekonomie {
 
     /** Zulässige Nettokreditaufnahme nach modellierter Schuldenregel. */
     fun kreditrahmen(s: Spielstand): Double { val w = s.wirtschaft; return w.bipNominal * (0.0035 + (-w.luecke).coerceAtLeast(0.0) * 0.0022 + (if (s.story.marken["schuldenregel"] != null) 0.009 else 0.0)) + ausnahme(w) }
+    /** Der geltende Haushalt stammt aus der Ausgangslage und nicht aus einem Beschluss im Spiel. */
+    fun vorSpielbeginn(s: Spielstand): Boolean { val h = s.wirtschaft.haushalt; val v = s.vorlagen.firstOrNull { it.haushalt?.jahr == h.jahr && it.stufe == VorlagenStufe.IN_KRAFT }; return if (v != null) v.eingebracht < s.szenario.start else h.jahr <= s.szenario.start.datum.year }
     /** Seit der Grundgesetzänderung vom März 2025: Verteidigungs- und Sicherheitsausgaben oberhalb von einem Prozent des BIP zählen nicht zur Schuldenregel. */
     fun ausnahme(w: Wirtschaft): Double = if ("bereichsausnahme" !in w.strukturell) 0.0 else ((w.haushalt.ausgaben["verteidigung"] ?: 0.0) + (w.strukturell["ausnahme"] ?: 0.0) - w.bipNominal * 0.01).coerceAtLeast(0.0)
 

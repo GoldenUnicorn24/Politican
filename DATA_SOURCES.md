@@ -57,5 +57,6 @@ Die Rohdateien liegen nicht im Repository. Ihre Prüfsummen stehen im Manifest u
 - **Landesministerien:** belegt nur für den 28.12.2026. In den drei früheren Ausgangslagen stehen dort fiktive Personen.
 - **Fraktionsspitzen der Landtage und Bezirksamtsleitungen:** bis auf Berlin (Linke) und Hamburg (CDU) fiktiv.
 - **Fähigkeiten realer Personen:** einheitliche neutrale Werte. Das Spiel bewertet niemanden.
-- **Umfragen im Spiel:** Der Startwert ist das Mittel veröffentlichter Umfragen, alles Spätere stammt von erfundenen Instituten.
+- **Umfragen im Spiel:** Der Startwert ist das Mittel veröffentlichter Umfragen, alles Spätere stammt von erfundenen Instituten. Werte einzelner Länder sind aus dem Bundesmittel und der letzten Wahl im Land berechnet, keine Landesumfragen.
+- **Kreditrahmen:** Finanzielle Transaktionen und Rücklagen sind nicht modelliert. Ein vor Spielbeginn beschlossener Haushalt kann deshalb über der Grenze liegen, die das Modell für neue Haushalte zieht; die App weist darauf hin.
 - **Strittige Gebiete:** Darstellung nach der deutschen Sichtweise von Natural Earth, mit Hinweis im Länderprofil.

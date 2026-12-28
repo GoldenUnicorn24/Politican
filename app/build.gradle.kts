@@ -43,6 +43,8 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Ohne privaten Schlüssel (z. B. CI) wird mit dem Debug-Schlüssel signiert, damit die APK installierbar bleibt.
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // Damit erkennbar bleibt, dass eine solche APK keine Aktualisierung der eigentlichen App ist.
+            if (signingConfigs.findByName("release") == null) versionNameSuffix = "-test"
         }
     }
     testBuildType = System.getProperty("politican.testBuildType") ?: "debug"
