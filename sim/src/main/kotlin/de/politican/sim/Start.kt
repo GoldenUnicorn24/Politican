@@ -36,6 +36,7 @@ class NeuesSpiel(
     val beruf: String = "verwaltung", val bildung: String = BILDUNGSWEGE[2], val attr: IntArray = IntArray(10) { 45 }, val pos: IntArray = IntArray(14), val zuege: List<String> = emptyList(), val interessen: List<String> = emptyList(),
     val werte: List<String> = emptyList(), val look: Int = 1, val foto: String? = null, val startweg: String = "mitglied", val partei: String? = null, val eigenePartei: ParteiEntwurf? = null,
     val romantik: Boolean = true, val partner: PartnerEntwurf? = null, val konto: Double = 6000.0, val erspartes: Double = 10000.0, val wohnung: String = "zwei", val familienstand: String = "ledig", val uuid: String = "", val bekannte: List<String> = emptyList(),
+    val frei: Boolean = false, val wissen: IntArray = IntArray(FELDER),
 ) {
     fun pruefe(): String? = when {
         vor.isBlank() || nach.isBlank() -> "Bitte Vor- und Nachnamen eingeben."
@@ -48,6 +49,8 @@ class NeuesSpiel(
         partner != null && partner.geb.plusJahre(18) > szenario.start -> "Partnerinnen und Partner müssen mindestens 18 Jahre alt sein."
         partner != null && (partner.vor.isBlank()) -> "Bitte einen Namen für die Partnerin oder den Partner eingeben."
         szenario.start < tag(1990, 1, 1) || szenario.start > tag(2100, 12, 31) -> "Bitte ein Startdatum zwischen 1990 und 2100 wählen."
+        attr.any { it !in 0..100 } || wissen.any { it !in 0..100 } -> "Werte liegen zwischen 0 und 100."
+        !frei && attr.sum() > 510 -> "Mehr als 510 Punkte gibt es nur im freien Modus."
         else -> null
     }
 }
@@ -86,7 +89,7 @@ object Start {
         fun pid(x: String) = if (fiktiv && x !in idMap) "son" else idMap[x] ?: x
         val parteiDaten = Inhalt.parteien.filter { it.ab <= ds && (!fiktiv || it.id in idMap) }
         val ichPerson = Person(ICH, n.vor.trim(), n.nach.trim(), n.geb, n.geschlecht, false, BERUFE.firstOrNull { it.id == n.beruf }?.titel ?: n.beruf, null, g.land, n.attr.copyOf(), n.pos.copyOf(), 70, 60, 70, n.look, foto = n.foto, gemeinde = g.id)
-        BERUFE.firstOrNull { it.id == n.beruf }?.let { b -> ichPerson.attr[b.plus.ordinal] = (ichPerson.attr[b.plus.ordinal] + 6).coerceAtMost(90) }
+        BERUFE.firstOrNull { it.id == n.beruf }?.let { b -> ichPerson.attr[b.plus.ordinal] = (ichPerson.attr[b.plus.ordinal] + 6).coerceAtMost(maxOf(90, ichPerson.attr[b.plus.ordinal])) }
         val b = BERUFE.firstOrNull { it.id == n.beruf } ?: BERUFE.last()
         val spieler = Spieler(n.staatsangehoerigkeit, n.herkunft, g.id, b.id, n.bildung, b.stunden, b.gehalt, n.zuege.toMutableList(), n.interessen.toMutableList(), n.werte.toMutableList(),
             konto = n.konto, erspartes = n.erspartes, wohnung = Leben.wohnung(n.wohnung, g.name), netzwerk = b.netz, romantik = n.romantik)
@@ -248,6 +251,7 @@ object Start {
             if (n.startweg == "kommunal") { Wahlen.kommunalparlament(s, s.gemeinden.getValue(g.id), null); s.aemter += Amt(AmtTyp.GEMEINDERAT, g.id, ICH, s.tag - 500) }
             if (n.startweg == "jugend") ich.fachgebiete[Feld.BILDUNG.ordinal] = 20
         }
+        s.freierModus = n.frei; if (n.frei) n.wissen.forEachIndexed { k, v -> if (v > 0) ich.fachgebiete[k] = v.coerceAtMost(100) }
         Leben.umfeld(s)
         n.partner?.let { Leben.partnerAnlegen(s, it) }
         // Startbekanntschaften gibt es nur in der Sandbox; sie bleiben als solche gekennzeichnet.

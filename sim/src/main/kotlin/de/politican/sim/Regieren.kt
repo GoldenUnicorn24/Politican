@@ -90,7 +90,9 @@ object Regieren {
         return true to "Der Vertrag steht. Am ${b.naechste.kurz()} wählt das Parlament die Regierungsspitze ($sum von ${pl.gesamt} Sitzen)."
     }
 
-    private fun kandidat(s: Spielstand, b: Regierungsbildung): String {
+    /** Wer das Bundeskanzleramt führt oder dafür zur Wahl steht, wird nicht nebenbei ins Land gewählt und verliert dadurch das Kanzleramt. */
+    private fun kanzleramtHatVorrang(s: Spielstand) = s.hat(AmtTyp.KANZLER) || s.bildungen.any { it.parlament == "BT" && it.phase == "wahl" && it.kandidat == ICH }
+    internal fun kandidat(s: Spielstand, b: Regierungsbildung): String {
         if (b.parlament == "BT") {
             if (s.spieler.partei == b.fuehrung && (s.ich.kanzlerkandidat || s.hat(AmtTyp.PARTEIVORSITZ, b.fuehrung))) return ICH
             val k = s.kanzler(); if (k != null && k.partei == b.fuehrung && k.alter(s.tag) < 72 && k.id != ICH) return k.id
@@ -98,7 +100,7 @@ object Regieren {
             return (v.maxByOrNull { it.bekannt + it.attr[Attr.FUEHRUNG.ordinal] } ?: Personal.fiktiv(s, b.fuehrung, "BE", guete = 62)).id
         }
         val l = b.parlament.drop(3); val m = s.inhaber(AmtTyp.MP, l); if (m != null && m.partei == b.fuehrung && m.alter(s.tag) < 70) return m.id
-        if (s.spieler.partei == b.fuehrung && s.hat(AmtTyp.LANDESVORSITZ, "${b.fuehrung}:$l")) return ICH
+        if (s.spieler.partei == b.fuehrung && s.hat(AmtTyp.LANDESVORSITZ, "${b.fuehrung}:$l") && !kanzleramtHatVorrang(s)) return ICH
         return (s.inhaber(AmtTyp.LANDESVORSITZ, "${b.fuehrung}:$l")?.takeIf { it.id != ICH && it.aktiv } ?: Personal.fiktiv(s, b.fuehrung, l, guete = 58)).id
     }
 
@@ -140,7 +142,7 @@ object Regieren {
     }
 
     private fun wahl(s: Spielstand, b: Regierungsbildung, pl: Parlament) {
-        val alle = listOf(b.fuehrung) + b.partner; b.wahlgang++; if (s.personen[b.kandidat]?.aktiv != true) b.kandidat = kandidat(s, b)
+        val alle = listOf(b.fuehrung) + b.partner; b.wahlgang++; if (s.personen[b.kandidat]?.aktiv != true || b.kandidat == ICH && b.parlament != "BT" && kanzleramtHatVorrang(s)) b.kandidat = kandidat(s, b)
         val basis = alle.sumOf { p -> val n = pl.sitze[p] ?: 0; n - (n * (1 - (s.parteien[p]?.geschlossen ?: 60) / 100.0) * 0.07 * (1 + s.normal() * 0.5).coerceAtLeast(0.0)).toInt() }
         val koal = alle.sumOf { pl.sitze[it] ?: 0 }; val ok = basis >= pl.mehrheit || (b.wahlgang >= 3)
         if (!ok) { b.verlauf += "${s.tag.kurz()}: $basis Stimmen im $b.wahlgang. Wahlgang, nötig sind ${pl.mehrheit}.".replace("$b.wahlgang", "${b.wahlgang}"); b.naechste = s.tag + if (b.wahlgang == 1) 3 else 9; if (b.parlament == "BT") Medien.bericht(s, "Bund", "Keine Mehrheit im ${b.wahlgang}. Wahlgang", "Für die Kanzlerwahl fehlten ${pl.mehrheit - basis} Stimmen.", 3, "plenarsaal"); return }

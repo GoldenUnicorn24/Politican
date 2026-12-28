@@ -39,6 +39,29 @@ class ArbeitsplatzTest {
         val g = Neu.spiel(8, modus = Modus.SANDBOX, startamt = "KANZLER"); val s = g.s; s.wirkungen += Gesetzeswirkung("infra_paket", 100, s.tag - 400, Ebene.BUND, s.parlamente.getValue("BT").land)
         val r = g.fuehreAus(Befehl.BringeEin("infra_paket", Ebene.BUND, 100)); assertFalse(r.ok); assertTrue(r.text, "gilt hier bereits" in r.text); assertTrue(g.fuehreAus(Befehl.BringeEin("infra_paket", Ebene.BUND, 60)).ok)
     }
+    @Test fun `Kanzlerin mit Landesvorsitz wird nicht ungefragt Ministerpraesidentin`() {
+        val s = Neu.spiel(9, "spd", ort = "HE-kassel", modus = Modus.SANDBOX, startamt = "KANZLER").s; s.aemter.removeAll { it.typ == AmtTyp.LANDESVORSITZ && it.ref == "spd:HE" || it.typ == AmtTyp.MP && it.ref == "HE" }; s.aemter += Amt(AmtTyp.LANDESVORSITZ, "spd:HE", ICH, s.tag)
+        val b = Regierungsbildung("LT-HE", s.tag, "wahl", "spd", mutableListOf()); assertNotEquals(ICH, Regieren.kandidat(s, b)); s.aemter.removeAll { it.typ == AmtTyp.KANZLER }; assertEquals(ICH, Regieren.kandidat(s, b))
+    }
+    @Test fun `Freier Modus verteilt Punkte ohne Grenze und bleibt sonst gesperrt`() {
+        val g = Neu.spiel(3); val s = g.s; assertFalse(g.fuehreAus(Befehl.SetzeFaehigkeiten(mapOf(0 to 100))).ok); assertTrue(g.fuehreAus(Befehl.FreierModus(true)).ok)
+        assertTrue(g.fuehreAus(Befehl.SetzeFaehigkeiten(Attr.entries.associate { it.ordinal to 100 }, (0 until FELDER).associateWith { 100 })).ok); assertTrue(s.spieler.attr.all { it == 100 }); assertEquals(FELDER, s.ich.fachgebiete.count { it.value == 100 })
+        assertFalse(g.fuehreAus(Befehl.SetzeFaehigkeiten(mapOf(0 to 101))).ok); repeat(60) { g.vorlauf() }; assertTrue(s.spieler.attr.all { it == 100 }); assertEquals(emptyList<String>(), Pruefung.maengel(s))
+        val r = Speicher.lies(Speicher.schreibe(s)); assertTrue(r.freierModus); assertArrayEquals(s.spieler.attr, r.spieler.attr); g.fuehreAus(Befehl.FreierModus(false)); assertFalse(g.fuehreAus(Befehl.SetzeFaehigkeiten(mapOf(0 to 10))).ok); assertEquals(100, s.spieler.attr[0])
+        fun neu(frei: Boolean) = NeuesSpiel(Szenario(), 1, "Mara", "Lindholm", tag(1990, 5, 4), Geschlecht.W, "HH-hamburgaltona", attr = IntArray(10) { 100 }, partei = "afd", frei = frei, wissen = IntArray(FELDER) { 80 })
+        assertNotNull(neu(false).pruefe()); assertNull(neu(true).pruefe()); val n = Start.neu(neu(true)); assertTrue(n.freierModus && n.spieler.attr.all { it == 100 } && n.ich.fachgebiete[3] == 80)
+    }
+    /** Gleicher Spielstand, einmal mit und einmal ohne Wahlkampf. Derselbe Einsatz gibt jeder Partei denselben Schub. */
+    @Test fun `Wahlkampf hebt die eigene Partei und fuer alle Parteien gleich`() {
+        val schub = HashMap<String, Double>(); val bund = HashMap<String, Double>()
+        for (partei in listOf("afd", "spd", "lin", "cdu", "gru")) { val n = 6; for (vorsitz in listOf(false, true)) { var mit = 0.0; var ohne = 0.0; var dyn = 0.0
+            for (seed in 1L..n) { val g = if (vorsitz) Neu.spiel(seed, partei, "erfahren", ort = "NW-köln", ds = 2025, modus = Modus.SANDBOX, startamt = "PARTEIVORSITZ") else Neu.spiel(seed, partei, "erfahren", ort = "NW-köln", ds = 202612); val w = g.s.wahltermine.filter { !it.erledigt && (if (vorsitz) it.art == "BT" else it.ref == "LT-NW") }.minBy { it.tag }
+                assertTrue(g.fuehreAus(Befehl.Kandidiere(w.id)).ok); while (g.s.kampagne == null) { g.s.entscheidungen.clear(); g.vorlauf() }; val roh = Speicher.schreibe(g.s)
+                for (aktiv in listOf(true, false)) { val h = Spiel(Speicher.lies(roh)); if (aktiv) { h.fuehreAus(Befehl.KampagnenBudget(20000.0)); h.fuehreAus(Befehl.KampagnenThemen(listOf(0, 1, 2))) }; while (h.s.tag < w.tag) { h.s.entscheidungen.clear(); if (aktiv) for (a in listOf("debatte", "haustuer", "plakate", "kundgebung")) h.fuehreAus(Befehl.Tun(a)); if (h.s.tag == w.tag - 1) dyn += (if (aktiv) 1 else -1) * h.s.parteien.getValue(partei).let { if (vorsitz) it.dyn else it.dynLand["NW"] ?: 0.0 } / n; h.vorlauf() }; while (h.s.wahlen.none { it.tag == w.tag && it.parlament == w.ref.ifBlank { "BT" } }) { h.s.entscheidungen.clear(); h.vorlauf() }
+                    val x = h.s.wahlen.first { it.tag == w.tag && it.parlament == w.ref.ifBlank { "BT" } }.prozent.getValue(partei) / n; if (aktiv) mit += x else ohne += x } }
+            println("WAHLKAMPF $partei ${if (vorsitz) "Bund, Parteivorsitz" else "Landtag NRW, einfache Kandidatur"}: ${ohne.r1()} -> ${mit.r1()} %"); assertTrue("$partei $ohne $mit", mit > ohne * 1.04); (if (vorsitz) bund else schub)[partei] = dyn } }
+        for (m in listOf(schub, bund)) assertTrue("$m", m.values.max() - m.values.min() < 0.12)
+    }
     @Test fun `Bezirke in Hamburg und Berlin waehlen ihre Leitung nicht direkt`() {
         for ((ort, land) in listOf("HH-hamburgaltona" to "HH", "BE-berlinpankow" to "BE")) {
             val g = Neu.spiel(2, weg = "kommunal", ort = ort, ds = 202612); val s = g.s; assertTrue(s.wahltermine.none { it.art == "BM" }); assertTrue(s.wahltermine.any { it.art == "KO" }); assertNotNull(s.inhaber(AmtTyp.BUERGERMEISTER, ort))

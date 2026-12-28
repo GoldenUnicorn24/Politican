@@ -323,6 +323,7 @@ class Spielstand(
     val bildungen: MutableList<Regierungsbildung> = mutableListOf(), val story: StoryStand = StoryStand(), val themen: DoubleArray = DoubleArray(14) { 1.0 },
     var stand: MutableMap<String, Map<String, Double>> = mutableMapOf(), val einflussfaktoren: MutableMap<String, MutableMap<String, Double>> = mutableMapOf(),
     var letzteWahlnacht: String = "", var beendet: Boolean = false, val alterego: MutableList<String> = mutableListOf(), val regionalbonus: MutableMap<String, Double> = mutableMapOf(),
+    var freierModus: Boolean = false,
 ) {
     val spieler: Person get() = personen.getValue(ICH)
     val meinePartei: Partei? get() = spieler.partei?.let { parteien[it] }

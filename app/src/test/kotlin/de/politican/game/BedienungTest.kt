@@ -64,6 +64,11 @@ class BedienungTest {
         tippe("Neue Laufbahn beginnen"); for (l in Daten.lagen) regel.onNodeWithText(l.stichtag.text(), substring = true).assertExists(); regel.onNodeWithText("Ampeljahr").performScrollTo().performClick(); regel.waitForIdle(); assertEquals(2024, editorFuerTest().datensatz()); assertEquals(tag(2024, 1, 1), editorFuerTest().start())
         regel.onNodeWithText("Schnellstart mit Zufallsprofil").performScrollTo().performClick(); regel.waitForIdle(); assertEquals(2, editorFuerTest().schritt); assertTrue(editorFuerTest().vor.isNotBlank())
     }
+    @Test fun freierModusImEditorUndImSpiel() {
+        tippe("Neue Laufbahn beginnen"); regel.onNodeWithText("Freier Modus").performScrollTo().performClick(); regel.waitForIdle(); tippe("Weiter"); regel.onAllNodes(hasSetTextAction())[0].performTextInput("Aylin"); regel.onAllNodes(hasSetTextAction())[1].performTextInput("Brandt")
+        regel.onNodeWithText("Alle auf 100").performScrollTo().performClick(); regel.waitForIdle(); assertTrue(editorFuerTest().attr.all { it == 100 }); tippe("Weiter"); regel.onNodeWithText("Alternative für Deutschland").performScrollTo().performClick(); tippe("Weiter"); tippe("Weiter"); regel.onNodeWithText("Normal, freier Modus").assertExists(); tippe("Laufbahn beginnen")
+        warte { m.spiel != null && m.stapel.last() is Ziel.Haupt }; assertTrue(m.s.freierModus && m.s.spieler.attr.all { it == 100 }); regel.runOnUiThread { m.zu(Ziel.Entwicklung) }; regel.waitForIdle(); rolleZu("Wissen"); regel.onAllNodesWithText("Alle auf 100").onLast().performScrollTo().performClick(); regel.waitForIdle(); assertTrue(m.s.ich.fachgebiete.values.count { it == 100 } >= 10)
+    }
     @Test fun nachrichtSchreiben() {
         val g = Neu.spiel(9); val id = g.s.threads.keys.first(); val n = g.s.threads.getValue(id).nachrichten.size; regel.runOnUiThread { m.uebernimm(g, listOf(Ziel.Haupt(3), Ziel.Chat(id))) }; regel.waitForIdle()
         regel.onNode(hasSetTextAction()).performTextInput("Hast du Zeit für ein Treffen?"); regel.onNodeWithContentDescription("Senden").performClick(); regel.waitForIdle(); assertTrue(m.s.threads.getValue(id).nachrichten.size > n); regel.onNodeWithText("Hast du Zeit für ein Treffen?").assertExists()

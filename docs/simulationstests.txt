@@ -2,7 +2,20 @@ ArbeitsplatzTest > Geltendes Recht laesst sich nicht wiederholt neu beschliessen
 ArbeitsplatzTest > Aufgaben entstehen nach Rolle, kosten Zeit und verfallen mit Folgen PASSED
 ArbeitsplatzTest > Bezirke in Hamburg und Berlin waehlen ihre Leitung nicht direkt PASSED
 ArbeitsplatzTest > Ausschuss und Aenderungsantrag folgen den Zustaendigkeiten PASSED
+    WAHLKAMPF afd Landtag NRW, einfache Kandidatur: 13.4 -> 16.8 %
+    WAHLKAMPF afd Bund, Parteivorsitz: 18.4 -> 20.8 %
+    WAHLKAMPF spd Landtag NRW, einfache Kandidatur: 19.9 -> 27.8 %
+    WAHLKAMPF spd Bund, Parteivorsitz: 15.9 -> 18.1 %
+    WAHLKAMPF lin Landtag NRW, einfache Kandidatur: 5.3 -> 7.3 %
+    WAHLKAMPF lin Bund, Parteivorsitz: 3.3 -> 3.7 %
+    WAHLKAMPF cdu Landtag NRW, einfache Kandidatur: 28.5 -> 36.8 %
+    WAHLKAMPF cdu Bund, Parteivorsitz: 26.0 -> 28.3 %
+    WAHLKAMPF gru Landtag NRW, einfache Kandidatur: 19.8 -> 25.3 %
+    WAHLKAMPF gru Bund, Parteivorsitz: 12.6 -> 14.8 %
+ArbeitsplatzTest > Wahlkampf hebt die eigene Partei und fuer alle Parteien gleich PASSED
 ArbeitsplatzTest > Delegieren braucht ein Team und bringt weniger, verschafft aber kein Amt PASSED
+ArbeitsplatzTest > Freier Modus verteilt Punkte ohne Grenze und bleibt sonst gesperrt PASSED
+ArbeitsplatzTest > Kanzlerin mit Landesvorsitz wird nicht ungefragt Ministerpraesidentin PASSED
 ArbeitsplatzTest > Parteitagsantrag wird geheim abgestimmt und veraendert nur bei Mehrheit das Programm PASSED
 ArbeitsplatzTest > Landeshaushalt haelt Kreditrahmen und braucht eine Mehrheit PASSED
 ArbeitsplatzTest > Alte Direktwahltermine fuer Bezirke werden sauber ersetzt PASSED
@@ -16,7 +29,7 @@ ArbeitsplatzTest > Alte Direktwahltermine fuer Bezirke werden sauber ersetzt PAS
     EIGENE untätig Seed 3: anerkannt false, Bundestagssitze 0
 BeobachtungTest > Eigene Partei bis zur ersten Wahl PASSED
 BeobachtungTest > Gleichstand und Minderheitsregierung PASSED
-    MACHTVERLUST Seed 1: Bundesvorsitzende · CDU nach 3 Wahlen
+    MACHTVERLUST Seed 1: Bundesministerin · Wirtschaft und Energie nach 2 Wahlen
 BeobachtungTest > Regierung Haushalt Gesetz Wahl und Machtverlust PASSED
 BeobachtungTest > Beitritt Kandidatur Mandat in der Kommune und im Land PASSED
 BeobachtungTest > Dreissig Jahre ab heute mit Generationenwechsel und Rueckkehr PASSED
@@ -31,13 +44,13 @@ DatenTest > Gespraeche und Glossar PASSED
 DatenTest > Massnahmen sind vollstaendig und eindeutig PASSED
 DatenTest > laendernamenGehoerenZumMutterland PASSED
 DatenTest > feiertage PASSED
-    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.3 größter Spielstand=304 KB
-    LANGLAUF Inflation min=0.39 max=3.7 Mittel=1.72 | Schuldenquote Ende min=43.9 max=84.9 Mittel=55.3 | vorgezogene Wahlen=134
-    LANGLAUF stärkste Partei am Ende: {cdu=66, spd=6, p_bnw=7, gru=8, afd=13}
-    LANGLAUF erreichte Ämter: [Landesvorsitzende=80, Kreisvorsitzende=80, Mitglied im Landesvorstand=80, Mitglied im Bundesvorstand=80, Mitglied im Ortsvorstand=80, Bundesvorsitzende=77, Mitglied des Bundestages=68, Bundesministerin=39, Sprecherin=31, Mitglied des Landtags=30, Bundeskanzlerin=28, Ausschussvorsitz=28, Fraktionsvorstand=27, Kommunales Mandat=27, Landesministerin=23, Mitglied im Ausschuss Umwelt=19]
-    LANGLAUF Freundschaften=32 (davon parteiübergreifend 28) Abspaltungen=69 Kanzleramt nach Jahren: [3, 6, 6, 6, 7, 7, 7, 8, 8, 10, 12, 13, 13, 13, 14, 16, 16, 17, 17, 17, 18, 19, 22, 22, 22, 25, 29, 29]
-    LANGLAUF Arbeitslosigkeit 4.2 bis 7.16, Mittel 5.52 | Wachstum -1.05 bis 2.9, Mittel 1.13
-    LANGLAUF Bot: [delegiert=31826, aufgabe:vermerk=8387, aufgabe:anliegen=4614, vorlage=3750, aufgabe:ortsarbeit=3260, aenderung=2788, aufgabe:ratsvorlage=2566, aufgabe:praesidium=2524, koalition=1998, antrag=1338, aufgabe:wahlkreis=681, aufgabe:fraktion=458, aufgabe:etat=378, aufgabe:bericht=237, landeshaushalt=119, aufgabe:koalition=24]
+    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.24 größter Spielstand=306 KB
+    LANGLAUF Inflation min=0.39 max=3.7 Mittel=1.71 | Schuldenquote Ende min=44.5 max=89.0 Mittel=55.6 | vorgezogene Wahlen=122
+    LANGLAUF stärkste Partei am Ende: {cdu=67, spd=5, p_bnw=7, gru=11, afd=10}
+    LANGLAUF erreichte Ämter: [Landesvorsitzende=80, Kreisvorsitzende=80, Mitglied im Landesvorstand=80, Mitglied im Bundesvorstand=80, Mitglied im Ortsvorstand=80, Bundesvorsitzende=77, Mitglied des Bundestages=71, Bundesministerin=37, Sprecherin=32, Bundeskanzlerin=31, Mitglied des Landtags=29, Fraktionsvorstand=27, Ausschussvorsitz=27, Kommunales Mandat=26, Landesministerin=23, Mitglied im Ausschuss Umwelt=20]
+    LANGLAUF Freundschaften=32 (davon parteiübergreifend 27) Abspaltungen=77 Kanzleramt nach Jahren: [3, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 9, 10, 12, 13, 13, 13, 16, 16, 17, 17, 17, 18, 19, 22, 22, 22, 25, 29, 29]
+    LANGLAUF Arbeitslosigkeit 4.19 bis 7.16, Mittel 5.53 | Wachstum -1.05 bis 2.83, Mittel 1.13
+    LANGLAUF Bot: [delegiert=35098, aufgabe:vermerk=9698, aufgabe:anliegen=4725, vorlage=3960, aufgabe:ortsarbeit=3260, aenderung=2794, aufgabe:ratsvorlage=2632, aufgabe:praesidium=2382, antrag=1352, aufgabe:wahlkreis=563, aufgabe:fraktion=391, aufgabe:etat=377, aufgabe:bericht=218, koalition=96, aufgabe:koalition=59, landeshaushalt=51]
 LanglaufTest > Hundert Seeds ueber mehrere Jahrzehnte und Karrierepfade PASSED
 NachtragTest > nachtragAendertLaufendesJahrErstBeiInkrafttreten PASSED
 NachtragTest > alterNachtragUeberschreibtKeinNeuesHaushaltsjahr PASSED
@@ -63,7 +76,7 @@ NetzwerkTest > Termine mit Kontakten belegen keinen Zeitraum doppelt PASSED
 NetzwerkTest > Freundschaft ist mit Figuren aller Lager erspielbar und braucht Zeit PASSED
 RegelTest > Terminkonflikt zwingt zur Wahl PASSED
 RegelTest > Sperrklausel und Ausnahmen PASSED
-    KANZLERAMT Seed 2 nach 24 Jahren
+    KANZLERAMT Seed 1 nach 10 Jahren
 RegelTest > Vollstaendige Karriere bis ins Bundeskanzleramt ueber regulaere Befehle PASSED
 RegelTest > Aeltere Schemaversion wird migriert PASSED
 RegelTest > Haushalt beachtet Schuldenregel PASSED

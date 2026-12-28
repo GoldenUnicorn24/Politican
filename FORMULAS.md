@@ -32,6 +32,14 @@ Anteil(p, g) = exp(Nutzen(p)) / Σ exp(Nutzen)
 
 Gleichstände löst eine feste alphabetische Reihenfolge der Parteikennungen statt eines Loses. Landtagswahlen verwenden Regelgröße, Hürde und Sainte-Laguë ohne Überhang und Ausgleich, Kommunalwahlen verzichten auf Hürde und Kumulieren. Ein Bürgermeisteramt geht ohne absolute Mehrheit in die Stichwahl. In Hamburg und Berlin wird nur die Bezirksversammlung oder BVV gewählt; ein Bündnis mit Mehrheit (`Wahlen.bezirksmehrheit`) bestimmt danach die Bezirksamtsleitung.
 
+## Wahlkampf (`Aktionen.kt`)
+
+Jede Aktion gibt der eigenen Partei einen Schub im eigenen Bundesland: Kundgebung 0,008 · Rhetorik/50, gewonnene Debatte 0,007, Plakate 0,005, Haustür und Infostand 0,003, geteilt durch `1 + 0,38 · Wiederholungen der letzten Zeit`. Führt die Spielfigur mit Parteivorsitz oder Kanzlerkandidatur in eine Bundestagswahl, wirken Kundgebungen, Debatten, Plakate und Themenwahl zusätzlich mit 60 % bundesweit. Der Schub ist für jede Partei gleich; wie viele Prozentpunkte daraus werden, hängt von Ausgangswert und Wählergruppen ab.
+
+**Wissen** (0 bis 100 je Politikfeld) verstärkt Reden, Beiträge und Gegenentwürfe zum Thema um `Wissen / 200`, erhöht die Aussicht in Debatten über die eigenen Wahlkampfthemen um bis zu 10 Prozentpunkte und zählt bei der Vergabe von Ressorts.
+
+**Freier Modus:** hebt nur die Punktegrenze von 510 und die Spanne 25 bis 75 auf. Alle Formeln bleiben gleich.
+
 ## Innerparteiliche Wahlen (`Parteiwesen.kt`)
 
 Rückhalt ist die Summe benannter Faktoren: Nähe zum Programm, Ämter, Ansehen (× 0,26), Beziehungen, Netzwerk, Bekanntheit, Auftreten, Glaubwürdigkeit, Dauer der Mitgliedschaft. Gegenkandidaturen durchlaufen dieselbe Rechnung. Stimmenanteile folgen aus einer Exponentialfunktion des Rückhalts mit Streuung. Die Faktoren werden nach der Wahl angezeigt.

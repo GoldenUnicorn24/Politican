@@ -48,6 +48,10 @@ class BilderTest {
         for (t in 0..4) { regel.runOnUiThread { weltTab = t }; zeige(g, Ziel.Haupt(2)); bild("22_welt$t") }
         for ((n, z) in listOf("aktionen" to Ziel.Aktionen, "kalender" to Ziel.Kalender, "gremien" to Ziel.Gremien, "medien" to Ziel.Medien, "parteiz" to Ziel.ParteiZ("gru"), "land" to Ziel.Land("FRA"), "bundesland" to Ziel.Bundesland("HH"), "partnerneu" to Ziel.PartnerNeu, "finanzen" to Ziel.Finanzen, "wohnen" to Ziel.Wohnen, "entwicklung" to Ziel.Entwicklung, "umfragen" to Ziel.Umfragen, "haushalt" to Ziel.Haushalt, "gesetz" to Ziel.GesetzNeu(Ebene.BUND), "br" to Ziel.ParlamentZ("BR"), "archiv" to Ziel.Wahlarchiv, "chat" to Ziel.Chat(g.s.threads.keys.first()), "person" to Ziel.PersonZ(g.s.kanzler()!!.id), "lebenslauf" to Ziel.Lebenslauf, "buero" to Ziel.Buero, "zeitstrahl" to Ziel.Zeitstrahl, "siegmund" to Ziel.PersonZ("r_siegmund"), "weidel" to Ziel.PersonZ("r_weidel"), "landesetat" to Ziel.Landesetat)) { zeige(g, z); bild("23_$n") }
     }
+    @Test @Config(qualifiers = "w393dp-h852dp-xhdpi") fun freierModus() {
+        val g = Neu.spiel(9, "afd", "erfahren", ds = 2025, ort = "NW-köln", modus = Modus.SANDBOX, startamt = "PARTEIVORSITZ"); g.fuehreAus(Befehl.FreierModus(true)); g.fuehreAus(Befehl.SetzeFaehigkeiten(Attr.entries.associate { it.ordinal to 100 }, mapOf(0 to 100, 5 to 80))); zeige(g, Ziel.Entwicklung); bild("61_frei")
+        g.fuehreAus(Befehl.Kandidiere(g.s.wahltermine.filter { !it.erledigt && it.art == "BT" }.minBy { it.tag }.id)); while (g.s.kampagne == null) { g.s.entscheidungen.clear(); g.vorlauf() }; zeige(g, Ziel.Kampagne); bild("62_wahlkampf")
+    }
     /** Netzwerk nach echtem Spielverlauf: Kontakte in allen Stufen, Suche, Profil und Chat. */
     @Test @Config(qualifiers = "w393dp-h852dp-xhdpi") fun netzwerk() {
         val g = Spiel(Start.neu(NeuesSpiel(Szenario(Modus.SANDBOX, Daten.lagen.first().stichtag, 202612), 4, "Mara", "Lindholm", tag(1988, 5, 4), Geschlecht.W, "HH-hamburgaltona", partei = "spd", startweg = "kommunal", bekannte = listOf("r_siegmund", "r_weidel", "r_klingbeil", "r_reichinnek", "r_merz")))); val s = g.s

@@ -1,4 +1,28 @@
-# Testbericht 1.1.0
+# Testbericht
+
+## Nachtrag 1.1.1 (28. Dezember 2026)
+
+| Befehl | Ergebnis |
+|---|---|
+| `./gradlew :sim:test --rerun-tasks` | bestanden, 88 Tests, 100 Seeds, Protokoll in [`docs/simulationstests.txt`](docs/simulationstests.txt) |
+| `./gradlew :app:testDebugUnitTest` | bestanden, 30 Tests |
+| `./gradlew :app:lintRelease :app:assembleRelease` | 0 Fehler, 16 Warnungen, Bau erfolgreich |
+
+**Wirkung des Wahlkampfs.** Gleicher Spielstand, einmal ohne und einmal mit täglichem Wahlkampf bis zur Wahl, Mittel aus sechs Läufen:
+
+| Partei | Landtag NRW 2027, einfache Kandidatur, 53 Tage | Bundestag 2025, Parteivorsitz, 23 Tage |
+|---|---|---|
+| AfD | 13,4 → 16,8 % | 18,4 → 20,8 % |
+| CDU | 28,5 → 36,8 % | 26,0 → 28,3 % |
+| SPD | 19,9 → 27,8 % | 15,9 → 18,1 % |
+| Grüne | 19,8 → 25,3 % | 12,6 → 14,8 % |
+| Linke | 5,3 → 7,3 % | 3,3 → 3,7 % |
+
+Die ersten Dauerläufe schlugen zweimal fehl. Der erste Fehler war echt: Wer Kanzleramt und Landesvorsitz verband, wechselte in einer Schleife zwischen Kanzleramt und Staatskanzlei. Er ist behoben und hat einen eigenen Test. Beim zweiten lag die Personenzahl mit 912 über der Prüfgrenze von 900, weil ausgeschiedene reale Personen seit 1.1.0 erhalten bleiben. Die Prüfung zählt sie jetzt getrennt (übrige höchstens 720, alle höchstens 1.100).
+
+APK: `Politican-v1.1.1-TEST-debugsigniert.apk`, 1.1.1-test (10101), 14.009.791 Byte, SHA-256 `8573671567eddd65a8e53f117f5bd8690d6f5a833c6d50db5332fc95ada34db3`, gleiches Debug-Zertifikat wie die Test-APK 1.1.0. Nicht auf einem physischen Gerät geprüft.
+
+## Bericht 1.1.0
 
 28. Dezember 2026. Umgebung: Linux, 2 Kerne, 8 GB, keine Virtualisierung, OpenJDK 21, Gradle 8.14.3, Android SDK 36. Alle Zahlen stammen aus den Läufen unmittelbar vor der Auslieferung.
 
@@ -12,7 +36,7 @@
 | `./gradlew :app:assembleRelease` | erfolgreich |
 | `python3 -I tools/manifest.py . --pruefen` | keine Mängel |
 
-Der `BenchTest` läuft nur auf Anforderung und ist im normalen Lauf übersprungen. Kein Test wurde abgeschaltet. Protokolle: [`docs/simulationstests.txt`](docs/simulationstests.txt), [`docs/abnahmebau.txt`](docs/abnahmebau.txt).
+Der `BenchTest` läuft nur auf Anforderung und ist im normalen Lauf übersprungen. Kein Test wurde abgeschaltet. Protokoll: [`docs/abnahmebau.txt`](docs/abnahmebau.txt).
 
 | Testklasse | Tests | Prüft |
 |---|---|---|

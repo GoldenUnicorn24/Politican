@@ -51,6 +51,6 @@ In GitHub Actions kommen dieselben Werte aus den Secrets `POLITICAN_KEYSTORE_BAS
 
 ## Weiterlesen
 
-[Architektur](ARCHITECTURE.md) · [Formeln](FORMULAS.md) · [Abnahmematrix](REQUIREMENTS.md) · [Testbericht](TEST_REPORT.md) · [Datenquellen](DATA_SOURCES.md) · [Datenupdate](DATA_UPDATE_REPORT.md) · [Plan und Fehlermatrix](docs/PLAN_1.1.0.md) · [Bildnachweise](ASSET_CREDITS.md) · [Inhalte erweitern](docs/INHALTE.md) · [Versionshinweise](RELEASE_NOTES_V1.1.0.md)
+[Architektur](ARCHITECTURE.md) · [Formeln](FORMULAS.md) · [Abnahmematrix](REQUIREMENTS.md) · [Testbericht](TEST_REPORT.md) · [Datenquellen](DATA_SOURCES.md) · [Datenupdate](DATA_UPDATE_REPORT.md) · [Plan und Fehlermatrix](docs/PLAN_1.1.0.md) · [Bildnachweise](ASSET_CREDITS.md) · [Inhalte erweitern](docs/INHALTE.md) · [Versionshinweise](RELEASE_NOTES_V1.1.1.md), [1.1.0](RELEASE_NOTES_V1.1.0.md)
 
 Für den Quelltext ist keine Lizenz festgelegt; das entscheidet die Inhaberin oder der Inhaber des Repositorys. Für Bilder, Daten, Schriften und Symbole gelten die genannten Lizenzen.
