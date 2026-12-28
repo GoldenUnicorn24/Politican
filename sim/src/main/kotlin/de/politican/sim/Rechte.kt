@@ -104,7 +104,7 @@ fun Spielstand.amtstitel(a: Amt): String {
         AmtTyp.KREISVORSITZ -> g("Kreisvorsitzende", "Kreisvorsitzender")
         AmtTyp.ORTSVORSTAND -> "Mitglied im Ortsvorstand"
         AmtTyp.GEMEINDERAT -> "Kommunales Mandat · " + (gemeinden[a.ref.substringBefore("#")]?.name ?: "")
-        AmtTyp.BUERGERMEISTER -> g("Bürgermeisterin", "Bürgermeister") + " · " + (gemeinden[a.ref]?.name ?: "")
+        AmtTyp.BUERGERMEISTER -> (when { a.ref.startsWith("HH-") -> "Bezirksamtsleitung"; a.ref.startsWith("BE-") -> g("Bezirksbürgermeisterin", "Bezirksbürgermeister"); (gemeinden[a.ref]?.ew ?: 0) >= 90000 -> g("Oberbürgermeisterin", "Oberbürgermeister"); else -> g("Bürgermeisterin", "Bürgermeister") }) + " · " + (gemeinden[a.ref]?.name ?: "")
         AmtTyp.MDL -> when (teile[0]) { "HH" -> "Mitglied der Bürgerschaft"; "HB" -> "Mitglied der Bürgerschaft (Bremen)"; "BE" -> "Mitglied des Abgeordnetenhauses"; else -> "Mitglied des Landtags · " + landname(teile[0]) }
         AmtTyp.MDB -> "Mitglied des Bundestages"
         AmtTyp.MDEP -> "Mitglied des Europäischen Parlaments"

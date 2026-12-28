@@ -85,9 +85,10 @@ object Oekonomie {
         w.ungleichheit = (w.ungleichheit + (50 + weich(Parlamente.wirkung(s, "ungleich"), 15.0) - (w.ind.getValue("SOZIALES") - 60) * 0.25 - w.ungleichheit) * 0.03).coerceIn(15.0, 85.0)
         val vz = 45 + weich(Parlamente.wirkung(s, "vertrauen"), 14.0) + ((s.regierungen["BT"]?.zustimmung ?: 40.0) - 42) * 0.22 + (w.ind.values.average() - 52) * 0.5 - (w.inflation - 2.5).coerceAtLeast(0.0) * 1.1; w.vertrauen = (w.vertrauen + (vz - w.vertrauen) * 0.05 + s.normal() * 0.35).coerceIn(8.0, 88.0)
         // 8 Länder und Heimatgemeinde
+        val mitLandesrecht = s.wirkungen.filter { it.ebene == Ebene.LAND }.mapNotNull { it.land }.toSet()
         for (l in s.laender.values) {
             l.bip *= (w.bipNominal / x).coerceAtLeast(0.98) * (1 + (w.inflation + w.potenzial + s.normal() * 0.6) / 1200); l.alq = (l.alq + (w.arbeitslosigkeit + (l.sensibel["SOZIALES"] ?: 0.0) * -0.62 + Parlamente.wirkung(s, "alq", l.id) * 0.8 - l.alq) * 0.08 + s.normal() * 0.04).coerceIn(1.5, 22.0)
-            for (i in Ind.entries) l.ind[i.name] = (l.ind.getValue(i.name) + (w.ind.getValue(i.name) + (l.sensibel[i.name] ?: 0.0) + weich(Parlamente.wirkung(s, i.name, l.id), 16.0) - l.ind.getValue(i.name)) * 0.07 + s.normal() * 0.2).coerceIn(3.0, 97.0)
+            for (i in Ind.entries) l.ind[i.name] = (l.ind.getValue(i.name) + (w.ind.getValue(i.name) + (l.sensibel[i.name] ?: 0.0) + (if (l.id in mitLandesrecht) weich(Parlamente.wirkung(s, i.name, l.id), 16.0) else 0.0) + Arbeitsplatz.etatWirkung(l, i.name) - l.ind.getValue(i.name)) * 0.07 + s.normal() * 0.2).coerceIn(3.0, 97.0)
         }
         s.gemeinden[s.ich.gemeinde]?.let { g -> val l = s.laender.getValue(g.land); g.kasse += g.ew * (2.1 + w.wachstum * 0.35 - (l.alq - 6) * 0.2); for (i in Ind.entries) g.ind[i.name] = (g.ind.getValue(i.name) + (l.ind.getValue(i.name) + weich(Parlamente.wirkung(s, i.name, gemeinde = g.id), 18.0) + g.projekte.filter { it.abgeschlossen && it.ind == i.name }.sumOf { it.wirkung } - g.ind.getValue(i.name)) * 0.08 + s.normal() * 0.3).coerceIn(3.0, 97.0); for (p in g.projekte) if (!p.abgeschlossen && s.tag >= p.fertig) { p.abgeschlossen = true; s.chronik.add(0, Chronik(s.tag, "Kommune", "Fertiggestellt: ${p.titel}", "Das Projekt wirkt sich nun vor Ort aus.")) } }
         // 9 Themenkonjunktur

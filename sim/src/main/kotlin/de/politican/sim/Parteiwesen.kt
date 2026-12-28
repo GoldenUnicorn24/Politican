@@ -219,7 +219,27 @@ object Parteiwesen {
             if (p.naechsterParteitag <= s.tag + 30 && p.naechsterParteitag > s.tag) Unit
         }
         for (m in s.einflussfaktoren.values) { for (k in m.keys.toList()) m[k] = m.getValue(k) * 0.82; m.entries.removeAll { abs(it.value) < 0.35 } }
-        rivalen(s)
+        rivalen(s); spaltung(s)
+    }
+
+    /**
+     * Anhaltender Streit kann eine Partei teilen. Die Regel gilt für alle größeren Parteien gleich, entsteht allein aus dem Spielverlauf
+     * und führt zu einer erfundenen neuen Partei mit erfundenem Personal.
+     */
+    private val SPALTNAMEN = listOf("Bündnis Aufbruch" to "BA", "Neue Verantwortung" to "NV", "Offene Mitte" to "OM", "Gemeinsam Gestalten" to "GG", "Forum Zukunft" to "FZ", "Unabhängige Liste" to "UL")
+    /** Geringe Geschlossenheit und anhaltend schlechte Stimmung zusammen; Werte über 5,5 sind selten (rund 2 % aller Parteimonate). */
+    private fun konflikt(p: Partei) = (60 - p.geschlossen) - p.dyn * 30
+    private fun spaltung(s: Spielstand) {
+        if (s.tag - s.szenario.start < 1200 || s.tag - (s.story.marken["spaltung"] ?: -99999) < 3000) return
+        val p = s.parteien.values.filter { it.aktiv && !it.eigene && it.id != "son" && konflikt(it) > 5.5 && (s.stand["BT"]?.get(it.id) ?: 0.0) > 9 && it.id !in setOf("csu", "avu") }.maxByOrNull { konflikt(it) } ?: return
+        if (!s.chance(0.05)) return; val (name, kurz) = SPALTNAMEN.firstOrNull { (n, _) -> s.parteien.values.none { it.name == n } } ?: return; s.story.marken["spaltung"] = s.tag
+        val id = "x_" + kurz.lowercase(); val pos = IntArray(FELDER) { (p.pos[it] * 0.55 + s.normal() * 22).toInt().coerceIn(-90, 90) }; val m = (p.mitglieder * 0.09).toInt().coerceAtLeast(400)
+        val n = Partei(id, kurz, name, listOf(0xFF7A5BA6, 0xFF2F7F79, 0xFFB0752C, 0xFF5C6F8C)[s.zufall(4)], s.tag, m, p.kasse * 0.06, pos, "Fiktive Abspaltung, entstanden im Spielverlauf am ${s.tag.kurz()}.", listOf("Gründungskreis", "Pragmatiker"), naechsterParteitag = (s.tag + 200).naechster(5)); s.parteien[id] = n
+        for (l in Waehler.laender) if (Waehler.tritAn(p, l)) { val b = p.basis[l] ?: -3.0; n.basis[l] = b - 1.5; n.anker[l] = b - 2.4; p.basis[l] = b - 0.22; n.orga[l] = ((p.orga[l] ?: 20) * 0.4).toInt().coerceAtLeast(5); n.zugelassen += l } else { n.basis[l] = -5.0; n.anker[l] = -5.0; n.orga[l] = 5; n.zugelassen += l }
+        n.ausschluss += p.ausschluss; for (x in s.parteien.values) if (p.id in x.ausschluss) x.ausschluss += id; p.mitglieder -= m; p.geschlossen = 60
+        for (pl in s.parlamente.values) { val k = pl.sitze[p.id] ?: continue; val ab = (k * 0.07).toInt(); if (ab > 0 && pl.id != "EP") { pl.sitze[p.id] = k - ab; pl.sitze.merge(id, ab, Int::plus) } }
+        s.aemter += Amt(AmtTyp.PARTEIVORSITZ, id, Personal.fiktiv(s, id, "BE", 40..58, guete = 58).id, s.tag); s.aemter += Amt(AmtTyp.GENERALSEKRETAER, id, Personal.fiktiv(s, id, "NW", 32..50, guete = 54).id, s.tag); for (l in Waehler.laender) s.aemter += Amt(AmtTyp.LANDESVORSITZ, "$id:$l", Personal.fiktiv(s, id, l, 32..60, guete = 47).id, s.tag)
+        Waehler.aktualisiere(s); Medien.partei(s, "$name gründet sich", "Nach langem Streit verlässt ein Teil der ${p.kurz} die Partei. Ein Teil der Abgeordneten wechselt mit."); s.chronik.add(0, Chronik(s.tag, "Partei", "Abspaltung: $name", "Aus der ${p.kurz} entsteht eine neue Partei."))
     }
     private fun basisgross(id: String) = Wahlen.basisId(id) in setOf("cdu", "csu", "spd", "gru", "fdp", "afd", "lin")
     /** Staatliche Teilfinanzierung erst nach einem Wahlerfolg: 0,5 % bundesweit oder 1 % in einem Land. */
@@ -228,7 +248,7 @@ object Parteiwesen {
 
     /** Parteitag: Führung bestätigen oder ablösen, Programm fortschreiben. */
     fun parteitag(s: Spielstand, p: Partei) {
-        p.naechsterParteitag = (s.tag + 360 + s.zufall(30)).naechster(5)
+        p.naechsterParteitag = (s.tag + 360 + s.zufall(30)).naechster(5); Arbeitsplatz.entscheideAntrag(s, p)
         val amtsz = s.tag.datum.year % p.satzung.amtszeitJahre == 0 || p.dyn < -0.5
         if (!amtsz) return
         for (a in s.aemter.filter { it.typ == AmtTyp.PARTEIVORSITZ && it.ref == p.id }) {

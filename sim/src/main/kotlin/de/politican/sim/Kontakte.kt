@@ -155,8 +155,9 @@ object Kontakte {
 
     /** Generationenwechsel und Entwicklung aller Personen. */
     fun monat(s: Spielstand) {
+        val nachPerson = s.aemter.groupBy { it.person }
         for (p in s.personen.values.toList()) {
-            if (p.id == ICH || !p.aktiv) continue; val alter = p.alter(s.tag); val a = s.aemterVon(p.id)
+            if (p.id == ICH || !p.aktiv) continue; val alter = s.tag.datum.year - p.geb.datum.year; val a = nachPerson[p.id].orEmpty()
             if (p.kreis == Kreis.POLITIK) {
                 if (s.chance(0.15)) { val i = s.zufall(10); if (alter < 58) p.attr[i] = (p.attr[i] + 1).coerceAtMost(92) }; p.bekannt = (p.bekannt + (((a.maxOfOrNull { it.typ.rang } ?: 0) * 0.75 - p.bekannt) * 0.03).toInt()).coerceIn(1, 95); p.wohl = (p.wohl + s.zwischen(-3, 3)).coerceIn(15, 96)
                 val geht = if (alter >= 72) 0.05 else if (alter >= 67) 0.016 else 0.0006; if (s.chance(geht) && s.kanzler()?.id != p.id) zurueckziehen(s, p)

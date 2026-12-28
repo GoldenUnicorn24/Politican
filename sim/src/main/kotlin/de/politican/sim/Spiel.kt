@@ -7,6 +7,12 @@ sealed interface Befehl {
     data class Delegiere(val id: String) : Befehl
     data class Schreibe(val person: String, val text: String, val absicht: String? = null, val ton: String = "sachlich") : Befehl
     data class Kontakt(val person: String, val art: String) : Befehl
+    data class ErledigeAufgabe(val id: String) : Befehl
+    data class DelegiereAufgabe(val id: String) : Befehl
+    data class WaehleAusschuss(val id: String) : Befehl
+    data class Aenderungsantrag(val vorlage: String, val mehr: Boolean) : Befehl
+    data class Parteitagsantrag(val feld: Int, val richtung: Int) : Befehl
+    data class Landeshaushalt(val faktoren: Map<String, Double>) : Befehl
     data class Favorit(val person: String, val an: Boolean) : Befehl
     data class Gelesen(val person: String) : Befehl
     data class Archiviere(val person: String, val an: Boolean) : Befehl
@@ -82,6 +88,12 @@ class Spiel(val s: Spielstand) {
             is Befehl.Delegiere -> s.entscheidungen.firstOrNull { it.id == b.id }?.let { d -> if (d.art in setOf("koalition", "minister", "elternzeit")) nein("Diese Entscheidung kannst du nur selbst treffen.") else if (i.stab.isEmpty() && s.rangstufe() < 3) nein("Zum Delegieren fehlt dir ein Team.") else { val r = entscheide(d.id, d.vorgabe); ok("Dein Team entscheidet: ${d.optionen[d.vorgabe].text}. ${r.text}") } } ?: nein("Schon erledigt.")
             is Befehl.Schreibe -> { val a = if (b.absicht != null) Kontakte.Absicht(b.absicht, b.ton, null, 100) else Kontakte.deute(b.text); val t = Kontakte.schreibe(s, b.person, b.text, a); ok(t) }
             is Befehl.Kontakt -> { val a = Netzwerk.NACH_ID[b.art]; val p = Katalog.hole(s, b.person); if (a == null || p == null) nein("Diese Person ist nicht erreichbar.") else if (i.krankBis > s.tag && a.slots > 0) nein("Du bist krank und solltest dich ausruhen.") else Netzwerk.kontakt(s, p, a) }
+            is Befehl.ErledigeAufgabe -> Arbeitsplatz.erledige(s, b.id)
+            is Befehl.DelegiereAufgabe -> Arbeitsplatz.delegiere(s, b.id)
+            is Befehl.WaehleAusschuss -> Arbeitsplatz.waehleAusschuss(s, b.id)
+            is Befehl.Aenderungsantrag -> Arbeitsplatz.aendere(s, b.vorlage, b.mehr)
+            is Befehl.Parteitagsantrag -> Arbeitsplatz.stelleAntrag(s, b.feld, b.richtung)
+            is Befehl.Landeshaushalt -> Arbeitsplatz.landeshaushalt(s, b.faktoren)
             is Befehl.Favorit -> Katalog.hole(s, b.person)?.let { p -> Netzwerk.neu(s, p).favorit = b.an; ok(if (b.an) "Als Favorit gemerkt." else "Aus den Favoriten entfernt.") } ?: nein("Unbekannte Person.")
             is Befehl.Gelesen -> { s.threads[b.person]?.ungelesen = 0; ok("") }
             is Befehl.Archiviere -> { s.threads[b.person]?.archiviert = b.an; ok(if (b.an) "Archiviert." else "Zurückgeholt.") }
@@ -101,7 +113,7 @@ class Spiel(val s: Spielstand) {
             is Befehl.ParteiBeitrag -> mit(Recht.PARTEI_FUEHREN) { val p = s.meinePartei!!; val alt = p.beitrag; p.beitrag = b.euro.coerceIn(0, 60); if (p.eigene && p.beitrag > alt) p.mitglieder = (p.mitglieder * (1 - (p.beitrag - alt) * 0.006)).toInt().coerceAtLeast(7); ok("Monatsbeitrag: ${p.beitrag} €") }
             is Befehl.ParteiPosition -> mit(Recht.PARTEI_FUEHREN) { val p = s.meinePartei!!; val m = "pos:${b.feld}"; val letzte = s.story.marken[m]; if (letzte != null && s.tag - letzte < (if (p.eigene) 20 else 150)) nein("Der Parteitag hat dieses Thema erst kürzlich beraten.") else { val max = if (p.eigene) 30 else 12; val neu = b.wert.coerceIn(p.pos[b.feld] - max, p.pos[b.feld] + max).coerceIn(-100, 100); val d = kotlin.math.abs(neu - p.pos[b.feld]); p.pos[b.feld] = neu; s.story.marken[m] = s.tag; p.geschlossen = (p.geschlossen - d / 3).coerceAtLeast(15); if (d > 15) i.glaub = (i.glaub - 1.5).coerceAtLeast(0.0); Waehler.aktualisiere(s); ok("Neue Linie bei ${Feld.entries[b.feld].titel} beschlossen. Geschlossenheit jetzt ${p.geschlossen}.") } }
             is Befehl.Fusioniere -> Parteiwesen.fusion(s, b.partei).let { Ergebnis(it.startsWith("Zusammenschluss"), it) }
-            Befehl.Kanzlerkandidatur -> { val p = s.meinePartei; if (p == null) nein("Dafür brauchst du eine Partei.") else if (i.kanzlerkandidat) nein("Du bist bereits nominiert.") else if (s.parlamente.getValue("BT").naechste - s.tag > 420) nein("Die Partei entscheidet erst im Jahr vor der Wahl.") else if ((s.stand["BT"]?.get(p.id) ?: 0.0) < 10) nein("Mit Umfragewerten unter 10 % benennt die Partei Spitzenkandidaten, aber keine Kanzlerkandidatur.") else { val f = Parteiwesen.rueckhalt(s, ICH, Ebene.BUND); val x = f.sumOf { it.wert } + (if (s.hat(AmtTyp.PARTEIVORSITZ)) 25 else 0) + s.normal() * 4; val z = 62 * s.szenario.schwierigkeit.ki * (if (p.eigene) 0.5 else 1.0); if (x > z) { i.kanzlerkandidat = true; Waehler.impuls(s, p.id, (i.bekannt - 45) / 700, "Kanzlerkandidatur"); Medien.bericht(s, "Bund", "${p.kurz}: ${s.spieler.name} führt in die Bundestagswahl", "Die Gremien haben die Kanzlerkandidatur beschlossen.", 5, "kongress"); Ergebnis(true, "Die Gremien nominieren dich.", f) } else Ergebnis(false, "Die Gremien entscheiden sich gegen dich. Dir fehlt Rückhalt (${x.toInt()} von ${z.toInt()}).", f) } }
+            Befehl.Kanzlerkandidatur -> { val p = s.meinePartei; if (p == null) nein("Dafür brauchst du eine Partei.") else if (i.kanzlerkandidat) nein("Du bist bereits nominiert.") else if (s.parlamente.getValue("BT").naechste - s.tag > 420) nein("Die Partei entscheidet erst im Jahr vor der Wahl.") else if (!p.eigene && !s.hat(AmtTyp.PARTEIVORSITZ) && s.aemterVon(ICH).none { it.typ.rang >= 48 && s.tag - it.seit > 540 }) nein("Die Gremien erwarten anderthalb Jahre Erfahrung in einem Mandat oder Amt auf Landes- oder Bundesebene.") else if ((s.stand["BT"]?.get(p.id) ?: 0.0) < 10) nein("Mit Umfragewerten unter 10 % benennt die Partei Spitzenkandidaten, aber keine Kanzlerkandidatur.") else { val f = Parteiwesen.rueckhalt(s, ICH, Ebene.BUND); val x = f.sumOf { it.wert } + (if (s.hat(AmtTyp.PARTEIVORSITZ)) 25 else 0) + s.normal() * 4; val z = 62 * s.szenario.schwierigkeit.ki * (if (p.eigene) 0.5 else 1.0); if (x > z) { i.kanzlerkandidat = true; Waehler.impuls(s, p.id, (i.bekannt - 45) / 700, "Kanzlerkandidatur"); Medien.bericht(s, "Bund", "${p.kurz}: ${s.spieler.name} führt in die Bundestagswahl", "Die Gremien haben die Kanzlerkandidatur beschlossen.", 5, "kongress"); Ergebnis(true, "Die Gremien nominieren dich.", f) } else Ergebnis(false, "Die Gremien entscheiden sich gegen dich. Dir fehlt Rückhalt (${x.toInt()} von ${z.toInt()}).", f) } }
             is Befehl.BringeEin -> einbringen(b)
             is Befehl.HaushaltEinbringen -> mit(Recht.HAUSHALT_BUND) {
                 val j = s.tag.datum.year + if (b.nachtrag) 0 else 1
@@ -233,6 +245,8 @@ class Spiel(val s: Spielstand) {
         fun fertig(t: String) = ok(t).also { s.entscheidungen.remove(d) }
         val o = d.optionen[opt].text
         return when (d.art) {
+            "bezirksamt" -> { val g = s.gemeinden.getValue(d.ref); val ja = opt == 0 && Wahlen.bezirksleitung(s, g, true); if (opt != 0) Wahlen.bezirksleitung(s, g); fertig(if (ja) "Die Mehrheit trägt dich. Du leitest nun das Bezirksamt." else if (opt == 0) "Die Mehrheit einigt sich auf eine andere Person." else "Du bleibst in der Bezirksversammlung.") }
+            "laenderrunde" -> fertig(Arbeitsplatz.laenderrundeEntscheiden(s, d.ref, opt))
             "einladung" -> fertig(Netzwerk.einladung(s, d.ref, opt == 0))
             "story" -> { val t = Story.waehle(s, d, opt); s.chronik.add(0, Chronik(s.tag, "Ereignis", d.titel, "$o. $t")); fertig(t) }
             "abstimmung" -> { s.story.marken["stimme:${d.ref}"] = opt; val v = s.vorlagen.firstOrNull { it.id == d.ref }; val l = v?.let { Parlamente.linie(s, it) } ?: ""; fertig("Du stimmst mit $o." + if (v != null && listOf("ja", "nein", "enthaltung")[opt] != l) " Das weicht von der Linie deiner Fraktion ab." else "") }
@@ -306,7 +320,8 @@ class Spiel(val s: Spielstand) {
         for (w in s.wahltermine.filter { !it.erledigt && it.tag <= s.tag }) { Waehler.aktualisiere(s); Wahlen.durchfuehren(s, w) }
         s.wahltermine.removeAll { it.erledigt && s.tag - it.tag > 40 }
         for (v in s.vorlagen.filter { !it.stufe.beendet && it.naechste <= s.tag }) Parlamente.schritt(s, v)
-        Regieren.tick(s)
+        Regieren.tick(s); Wahlen.bezirkstag(s)
+        Arbeitsplatz.tag(s)
         if (s.tag.wochentag == 0) woche()
         if (d.dayOfMonth == 1) monat()
         Story.tag(s)
@@ -316,7 +331,7 @@ class Spiel(val s: Spielstand) {
         s.ich.statistik.keys.filter { it.startsWith("w:") }.forEach { k -> s.ich.statistik.compute(k) { _, v -> ((v ?: 0) - 2).takeIf { it > 0 } } }
         for (p in s.parteien.values) if (p.aktiv && p.id != "son") p.dyn = (p.dyn + s.normal() * 0.013).coerceIn(-1.6, 1.6)
         autonomerWahlkampf(); Waehler.aktualisiere(s); Waehler.umfrage(s); if (d14()) Waehler.umfrage(s, s.spieler.land)
-        parteitagseinladung(); Kontakte.woche(s); Netzwerk.woche(s); Medien.woche(s)
+        Arbeitsplatz.woche(s); parteitagseinladung(); Kontakte.woche(s); Netzwerk.woche(s); Medien.woche(s)
         Karriere.woche(s); s.ich.bekannt = (s.ich.bekannt - s.ich.bekannt * 0.0025).coerceAtLeast(0.5); s.ich.glaub += (52 - s.ich.glaub) * 0.004; if (s.spieler.partei != null && s.rangstufe() < 2) s.ich.ansehen = (s.ich.ansehen - 0.06).coerceAtLeast(4.0)
         if (s.meinePartei?.eigene == false && s.ich.fraktionstreue < 15 && s.chance(0.06) && s.rangstufe() in 1..4) { s.chronik.add(0, Chronik(s.tag, "Partei", "Ausschlussverfahren", "Nach vielen abweichenden Abstimmungen beschließt das Schiedsgericht den Ausschluss.")); Parteiwesen.austreten(s, ausschluss = true); s.ich.fraktionstreue = 60 }
         fraktionsamt()
@@ -329,10 +344,10 @@ class Spiel(val s: Spielstand) {
     private fun fraktionsamt() {
         if (!s.hat(AmtTyp.MDB) || s.chance(0.93) || s.entscheidungen.any { it.art == "fraktionsamt" }) return
         val f = s.fraktion(s.spieler.partei ?: return); val n = s.tag - (s.aemter.first { it.person == ICH && it.typ == AmtTyp.MDB }.seit); val treu = s.ich.fraktionstreue; val w = s.ich.ansehen + treu * 0.3; val top = s.ich.fachgebiete.maxByOrNull { it.value }
-        val (t, ref, txt) = when { !s.hat(AmtTyp.SPRECHER) && n > 90 && w > 48 && top != null && s.aemterVon(ICH).none { it.typ.art == "regierung" } -> Triple(AmtTyp.SPRECHER, "${top.key}:${s.spieler.partei}", "Sprecher/in für ${Feld.entries[top.key].titel}"); s.hat(AmtTyp.SPRECHER) && !s.hat(AmtTyp.AUSSCHUSSVORSITZ) && n > 400 && w > 66 && s.aemter.none { it.typ == AmtTyp.AUSSCHUSSVORSITZ && it.ref == "haushalt" } -> Triple(AmtTyp.AUSSCHUSSVORSITZ, "haushalt", "Vorsitz im Haushaltsausschuss"); s.hat(AmtTyp.SPRECHER) && !s.hat(AmtTyp.FRAKTIONSVORSTAND) && n > 500 && w > 72 -> Triple(AmtTyp.FRAKTIONSVORSTAND, "BT:$f", "Mitglied im Fraktionsvorstand"); s.hat(AmtTyp.FRAKTIONSVORSTAND) && !s.hat(AmtTyp.FRAKTIONSVORSITZ) && w > 92 && s.aemterVon(ICH).none { it.typ.art == "regierung" } && (s.inhaber(AmtTyp.FRAKTIONSVORSITZ, "BT:$f")?.let { it.alter(s.tag) > 62 || it.bekannt < s.ich.bekannt } ?: true) -> Triple(AmtTyp.FRAKTIONSVORSITZ, "BT:$f", "Fraktionsvorsitz"); else -> return }
+        val (t, ref, txt) = when { !s.hat(AmtTyp.SPRECHER) && n > 90 && w > 48 && top != null && s.aemterVon(ICH).none { it.typ.art == "regierung" } -> Triple(AmtTyp.SPRECHER, "${top.key}:${s.spieler.partei}", "Sprecher/in für ${Feld.entries[top.key].titel}"); s.hat(AmtTyp.SPRECHER) && !s.hat(AmtTyp.AUSSCHUSSVORSITZ) && n > 400 && w > 66 && s.aemter.none { it.typ == AmtTyp.AUSSCHUSSVORSITZ && it.ref == s.ich.buero.ausschuss.ifBlank { "haushalt" } } -> Triple(AmtTyp.AUSSCHUSSVORSITZ, s.ich.buero.ausschuss.ifBlank { "haushalt" }, "Vorsitz im Ausschuss ${Parlamente.AUSSCHUESSE[s.ich.buero.ausschuss.ifBlank { "haushalt" }]}"); s.hat(AmtTyp.SPRECHER) && !s.hat(AmtTyp.FRAKTIONSVORSTAND) && n > 500 && w > 72 -> Triple(AmtTyp.FRAKTIONSVORSTAND, "BT:$f", "Mitglied im Fraktionsvorstand"); s.hat(AmtTyp.FRAKTIONSVORSTAND) && !s.hat(AmtTyp.FRAKTIONSVORSITZ) && w > 92 && s.aemterVon(ICH).none { it.typ.art == "regierung" } && (s.inhaber(AmtTyp.FRAKTIONSVORSITZ, "BT:$f")?.let { it.alter(s.tag) > 62 || it.bekannt < s.ich.bekannt } ?: true) -> Triple(AmtTyp.FRAKTIONSVORSITZ, "BT:$f", "Fraktionsvorsitz"); else -> return }
         s.entscheidungen += Entscheidung(s.neu("d"), "fraktionsamt", "Fraktion: $txt", "Deine Fraktion schlägt dich für eine neue Aufgabe vor: $txt.", listOf(Option("Kandidieren"), Option("Verzichten")), s.tag + 8, true, ref = "$t|$ref", vorgabe = 1, seit = s.tag)
     }
-    private fun monat() { Oekonomie.monat(s); Aussen.monat(s); Wehrwesen.monat(s); Regieren.monat(s); Parlamente.monat(s); Parteiwesen.monat(s); Kontakte.monat(s); Netzwerk.monat(s); Leben.monat(s); Waehler.aktualisiere(s); gericht() }
+    private fun monat() { val mo = s.tag.datum.monthValue; if (mo == 1) Arbeitsplatz.jahr(s); if (mo == 12) Arbeitsplatz.landesetats(s); if (mo in setOf(3, 6, 10, 12)) Arbeitsplatz.laenderrunde(s); Oekonomie.monat(s); Aussen.monat(s); Wehrwesen.monat(s); Regieren.monat(s); Parlamente.monat(s); Parteiwesen.monat(s); Kontakte.monat(s); Netzwerk.monat(s); Leben.monat(s); Waehler.aktualisiere(s); gericht() }
     /** Anhängiges Verfahren zum Wahlrecht im Szenario 2024: modellierter Ausgang im Sommer. */
     private fun gericht() { if (s.wahlrecht.stand.contains("anhängig") && s.tag - tag(s.szenario.start.datum.year, 1, 1) > 200 && s.chance(0.4)) { val klausel = s.chance(0.85); s.wahlrecht.grundmandatAktiv = klausel; s.wahlrecht.stand = if (klausel) "Nach modellierter Gerichtsentscheidung gilt die Grundmandatsklausel (drei Wahlkreissiege) fort." else "Gericht bestätigt das Gesetz: keine Grundmandatsklausel."; Medien.institution(s, if (klausel) "Gericht: Grundmandatsklausel gilt weiter" else "Gericht bestätigt neues Wahlrecht", "Die Entscheidung betrifft die Sitzverteilung bei der nächsten Bundestagswahl.") } }
 

@@ -36,14 +36,37 @@ object Wahlen {
         s.wahltermine.sortBy { it.tag }
     }
 
+    /** Hamburg und Berlin gliedern sich in Bezirke ohne eigene Gemeinderechte. */
+    fun bezirk(land: String) = land == "HH" || land == "BE"
+    /**
+     * Bezirksamt: Eine Mehrheit der Bezirksversammlung bestimmt die Leitung. In Hamburg wird sie auf Vorschlag der Versammlung vom Senat bestellt,
+     * in Berlin wählt die Bezirksverordnetenversammlung das Bezirksamt nach Fraktionsstärke und die stärkste Zählgemeinschaft stellt die Leitung.
+     */
+    fun bezirksmehrheit(s: Spielstand, pl: Parlament): List<String> {
+        val f = pl.sitze.entries.filter { it.key != "son" && it.value > 0 }.sortedByDescending { it.value }.map { it.key }; val erste = f.firstOrNull() ?: return emptyList(); val r = mutableListOf(erste)
+        for (p in f.drop(1).filter { x -> x !in s.parteien.getValue(erste).ausschluss }.sortedBy { Regieren.abstand(s, erste, it) - (pl.sitze[it] ?: 0) * 0.4 }) { if (r.sumOf { pl.sitze.getValue(it) } >= pl.mehrheit) break; r += p }
+        return r
+    }
+    fun bezirksleitung(s: Spielstand, g: Gemeinde, kandidatIch: Boolean = false): Boolean {
+        val pl = s.parlamente["KO-${g.id}"] ?: return false; val mehr = bezirksmehrheit(s, pl); val erste = mehr.firstOrNull() ?: return false; val amt = s.aemter.firstOrNull { it.typ == AmtTyp.BUERGERMEISTER && it.ref == g.id }
+        if (kandidatIch) {
+            val ja = s.spieler.partei in mehr && s.chance((0.35 + s.ich.ansehen / 160 + s.ich.netzwerk / 260 + (if (s.spieler.partei == erste) 0.12 else -0.15)).coerceIn(0.05, 0.92))
+            if (ja) { if (amt != null && amt.person != ICH) s.aemter.remove(amt); if (amt?.person != ICH) Karriere.erhalte(s, AmtTyp.BUERGERMEISTER, g.id); return true }
+        }
+        if (amt != null && s.personen[amt.person]?.let { it.aktiv && it.partei in mehr } == true) return false
+        if (amt != null) { if (amt.person == ICH) Karriere.verliere(s, amt, "Neue Mehrheit in der Bezirksversammlung") else s.aemter.remove(amt) }
+        s.aemter += Amt(AmtTyp.BUERGERMEISTER, g.id, Personal.fiktiv(s, erste, g.land, 40..60, guete = 57, gemeinde = g.id).id, s.tag); return false
+    }
+
     fun kommunalparlament(s: Spielstand, g: Gemeinde, erste: Tag?): Parlament = s.parlamente.getOrPut("KO-${g.id}") {
         val groesse = when { g.ew > 900000 -> 90; g.ew > 400000 -> 72; g.ew > 200000 -> 60; g.ew > 100000 -> 50; g.ew > 50000 -> 42; else -> 32 } + 1
         val st = kommunal(s, g)
         val t = erste ?: s.parlamente["KO-${g.id}"]?.naechste ?: (s.tag + 500).naechsterSonntag()
-        val pl = Parlament("KO-${g.id}", (if (g.land == "HH" || g.land == "BE") "Bezirksversammlung " else "Rat ") + g.name.removePrefix("Hamburg-").removePrefix("Berlin-"), Ebene.KOMMUNE, g.land, sainteLague(st.mapValues { (it.value * 1000).toLong() }, groesse).toMutableMap(), t.plusJahre(-5), t, 5, groesse)
+        val pl = Parlament("KO-${g.id}", (if (g.land == "HH") "Bezirksversammlung " else if (g.land == "BE") "Bezirksverordnetenversammlung " else "Rat ") + g.name.removePrefix("Hamburg-").removePrefix("Berlin-"), Ebene.KOMMUNE, g.land, sainteLague(st.mapValues { (it.value * 1000).toLong() }, groesse).toMutableMap(), t.plusJahre(-5), t, 5, groesse)
         s.parlamente["KO-${g.id}"] = pl
         if (s.inhaber(AmtTyp.BUERGERMEISTER, g.id) == null) { val sp = pl.sitze.entries.filter { it.key != "son" }.maxBy { it.value }.key; s.aemter += Amt(AmtTyp.BUERGERMEISTER, g.id, Personal.fiktiv(s, sp, g.land, 40..62, guete = 58, gemeinde = g.id).id, s.tag) }
-        if (erste != null) { setzeTermin(s, pl.id, t); s.wahltermine += Wahltermin(s.neu("w"), "BM", g.id, t, (if (g.land == "HH" || g.land == "BE") "Bezirksamtsleitung " else "Bürgermeisterwahl ") + g.name, t - 90); s.wahltermine.sortBy { it.tag } }
+        // In Hamburg und Berlin wird die Bezirksleitung nicht vom Volk gewählt, sondern von der Bezirksversammlung bestimmt.
+        if (erste != null) { setzeTermin(s, pl.id, t); if (!bezirk(g.land)) s.wahltermine += Wahltermin(s.neu("w"), "BM", g.id, t, "Bürgermeisterwahl " + g.name, t - 90); s.wahltermine.sortBy { it.tag } }
         pl
     }
 
@@ -77,7 +100,7 @@ object Wahlen {
     }
 
     /** Persönliche Zugkraft der Spielfigur im Wahlkreis (Erststimme). */
-    fun direktbonus(s: Spielstand, k: Kandidatur?): Double = if (k == null || !k.direkt) 1.0 else exp((s.ich.bekannt - 18) / 130.0 + (s.spieler.attr[Attr.RHETORIK.ordinal] - 50) / 420.0 + (s.ich.glaub - 50) / 380.0 + (s.kampagne?.persoenlich ?: 0.0) / 260.0)
+    fun direktbonus(s: Spielstand, k: Kandidatur?): Double = if (k == null || !k.direkt) 1.0 else exp((s.ich.bekannt - 18) / 130.0 + (s.spieler.attr[Attr.RHETORIK.ordinal] - 50) / 420.0 + (s.ich.glaub - 50) / 380.0 + (s.kampagne?.persoenlich ?: 0.0) / 260.0 + (s.ich.buero.verankerung - 50) / 420.0)
 
     fun durchfuehren(s: Spielstand, w: Wahltermin): Wahlergebnis? {
         w.erledigt = true
@@ -223,11 +246,21 @@ object Wahlen {
         val erg = Wahlergebnis(s.neu("e"), w.ref, "${w.titel} ${s.tag.datum.year}", s.tag, st, pr.mapValues { it.value.r2() }, sitze.filterValues { it > 0 }, vor?.prozent.orEmpty(), pl.sitze.toMap(), (bet * 100).r1(), stufen = stufen(s, pr), ich = ich, hinweis = "Kommunales Modell ohne Sperrklausel; Personenstimmen wirken über Bekanntheit und Netzwerk.")
         pl.sitze = erg.sitze.toMutableMap(); pl.gewaehlt = s.tag; setzeTermin(s, w.ref, s.tag.plusJahre(5).naechsterSonntag())
         val hatte = s.hat(AmtTyp.GEMEINDERAT)
+        if (bezirk(g.land)) s.story.marken["bezirksamt:${g.id}"] = s.tag + 24
         if (ich?.gewaehlt == true && !hatte) Karriere.erhalte(s, AmtTyp.GEMEINDERAT, g.id) else if (ich?.gewaehlt != true && hatte) s.aemter.filter { it.person == ICH && it.typ == AmtTyp.GEMEINDERAT }.forEach { Karriere.verliere(s, it, "Ende der Wahlperiode") }
         return erg
     }
 
-    private fun buergermeister(s: Spielstand, w: Wahltermin): Wahlergebnis {
+    /** Nach der Bezirkswahl: Wer der tragenden Mehrheit angehört und genügend Rückhalt hat, kann vorgeschlagen werden. */
+    fun bezirkstag(s: Spielstand) {
+        for (k in s.story.marken.keys.filter { it.startsWith("bezirksamt:") }) { if (s.story.marken.getValue(k) > s.tag) continue; s.story.marken.remove(k); val g = s.gemeinden[k.removePrefix("bezirksamt:")] ?: continue; val pl = s.parlamente["KO-${g.id}"] ?: continue; val mehr = bezirksmehrheit(s, pl)
+            if (s.hat(AmtTyp.GEMEINDERAT, g.id) && s.spieler.partei in mehr && s.ich.ansehen > 30 && !s.hat(AmtTyp.BUERGERMEISTER, g.id) && s.aemterVon(ICH).none { it.typ.rang >= 40 }) s.entscheidungen += Entscheidung(s.neu("d"), "bezirksamt", "Bezirksamtsleitung", "Eine Mehrheit aus ${mehr.joinToString(", ") { s.parteien[it]?.kurz ?: it }} sucht eine Leitung für das Bezirksamt. ${if (g.land == "HH") "Die Versammlung schlägt vor, der Senat bestellt." else "Die Bezirksverordnetenversammlung wählt."} Stellst du dich zur Verfügung?", listOf(Option("Bewerben"), Option("Verzichten")), s.tag + 10, true, ref = g.id, vorgabe = 1, seit = s.tag)
+            else bezirksleitung(s, g, s.hat(AmtTyp.BUERGERMEISTER, g.id)) }
+    }
+
+    private fun buergermeister(s: Spielstand, w: Wahltermin): Wahlergebnis? {
+        // Ältere Spielstände enthalten für Bezirke noch einen Direktwahltermin. Er wird durch die Wahl in der Bezirksversammlung ersetzt.
+        if (bezirk(s.gemeinden.getValue(w.ref).land)) { s.kandidaturen.filter { it.wahltermin == w.id && it.status in setOf("angemeldet", "aufgestellt") }.forEach { it.status = "zurückgezogen" }; if (s.kampagne?.wahltermin == w.id) { s.meinePartei?.let { it.kasse += s.kampagne!!.budget }; s.kampagne = null }; s.story.marken["bezirksamt:${w.ref}"] = s.tag + 24; return null }
         val g = s.gemeinden.getValue(w.ref); val k = kandidatur(s, w); val amt = s.inhaber(AmtTyp.BUERGERMEISTER, g.id)
         val basis = kommunal(s, g); val kand = LinkedHashMap<String, Double>(); val namen = HashMap<String, String>()
         for ((p, v) in basis.entries.filter { it.key != "son" }.sortedByDescending { it.value }.take(5)) {
@@ -287,6 +320,7 @@ object Wahlen {
         return when {
             w.erledigt || w.tag <= s.tag -> "Diese Wahl ist vorbei."
             s.kandidaturen.any { it.wahltermin == w.id && it.status !in setOf("abgelehnt", "zurückgezogen") } -> "Du bewirbst dich bereits."
+            w.art == "BM" && bezirk(s.gemeinden[w.ref]?.land ?: "") -> "Die Bezirksamtsleitung wird nicht direkt gewählt. Die Bezirksversammlung bestimmt sie nach der Wahl."
             w.tag - s.tag < 45 -> "Die Einreichungsfrist ist abgelaufen."
             alter < 18 -> "Für diese Wahl musst du volljährig sein."
             w.art == "BP" && alter < 40 -> "Für das Bundespräsidialamt gilt ein Mindestalter von 40 Jahren."

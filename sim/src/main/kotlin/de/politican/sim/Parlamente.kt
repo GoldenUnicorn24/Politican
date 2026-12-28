@@ -188,7 +188,9 @@ object Parlamente {
     }
     private fun auswahl(s: Spielstand, r: Regierung, e: Ebene, f: (Massnahme) -> Boolean): Massnahme? {
         val knapp = s.wirtschaft.haushalt.saldo < -45; val dring = Ind.entries.minByOrNull { s.wirtschaft.ind.getValue(it.name) }
-        return Inhalt.massnahmen.filter { e in it.ebenen && it.id != "wahlalter" && f(it) && s.wirkungen.none { w -> w.massnahme == it.id && w.ebene == e && (e == Ebene.BUND || w.land == r.id.drop(3)) } && s.vorlagen.none { v -> v.massnahme.contains(it.id) && v.parlament == r.id && s.tag - v.eingebracht < 1100 } }
+        val land = r.id.drop(3); val gilt = HashSet<String>(); for (w in s.wirkungen) if (w.ebene == e && (e == Ebene.BUND || w.land == land)) gilt += w.massnahme
+        val beraten = s.vorlagen.filter { it.parlament == r.id && s.tag - it.eingebracht < 1100 }.map { it.massnahme }
+        return Inhalt.massnahmen.filter { e in it.ebenen && it.id != "wahlalter" && it.id !in gilt && beraten.none { v -> v.contains(it.id) } && f(it) }
             .maxByOrNull { m -> val ns = r.parteien.map { m.naehe(s.parteien.getValue(it).pos) }; ns.average() * 0.6 + ns.min() * 0.5 - (if (knapp) m.kosten * 3.5 else m.kosten * 0.6) + (if (r.ziele.any { !it.erfuellt && it.feld in m.linien }) 18 else 0) + (if (m.wirkungen.any { it.groesse == dring?.name && it.wert > 0 }) 14 else 0) + s.zufall(26) }?.takeIf { m -> r.parteien.all { m.naehe(s.parteien.getValue(it).pos) > -25 } }
     }
 

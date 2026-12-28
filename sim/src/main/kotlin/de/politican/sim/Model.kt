@@ -195,7 +195,7 @@ class Wirtschaft(
 )
 
 @Serializable
-class LandStand(val id: String, val name: String, val hauptstadt: String, val stimmen: Int, var ew: Double, var bip: Double, var alq: Double, val ind: MutableMap<String, Double>, var schulden: Double, val sensibel: Map<String, Double>, var kasse: Double = 0.0)
+class LandStand(val id: String, val name: String, val hauptstadt: String, val stimmen: Int, var ew: Double, var bip: Double, var alq: Double, val ind: MutableMap<String, Double>, var schulden: Double, val sensibel: Map<String, Double>, var kasse: Double = 0.0, val etat: MutableMap<String, Double> = mutableMapOf(), var etatJahr: Int = 0)
 
 @Serializable class Gemeinde(val id: String, val land: String, val name: String, val ew: Int, val wk: Int, var kasse: Double, var schulden: Double, val ind: MutableMap<String, Double>, val projekte: MutableList<Projekt> = mutableListOf())
 @Serializable class Projekt(val id: String, val titel: String, val kosten: Double, var fertig: Tag, val ind: String, val wirkung: Double, var abgeschlossen: Boolean = false)
@@ -290,7 +290,7 @@ class Spieler(
     var belegt: Int = 0, val delegation: MutableSet<String> = mutableSetOf("termine"), val hobbys: MutableList<String> = mutableListOf(),
     var ruhestand: Boolean = false, val werdegang: MutableList<Chronik> = mutableListOf(), var urlaubBis: Tag = 0, var krankBis: Tag = 0,
     val statistik: MutableMap<String, Int> = mutableMapOf(), var lebenslauf: Int = 1, var fraktionstreue: Int = 70, var kanzlerkandidat: Boolean = false, val anschaffungen: MutableList<String> = mutableListOf(),
-    val fachgebiete: MutableMap<Int, Int> = mutableMapOf(), val stab: MutableList<String> = mutableListOf(), var amtsprioritaet: String = "", var letzteUmfrageErklaert: Tag = 0,
+    val fachgebiete: MutableMap<Int, Int> = mutableMapOf(), val stab: MutableList<String> = mutableListOf(), var amtsprioritaet: String = "", var letzteUmfrageErklaert: Tag = 0, val buero: Buero = Buero(),
 )
 
 enum class Modus(val titel: String) { HISTORISCH("Deutschland-Karriere"), FIKTIV("Fiktive Welt"), SANDBOX("Sandbox"), EIGENES("Eigenes Szenario") }

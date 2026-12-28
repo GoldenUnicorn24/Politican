@@ -2,11 +2,14 @@ package de.politican.sim
 
 /** Ereignisse mit Bedingungen, Verzweigungen, Folgeketten und Wiederholungssperre. */
 object Story {
+    private val VERGLEICH = Regex("([a-zA-Z_:äöü]+)(>=|<=|<|>|=)(.+)")
+    /** Zerlegte Bedingungen; die Texte sind fest, die Auswertung hängt nur vom Spielstand ab. */
+    private val zerlegt = java.util.concurrent.ConcurrentHashMap<String, List<String>>()
     fun erfuellt(s: Spielstand, b: String): Boolean {
         if (b.startsWith("!")) return !erfuellt(s, b.drop(1))
-        val m = Regex("([a-zA-Z_:äöü]+)(>=|<=|<|>|=)(.+)").matchEntire(b)
-        if (m != null) {
-            val (k, op, v) = m.destructured
+        val m = zerlegt.getOrPut(b) { VERGLEICH.matchEntire(b)?.groupValues?.drop(1) ?: emptyList() }
+        if (m.isNotEmpty()) {
+            val (k, op, v) = m
             if (k == "monat") return s.tag.datum.monthValue in v.split("-").let { it[0].toInt()..it.last().toInt() }
             val x: Double = when { k == "rolle" -> s.rangstufe().toDouble(); k.startsWith("ind:") -> s.wirtschaft.ind[k.drop(4)] ?: 50.0; k == "infl" -> s.wirtschaft.inflation; k == "alq" -> s.wirtschaft.arbeitslosigkeit; k == "wachstum" -> s.wirtschaft.wachstum; k == "stress" -> s.ich.stress.toDouble(); k == "bekannt" -> s.ich.bekannt; k == "ansehen" -> s.ich.ansehen; k == "alter" -> s.spieler.alter(s.tag).toDouble(); k == "konto" -> s.ich.konto; k == "spannung" -> s.welt.spannung
                 k == "gesundheit" -> s.ich.gesundheit.toDouble(); k == "zustimmung" -> s.regierungen["BT"]?.zustimmung ?: 50.0; k == "saldo" -> s.wirtschaft.haushalt.saldo; k == "wehr" -> s.wehr.bereitschaft; k == "kasse" -> s.meinePartei?.kasse ?: 0.0; k == "mitglieder" -> (s.meinePartei?.mitglieder ?: 0).toDouble(); k == "naehe" -> (s.ich.partnerschaft?.naehe ?: 0).toDouble(); k == "kinder" -> s.ich.kinder.size.toDouble(); k == "energiepreis" -> s.wirtschaft.energiepreis; k == "jahre" -> (s.tag - s.szenario.start) / 365.0; k == "glaub" -> s.ich.glaub; else -> return false }
@@ -37,7 +40,8 @@ object Story {
         }
         if (s.entscheidungen.size >= 7) return
         val p = 0.17 + s.rangstufe() * 0.018; if (!s.chance(p)) return
-        val kand = Inhalt.ereignisse.filter { e -> !e.nurKette && (s.story.zuletzt[e.id]?.let { s.tag - it >= e.pause } ?: true) && e.bedingungen.all { erfuellt(s, it) } }
+        val heute = HashMap<String, Boolean>()
+        val kand = Inhalt.ereignisse.filter { e -> !e.nurKette && (s.story.zuletzt[e.id]?.let { s.tag - it >= e.pause } ?: true) && e.bedingungen.all { heute.getOrPut(it) { erfuellt(s, it) } } }
         if (kand.isEmpty()) return
         // Themen zuletzt gezeigter Ereignisse und häufige Wiederholungen treten zurück.
         val letzteArt = s.story.zuletzt.entries.sortedByDescending { it.value }.take(3).mapNotNull { Inhalt.ereignisNachId[it.key]?.art }
