@@ -22,8 +22,8 @@ android {
         applicationId = "de.politican.game"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10002
-        versionName = "1.0.2-dev"
+        versionCode = 10100
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     androidResources { localeFilters += listOf("de") }

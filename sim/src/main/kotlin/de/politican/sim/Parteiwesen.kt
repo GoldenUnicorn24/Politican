@@ -54,7 +54,7 @@ object Parteiwesen {
             AmtTyp.LANDESVORSTAND -> if (a.isEmpty() && !exp) "Der Landesparteitag wählt nur Personen mit Vorstands- oder Mandatserfahrung." else if (dabei < 730 && !pa.eigene) "Dafür musst du zwei Jahre Mitglied sein." else null
             AmtTyp.LANDESVORSITZ -> if (a.none { it in setOf(AmtTyp.LANDESVORSTAND, AmtTyp.MDL, AmtTyp.MDB, AmtTyp.LANDESMINISTER, AmtTyp.MINISTER, AmtTyp.MP, AmtTyp.KANZLER, AmtTyp.BUNDESVORSTAND) }) "Dafür brauchst du einen Sitz im Landesvorstand oder ein Parlamentsmandat." else if (dabei < 1460 && !pa.eigene) "Der Landesverband erwartet mindestens vier Jahre Mitgliedschaft." else null
             AmtTyp.BUNDESVORSTAND -> if (a.none { it.rang >= 30 }) "Dafür brauchst du ein Amt oder Mandat auf Landesebene." else if (dabei < 1460 && !pa.eigene) "Üblich sind mindestens vier Jahre Mitgliedschaft." else null
-            AmtTyp.PARTEIVORSITZ -> if (a.none { it.rang >= 45 }) "Dafür brauchst du Landesvorsitz, Bundesvorstand oder ein Bundestagsmandat." else if (dabei < 2550 && !pa.eigene) "Für den Bundesvorsitz erwarten die Delegierten lange Parteierfahrung (sieben Jahre)." else null
+            AmtTyp.PARTEIVORSITZ -> if (a.none { it.rang >= 45 }) "Dafür brauchst du Landesvorsitz, Bundesvorstand oder ein Bundestagsmandat." else if (dabei < 2550 && !pa.eigene) "Für den Bundesvorsitz erwarten die Delegierten lange Parteierfahrung (sieben Jahre)." else if (!pa.eigene && s.aemterVon(ICH).none { it.typ.rang >= 45 && s.tag - it.seit >= 540 }) "Die Delegierten erwarten mindestens anderthalb Jahre Bewährung in einem Spitzenamt oder Bundestagsmandat." else null
             else -> "Dieses Amt wird nicht durch Wahl vergeben."
         }
     }

@@ -9,7 +9,7 @@ object Oekonomie {
     val SEKTOREN = linkedMapOf("Industrie" to 20.4, "Öffentliches, Bildung, Gesundheit" to 18.7, "Handel, Verkehr, Gastgewerbe" to 15.9, "Unternehmensdienste" to 11.5, "Immobilien" to 10.0, "Bau" to 6.1, "Information" to 5.0, "Energie und Wasser" to 4.3, "Finanzen" to 4.0, "Sonstige Dienste" to 3.3, "Landwirtschaft" to 0.8)
 
     /** Volkswirtschaft und Bundeshaushalt zum Stichtag. Alle Zahlen stehen mit Quelle und Einordnung in `wirtschaft.txt`. */
-    fun start(ds: Int, sz: Szenario, tag: Tag): Wirtschaft {
+    fun start(ds: Int, sz: Szenario, tag: Tag, rueckblick: Boolean = false): Wirtschaft {
         fun k(id: String) = Daten.wert(id, ds)
         val ausgaben = Daten.kennzahlen.keys.filter { it.startsWith("haushalt:") }.map { it.drop(9) }.filter { it !in setOf("zinsen", "steuern", "sonstige") }.associateWith { k("haushalt:$it") }.filterValues { it > 0 }
         val h = Haushalt(tag.datum.year, ausgaben.toMutableMap(), k("haushalt:zinsen"), k("haushalt:steuern"), k("haushalt:sonstige"), 0.0); h.nka = (-h.saldo).r1()
@@ -23,8 +23,17 @@ object Oekonomie {
         w.strukturell["restschuld"] = gesamt - bund; w.strukturell["ausnahme"] = k("ausnahme")
         if (ds >= 202505) { w.strukturell["neutral"] = h.nka; w.strukturell["bereichsausnahme"] = 1.0 }
         val monate = tag.datum.monthValue - 1; w.ausgegeben = h.summeAusgaben * monate / 12; w.eingenommen = (h.steuern + h.sonstige) * monate / 12
+        // Frühere Stichtage als belegte Vergleichspunkte der Zeitreihen.
+        if (rueckblick) for (l in Daten.lagen.filter { it.stichtag < tag }.sortedBy { it.stichtag }) {
+            fun x(id: String) = Daten.wert(id, l.id)
+            w.verlauf += Messpunkt(l.stichtag, mapOf("wachstum" to x("wachstum"), "inflation" to x("inflation"), "alq" to x("arbeitslosigkeit"), "bip" to x("bip"), "schulden" to x("schuldenGesamt"), "quote" to (x("schuldenGesamt") / x("bip") * 100).r1(), "saldo" to -(x("haushalt:zinsen") + ausgabenSumme(l.id) - x("haushalt:steuern") - x("haushalt:sonstige")).r1(), "vertrauen" to w.vertrauen, "energie" to 100.0, "zins" to x("leitzins")) + w.ind)
+        }
         messen(w, tag); return w
     }
+    /** Messpunkte ab Spielbeginn; davor liegen nur einzelne belegte Vergleichswerte. */
+    fun modellverlauf(s: Spielstand) = s.wirtschaft.verlauf.filter { Daten.lagen.none { l -> l.stichtag == it.tag && it.tag < Daten.lage(s.szenario.datensatz).stichtag } }
+    fun rueckblick(s: Spielstand) = s.wirtschaft.verlauf.filter { Daten.lagen.any { l -> l.stichtag == it.tag && it.tag < Daten.lage(s.szenario.datensatz).stichtag } }
+    private fun ausgabenSumme(ds: Int) = Daten.kennzahlen.values.filter { it.id.startsWith("haushalt:") && it.id.drop(9) !in setOf("zinsen", "steuern", "sonstige") }.sumOf { it.werte[ds] ?: 0.0 }
 
     fun land(l: LandtagDaten, ds: Int): LandStand {
         val ks = Daten.wahlkreise(ds).filter { it.land == l.land }; val wkEw = ks.sumOf { it.ew }.toDouble(); val amtlich = Daten.laender.getValue(l.land to ds); val ew = amtlich.ew; val bip = amtlich.bip; val alq = ks.sumOf { it.alq * it.ew } / wkEw

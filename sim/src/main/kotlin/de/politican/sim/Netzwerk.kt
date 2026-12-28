@@ -111,7 +111,7 @@ object Netzwerk {
             return Ergebnis(false, grund, f)
         }
         if (a.treffen) {
-            val t = termin(s, p, a, eigen = true); notiz(s, p, "${wer(p)} sagt zu: ${a.titel.replace(" einladen", "")} am ${t.tag.mitWochentag()}.", a.titel)
+            val t = termin(s, p, a, eigen = true); notiz(s, p, "${wer(p)} sagt zu: ${t.titel.substringBefore(" mit ")} am ${t.tag.mitWochentag()}.", a.titel)
             return Ergebnis(true, "Zusage: ${t.titel} am ${t.tag.kurz()}.", f)
         }
         val vorher = b.stufe
@@ -149,13 +149,17 @@ object Netzwerk {
         if (erste) { b.seit = s.tag }
         val mal = b.gemeinsam[art] ?: 0; b.gemeinsam[art] = mal + 1; b.begegnungen++; if (a?.persoenlich == true || art == "treffen" || art == "besuch") b.persoenlich++
         // Wiederholung nutzt sich ab, Abwechslung trägt weiter. Übereinstimmung hilft, ist aber keine Bedingung.
-        val e = einigkeit(s, p); val h = harmonie(s, p); val f = richtung * (0.72 + e / 360.0 + (h - 60) / 200.0 + s.spieler.attr[Attr.EMPATHIE.ordinal] / 500.0) / (1 + mal * 0.05)
+        val e = einigkeit(s, p); val h = harmonie(s, p); val f = richtung * (0.72 + e / 360.0 + (h - 60) / 200.0 + s.spieler.attr[Attr.EMPATHIE.ordinal] / 500.0) / (1 + mal * 0.05) / enge(s, p)
         fun plus(alt: Int, x: Double, decke: Int) = if (x >= 0) (alt + (x * (1.12 - alt / decke.toDouble()).coerceIn(0.08, 1.0) + s.zufall(100) / 100.0).toInt()).coerceIn(0, maxOf(decke, alt)) else (alt + x.toInt()).coerceIn(0, 100)
         val sy = a?.sympathie ?: 3; val ve = a?.vertrauen ?: 2; val re = a?.respekt ?: 2; val ar = a?.arbeit ?: 4
         b.sympathie = plus(b.sympathie, (sy + qualitaet * 0.5) * f, 74 + h / 4); b.vertrauen = plus(b.vertrauen, (ve + qualitaet * 0.4) * f, 94); b.respekt = plus(b.respekt, (re + qualitaet * 0.6) * f, 96); b.arbeit = plus(b.arbeit, (ar + qualitaet * 0.5) * f, 98)
         b.einig = e; p.zuletzt = s.tag; b.verlauf.add(0, Erinnerung(s.tag, titel(art), if (richtung < 0) -3 else if (a?.persoenlich == true) 5 else 3)); while (b.verlauf.size > 24) b.verlauf.removeAt(b.verlauf.lastIndex)
         pruefeStufe(s, p)
     }
+
+    /** Zeit für enge Beziehungen ist begrenzt: Wer viele Vertraute hat, kommt mit neuen langsamer voran. */
+    fun vertraute(s: Spielstand) = s.personen.values.count { it.kreis == Kreis.POLITIK && it.id != ICH && stufe(it) >= VERTRAUT }
+    private fun enge(s: Spielstand, p: Person) = if (p.kreis != Kreis.POLITIK) 1.0 else 1 + (vertraute(s) - 3).coerceAtLeast(0) * 0.25
 
     class Bedingung(val text: String, val ist: Int, val soll: Int) { val erfuellt get() = ist >= soll }
     /** Bedingungen der nächsten Stufe, so auch in der Oberfläche sichtbar. */
@@ -166,7 +170,7 @@ object Netzwerk {
             UNBEKANNT -> listOf(Bedingung("Erste Begegnung", b.begegnungen, 1))
             BEKANNT -> listOf(Bedingung("Begegnungen", b.begegnungen, 3), Bedingung("Arbeitsbeziehung", b.arbeit, 14), Bedingung("Respekt", b.respekt, 44))
             BERUFLICH -> listOf(Bedingung("Begegnungen", b.begegnungen, 6), Bedingung("Verschiedene Anlässe", b.gemeinsam.size, 3), Bedingung("Vertrauen", b.vertrauen, 52), Bedingung("Respekt", b.respekt, 50), Bedingung("Tage seit Kennenlernen", tage, 90))
-            VERTRAUT -> listOf(Bedingung("Persönliche Treffen", b.persoenlich, 4), Bedingung("Sympathie", b.sympathie, 68), Bedingung("Vertrauen", b.vertrauen, 66), Bedingung("Tage seit Kennenlernen", tage, 210))
+            VERTRAUT -> listOf(Bedingung("Persönliche Treffen", b.persoenlich, 4), Bedingung("Sympathie", b.sympathie, 68), Bedingung("Vertrauen", b.vertrauen, 66), Bedingung("Tage seit Kennenlernen", tage, 300))
             else -> emptyList()
         }
     }
@@ -234,7 +238,7 @@ object Netzwerk {
     /** Reale Personen erhalten keine erfundene wörtliche Rede, nur eine als Simulation gekennzeichnete Notiz. */
     fun wer(p: Person) = if (p.kreis == Kreis.POLITIK) p.name else p.vor
     private fun notiz(s: Spielstand, p: Person, t: String, anlass: String) {
-        val th = s.threads.getOrPut(p.id) { Thread(p.id) }; if (anlass.isNotBlank()) th.nachrichten += Nachricht(s.tag, true, anlass)
+        val th = s.threads.getOrPut(p.id) { Thread(p.id) }; if (anlass.isNotBlank()) th.nachrichten += Nachricht(s.tag, true, anlass, hinweis = true)
         th.nachrichten += Nachricht(s.tag, false, if (p.real) "(Simulation) $t" else t, hinweis = p.real || anlass.isNotBlank()); if (anlass.isBlank()) th.ungelesen++; th.archiviert = false; th.optionen = Kontakte.standardoptionen(s, p); while (th.nachrichten.size > 80) th.nachrichten.removeAt(0)
     }
 

@@ -36,6 +36,12 @@ class AblageTest {
         val a = ablage(); val s = Neu.spiel(6).s; a.speichere(s); val n = a.dupliziere(s.uuid); a.benenne(n, "Zweiter Versuch"); assertNotEquals(s.uuid, n)
         assertEquals("Zweiter Versuch", a.lade(n).stand.titel); assertNotEquals("Zweiter Versuch", a.lade(s.uuid).stand.titel); assertEquals(a.lade(s.uuid).stand.tag, a.lade(n).stand.tag)
     }
+    @Test fun alterStandBleibtVorDerUmstellungErhalten() {
+        val a = ablage(); val roh = File("../sim/src/test/resources/saves/v102_kanzler.politican").readBytes(); assertEquals(1, Speicher.version(roh)); val id = Speicher.lies(roh).uuid
+        val d = File(tmp.root, "staende/$id").apply { mkdirs() }; File(d, "stand.dat").writeBytes(roh); val g = Spiel(a.lade(id).stand); g.tagBeenden(); a.speichere(g.s); g.tagBeenden(); a.speichere(g.s); a.lade(id)
+        assertArrayEquals(roh, a.original(id)); assertEquals(SCHEMA, Speicher.version(a.roh(id))); assertEquals(g.s.tag, a.lade(id).stand.tag)
+        val n = Neu.spiel(5).s; a.speichere(n); a.lade(n.uuid); assertFalse(a.hatOriginal(n.uuid))
+    }
     @Test fun fremdeDateiWirdAbgelehnt() { try { Speicher.lies("kein Spielstand".toByteArray()); fail() } catch (e: Speicher.Fehler) { assertTrue(e.message!!.isNotBlank()) } }
     @Test fun messwerteSpeichernUndLaden() {
         val a = ablage(); val s = Speicher.lies(Lagen.laufbahn); a.speichere(s); a.lade(s.uuid)

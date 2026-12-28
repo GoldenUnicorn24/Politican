@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
 class BedienungTest {
     @get:Rule val regel = createAndroidComposeRule<MainActivity>()
     private val m get() = regel.activity.modell
-    @Before fun vor() { synchronLaden = true; politikTab = 0; weltTab = 0; editorZuruecksetzen(); regel.runOnUiThread { m.zeigeOptionen(Optionen("hell", 1f, true)) } }
+    @Before fun vor() { synchronLaden = true; politikTab = 0; weltTab = 0; kontakteTab = 0; editorZuruecksetzen(); regel.runOnUiThread { m.zeigeOptionen(Optionen("hell", 1f, true)) } }
     private fun tippe(t: String) { regel.onAllNodesWithText(t).onFirst().performClick(); regel.waitForIdle() }
     private fun rolleZu(t: String) { regel.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(t)); regel.waitForIdle() }
     private fun warte(b: () -> Boolean) = regel.waitUntil(60_000) { b() }
@@ -41,7 +41,7 @@ class BedienungTest {
         // Zurück darf keine Eingaben verlieren.
         tippe("Zurück"); regel.onNodeWithText("Aylin").assertExists(); tippe("Weiter")
         regel.onNodeWithText("Sozialdemokratische Partei Deutschlands").performScrollTo().performClick(); tippe("Weiter"); tippe("Weiter"); regel.onNodeWithText("Aylin Brandt").assertExists(); tippe("Laufbahn beginnen")
-        warte { m.spiel != null && m.stapel.last() is Ziel.Haupt }; assertEquals("Aylin", m.s.spieler.vor); assertEquals("spd", m.s.spieler.partei); assertEquals(tag(2024, 1, 1), m.s.tag)
+        warte { m.spiel != null && m.stapel.last() is Ziel.Haupt }; assertEquals("Aylin", m.s.spieler.vor); assertEquals("spd", m.s.spieler.partei); assertEquals(Daten.lagen.first().stichtag, m.s.tag)
         regel.onNodeWithText("Dein erster Tag").assertExists(); tippe("Erste Tätigkeit wählen"); tippe("Infostand betreuen"); assertEquals(2, Aktionen.frei(m.s))
         regel.onNodeWithContentDescription("Zurück").performClick(); val t = m.s.tag; tippe("Tag beenden"); assertEquals(t + 1, m.s.tag)
         // Speichern, zum Start, fortsetzen.
@@ -50,6 +50,19 @@ class BedienungTest {
     @Test fun parteigruendungUeberFormular() {
         regel.runOnUiThread { m.uebernimm(Neu.spiel(9, partei = null, weg = "buerger"), listOf(Ziel.Haupt(1))) }; tippe("Eigene Partei gründen"); val f = regel.onAllNodes(hasSetTextAction()); f[0].performTextInput("Bewegung Klartext"); f[1].performTextInput("BKT"); regel.waitForIdle()
         regel.onAllNodes(hasText("Partei gründen") and hasClickAction()).onLast().performClick(); regel.waitForIdle(); assertEquals("BKT", m.s.meinePartei!!.kurz); assertTrue(m.s.meinePartei!!.eigene); regel.onAllNodesWithText("BKT").onFirst().assertExists()
+    }
+    /** Kontaktweg mit realer Person: suchen, Profil, Aussicht lesen, anfragen, Rückmeldung mit Gründen. */
+    @Test fun kontaktAufnehmenUeberSuche() {
+        for (n in listOf("Siegmund", "Weidel")) {
+            val g = Neu.spiel(9, ds = 202612); regel.runOnUiThread { kontakteTab = 2; m.uebernimm(g, listOf(Ziel.Haupt(3))) }; regel.waitForIdle(); regel.onNode(hasSetTextAction()).performTextReplacement(n); regel.waitForIdle()
+            val p = g.s.personen.values.first { it.real && it.nach == n }; tippe(p.name); assertEquals(Ziel.PersonZ(p.id), m.stapel.last()); tippe("Kontakt aufnehmen"); regel.onAllNodesWithText("Kontakt aufnehmen").onLast().performClick(); regel.waitForIdle()
+            assertNotNull(p.beziehung); assertTrue(p.beziehung!!.zuletztJe.containsKey("anfrage")); assertTrue(m.meldung!!.text.length > 20)
+        }
+    }
+    @Test fun heuteFuehrtZurHauptsache() { val g = Neu.spiel(9, ds = 202612); g.s.ich.belegt = 0; g.s.ich.energie = 90; g.s.termine.clear(); g.s.entscheidungen.clear(); g.s.ich.buero.aufgaben += Aufgabe("t1", "ortsarbeit", "Neue Mitglieder begrüßen", "Zwei Neue suchen Anschluss.", g.s.tag, g.s.tag + 5); regel.runOnUiThread { m.uebernimm(g) }; regel.waitForIdle(); regel.onNodeWithText("Als Nächstes").assertExists(); tippe("Jetzt erledigen"); assertEquals(1, m.s.ich.buero.erledigt); assertEquals(2, Aktionen.frei(m.s)) }
+    @Test fun szenarioWaehlen() {
+        tippe("Neue Laufbahn beginnen"); for (l in Daten.lagen) regel.onNodeWithText(l.stichtag.text(), substring = true).assertExists(); regel.onNodeWithText("Ampeljahr").performScrollTo().performClick(); regel.waitForIdle(); assertEquals(2024, editorFuerTest().datensatz()); assertEquals(tag(2024, 1, 1), editorFuerTest().start())
+        regel.onNodeWithText("Schnellstart mit Zufallsprofil").performScrollTo().performClick(); regel.waitForIdle(); assertEquals(2, editorFuerTest().schritt); assertTrue(editorFuerTest().vor.isNotBlank())
     }
     @Test fun nachrichtSchreiben() {
         val g = Neu.spiel(9); val id = g.s.threads.keys.first(); val n = g.s.threads.getValue(id).nachrichten.size; regel.runOnUiThread { m.uebernimm(g, listOf(Ziel.Haupt(3), Ziel.Chat(id))) }; regel.waitForIdle()
@@ -61,12 +74,12 @@ class BedienungTest {
     /** Öffnet jedes Ziel in mehreren Spiellagen und prüft Titel, Zurück-Weg und beschriftete Schaltflächen. */
     @Test fun alleSeitenOeffnen() {
         for (b in listOf(Lagen.anfang, Lagen.laufbahn, Lagen.kanzler)) { val g = Lagen.spiel(b); val s = g.s
-            val ziele = listOf(Ziel.Kalender, Ziel.Aktionen, Ziel.Entscheidungen, Ziel.Gruenden, Ziel.ParteiAufbau, Ziel.Gremien, Ziel.Wahlarchiv, Ziel.Umfragen, Ziel.Kampagne, Ziel.Haushalt, Ziel.Kabinett, Ziel.Rathaus, Ziel.Medien, Ziel.PartnerNeu, Ziel.Finanzen, Ziel.Lebenslauf, Ziel.Entwicklung, Ziel.Bilanz, Ziel.Wohnen, Ziel.Optionen, Ziel.Quellen, Ziel.Glossar, Ziel.Staende, Ziel.Koalition("BT"), Ziel.ParlamentZ("BT"), Ziel.ParlamentZ("BR"), Ziel.ParlamentZ("EP"), Ziel.ParlamentZ("LT-HH")) + Ebene.entries.filter { it != Ebene.EU }.map { Ziel.GesetzNeu(it) } + s.parteien.keys.map { Ziel.ParteiZ(it) } + s.laender.keys.map { Ziel.Bundesland(it) } + listOf("FRA", "USA", "UKR", "TUV", "XKX").map { Ziel.Land(it) } + s.wahlen.take(6).flatMap { listOf(Ziel.Wahl(it.id), Ziel.Wahlabend(it.id)) } + s.vorlagen.take(5).map { Ziel.VorlageZ(it.id) } + s.news.take(4).map { Ziel.ArtikelZ(it.id) } + s.personen.keys.take(12).flatMap { listOf(Ziel.PersonZ(it), Ziel.Chat(it)) }
+            val ziele = listOf(Ziel.Kalender, Ziel.Aktionen, Ziel.Entscheidungen, Ziel.Gruenden, Ziel.ParteiAufbau, Ziel.Gremien, Ziel.Wahlarchiv, Ziel.Umfragen, Ziel.Kampagne, Ziel.Haushalt, Ziel.Kabinett, Ziel.Rathaus, Ziel.Medien, Ziel.PartnerNeu, Ziel.Finanzen, Ziel.Lebenslauf, Ziel.Entwicklung, Ziel.Bilanz, Ziel.Wohnen, Ziel.Optionen, Ziel.Quellen, Ziel.Glossar, Ziel.Datenstand, Ziel.Buero, Ziel.Landesetat, Ziel.Zeitstrahl, Ziel.Staende, Ziel.Koalition("BT"), Ziel.ParlamentZ("BT"), Ziel.ParlamentZ("BR"), Ziel.ParlamentZ("EP"), Ziel.ParlamentZ("LT-HH")) + Ebene.entries.filter { it != Ebene.EU }.map { Ziel.GesetzNeu(it) } + s.parteien.keys.map { Ziel.ParteiZ(it) } + s.laender.keys.map { Ziel.Bundesland(it) } + listOf("FRA", "USA", "UKR", "TUV", "XKX").map { Ziel.Land(it) } + s.wahlen.take(6).flatMap { listOf(Ziel.Wahl(it.id), Ziel.Wahlabend(it.id)) } + s.vorlagen.take(5).map { Ziel.VorlageZ(it.id) } + s.news.take(4).map { Ziel.ArtikelZ(it.id) } + (s.personen.keys.take(8) + s.personen.values.filter { it.real }.take(4).map { it.id } + Netzwerk.suche(s, gruppe = "bt", max = 900).filter { it.person == null }.take(2).map { it.id }).flatMap { listOf(Ziel.PersonZ(it), Ziel.Chat(it)) }
             for (z in ziele) { regel.runOnUiThread { m.uebernimm(g, listOf(Ziel.Haupt(0), z)) }; regel.waitForIdle()
                 val ohne = regel.onAllNodes(hasClickAction()).fetchSemanticsNodes().filter { n -> n.config.getOrNull(SemanticsActions.OnClick) != null && n.config.getOrNull(SemanticsProperties.ContentDescription).isNullOrEmpty() && n.config.getOrNull(SemanticsProperties.Text).isNullOrEmpty() && n.config.getOrNull(SemanticsProperties.EditableText) == null }
                 assertTrue("$z: unbeschriftete Schaltfläche", ohne.isEmpty())
                 regel.runOnUiThread { assertTrue(m.zurueck()) }; assertEquals(Ziel.Haupt(0), m.stapel.last()) }
-            for (t in 0..4) for (u in 0..4) { regel.runOnUiThread { politikTab = u; weltTab = u; m.uebernimm(g, listOf(Ziel.Haupt(t))) }; regel.waitForIdle() } }
+            for (t in 0..4) for (u in 0..4) { regel.runOnUiThread { politikTab = u; weltTab = u; kontakteTab = u % 3; m.uebernimm(g, listOf(Ziel.Haupt(t))) }; regel.waitForIdle() } }
     }
     @Test fun keineBerechtigungen() { val p = regel.activity.packageManager.getPackageInfo("de.politican.game", PackageManager.GET_PERMISSIONS); assertFalse(p.requestedPermissions.orEmpty().any { it == Manifest.permission.INTERNET || it.startsWith("android.permission.") }) }
     /** Beantwortet die zuletzt geöffnete Systemauswahl mit einer Datei. */

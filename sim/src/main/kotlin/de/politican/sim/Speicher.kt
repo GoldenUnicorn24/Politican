@@ -22,6 +22,8 @@ object Speicher {
         val f = (o["format"] as? JsonPrimitive)?.contentOrNull; if (f != format) throw Fehler(if (f == null) "Das ist kein Politican-Export." else "Diese Datei enthält etwas anderes ($f).")
         return o
     }
+    /** Schema einer Datei, ohne sie ganz zu entpacken. 0, wenn nicht erkennbar. */
+    fun version(b: ByteArray): Int = runCatching { GZIPInputStream(ByteArrayInputStream(b)).use { g -> val p = ByteArray(200); var n = 0; while (n < p.size) { val r = g.read(p, n, p.size - n); if (r < 0) break; n += r }; Regex("\"schema\":(\\d+)").find(String(p, 0, n, Charsets.UTF_8))!!.groupValues[1].toInt() } }.getOrDefault(0)
     fun lies(b: ByteArray): Spielstand {
         val o = entpacke(b, FORMAT); val v = o["schema"]?.jsonPrimitive?.intOrNull ?: throw Fehler("Die Versionsangabe fehlt."); if (v > SCHEMA) throw Fehler("Dieser Spielstand stammt aus einer neueren Version (Schema $v). Bitte aktualisiere Politican.")
         val st = migriere(o["stand"]?.jsonObject ?: throw Fehler("Der Spielstand ist leer."), v)

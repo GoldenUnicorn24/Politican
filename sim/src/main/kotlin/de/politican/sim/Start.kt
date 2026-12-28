@@ -107,7 +107,7 @@ object Start {
         else Wahlrecht(630, 5.0, 3, true, "Bundeswahlgesetz mit Maßgabe des Bundesverfassungsgerichts vom 30.07.2024: 630 Sitze, Zweitstimmendeckung, Grundmandatsklausel gilt fort.")
         val s = Spielstand(uuid = n.uuid.ifBlank { UUID(n.seed, n.seed * 31 + n.vor.hashCode()).toString() }, titel = "${n.vor} ${n.nach}", szenario = sz, tag = basisTag, seed = n.seed, rng = n.seed, ich = spieler,
             personen = linkedMapOf(ICH to ichPerson), parteien = parteien, aemter = mutableListOf(), parlamente = linkedMapOf(), regierungen = linkedMapOf(), wahlrecht = recht,
-            wirtschaft = Oekonomie.start(ds, sz, basisTag), laender = linkedMapOf(), gemeinden = linkedMapOf(), welt = Aussen.start(ds, sz, basisTag), wehr = Wehrwesen.start(ds))
+            wirtschaft = Oekonomie.start(ds, sz, basisTag, versatz == 0), laender = linkedMapOf(), gemeinden = linkedMapOf(), welt = Aussen.start(ds, sz, basisTag), wehr = Wehrwesen.start(ds))
         // Parlamente
         fun sitze(m: Map<String, Int>): MutableMap<String, Int> { val r = LinkedHashMap<String, Int>(); m.forEach { (k, v) -> r.merge(pid(k), v, Int::plus) }; return r }
         fun v(t: Tag) = t.plusJahre(versatz)
@@ -150,6 +150,8 @@ object Start {
         Medien.eroeffnung(s)
         repeat(3) { Waehler.umfrage(s) }
         val letzte = s.umfragen.toList(); s.umfragen.clear(); letzte.forEachIndexed { i, u -> s.umfragen += Umfrage(basisTag - 5 - i * 9, u.institut, u.werte, u.n, u.ebene) }
+        // Am Stichtag selbst zeigt das Spiel den belegten Mittelwert, erst danach simulierte Umfragen.
+        if (!fiktiv && versatz == 0 && sz.umfragen.isEmpty()) s.umfragen.add(0, Umfrage(basisTag, "Mittel veröffentlichter Umfragen", umfr.mapValues { it.value.r1() }, 0))
         // Individueller Starttag: Die Welt läuft vom Stichtag bis zum gewählten Tag modelliert vor. Das ist Alternativgeschichte, keine spätere Tatsache.
         if (sz.start > basisTag) { val m = Spiel(s); while (s.tag < sz.start) m.vorlauf(); s.entscheidungen.clear(); s.ich.stress = 20; s.ich.energie = 85; s.ich.konto = n.konto; s.ich.erspartes = n.erspartes }
         Kontakte.begruessung(s)

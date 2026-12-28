@@ -59,7 +59,7 @@ fun Hauptseite(ui: Ui, tab: Int, inhalt: @Composable () -> Unit) {
             // Beschriftung der Hauptziele wächst nur begrenzt mit, damit sie nie abgeschnitten wird.
             CompositionLocalProvider(LocalDensity provides Density(dichte.density, dichte.fontScale.coerceAtMost(1.12f))) { Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 6.dp, vertical = 2.dp), Arrangement.SpaceAround) {
                 val un = s.threads.values.filter { !it.archiviert }.sumOf { it.ungelesen }
-                listOf(Triple("Überblick", Sym.Haus, Sym.HausVoll), Triple("Politik", Sym.Politik, Sym.PolitikVoll), Triple("Welt", Sym.Welt, Sym.WeltVoll), Triple("Kontakte", Sym.Kontakte, Sym.KontakteVoll), Triple("Privat", Sym.Privat, Sym.PrivatVoll)).forEachIndexed { i, (n, a, b) ->
+                listOf(Triple("Heute", Sym.Haus, Sym.HausVoll), Triple("Politik", Sym.Politik, Sym.PolitikVoll), Triple("Welt", Sym.Welt, Sym.WeltVoll), Triple("Kontakte", Sym.Kontakte, Sym.KontakteVoll), Triple("Privat", Sym.Privat, Sym.PrivatVoll)).forEachIndexed { i, (n, a, b) ->
                     val an = i == tab; Column(Modifier.weight(1f).clip(RundKlein).clickable(role = Role.Tab) { ui.m.haupt(i) }.semantics { selected = an; if (i == 3 && un > 0) contentDescription = "Kontakte, $un ungelesen" }.padding(vertical = 5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Box { Icon(if (an) b else a, if (an) f.akzent else f.tinte2, 24.dp); if (i == 3 && un > 0) Box(Modifier.align(Alignment.TopEnd).offset(4.dp, (-1).dp).size(9.dp).clip(CircleShape).background(f.schlecht)) }; T(n, Schrift.marke, if (an) f.akzent else f.tinte2, zeilen = 1) } }
             } }
@@ -72,7 +72,7 @@ fun Hauptseite(ui: Ui, tab: Int, inhalt: @Composable () -> Unit) {
             for ((n, t) in listOf("Eine Woche" to 7, "Ein Monat" to 30, "Ein Vierteljahr" to 91)) { Linie(50.dp); Zeile(n, "bis ${(s.tag + t).text()}", vorn = { Icon(Sym.Vor, f.akzent) }) { zeit = false; ui.m.weiter(t) } } }
         Spacer(Modifier.height(12.dp)); Schalter("Termine automatisch wahrnehmen", "termine" in s.ich.delegation, "Wenn Zeit und Energie reichen") { ui.tu(Befehl.Delegation("termine", it), still = true) }
     }
-    if (menue) Blatt({ menue = false }, s.spieler.name) { Block { for ((n, v, z) in listOf(Triple("Speichern und zum Startbildschirm", Sym.Raus, null), Triple("Spielstände", Sym.Diskette, Ziel.Staende), Triple("Einstellungen", Sym.Zahnrad, Ziel.Optionen), Triple("Begriffe erklärt", Sym.Buch, Ziel.Glossar), Triple("Quellen und Lizenzen", Sym.Info, Ziel.Quellen))) { Zeile(n, vorn = { Icon(v, f.akzent) }) { menue = false; if (z == null) ui.m.zumStart() else ui.zu(z) }; Linie(50.dp) } } }
+    if (menue) Blatt({ menue = false }, s.spieler.name) { Block { for ((n, v, z) in listOf(Triple("Speichern und zum Startbildschirm", Sym.Raus, null), Triple("Spielstände", Sym.Diskette, Ziel.Staende), Triple("Einstellungen", Sym.Zahnrad, Ziel.Optionen), Triple("Begriffe erklärt", Sym.Buch, Ziel.Glossar), Triple("Zeitstrahl", Sym.Uhr, Ziel.Zeitstrahl), Triple("Daten und Modell", Sym.Info, Ziel.Datenstand))) { Zeile(n, vorn = { Icon(v, f.akzent) }) { menue = false; if (z == null) ui.m.zumStart() else ui.zu(z) }; Linie(50.dp) } } }
 }
 private var menue by mutableStateOf(false)
 

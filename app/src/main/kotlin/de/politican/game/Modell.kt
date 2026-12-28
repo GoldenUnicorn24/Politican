@@ -18,9 +18,9 @@ class PoliticanApp : Application()
 
 /** Navigationsziele. Der Stapel liegt im Modell und übersteht Konfigurationswechsel. */
 sealed class Ziel(val key: String) {
-    data object Start : Ziel("start"); data object Neu : Ziel("neu"); data object Staende : Ziel("staende"); data object Optionen : Ziel("optionen"); data object Quellen : Ziel("quellen"); data object Glossar : Ziel("glossar")
+    data object Start : Ziel("start"); data object Neu : Ziel("neu"); data object Staende : Ziel("staende"); data object Optionen : Ziel("optionen"); data object Quellen : Ziel("quellen"); data object Glossar : Ziel("glossar"); data object Datenstand : Ziel("datenstand")
     data class Haupt(val tab: Int) : Ziel("haupt$tab")
-    data object Kalender : Ziel("kalender"); data object Aktionen : Ziel("aktionen"); data object Entscheidungen : Ziel("entscheidungen")
+    data object Kalender : Ziel("kalender"); data object Aktionen : Ziel("aktionen"); data object Entscheidungen : Ziel("entscheidungen"); data object Buero : Ziel("buero"); data object Landesetat : Ziel("landesetat"); data object Zeitstrahl : Ziel("zeitstrahl")
     data class ParteiZ(val id: String) : Ziel("partei$id"); data object Gruenden : Ziel("gruenden"); data object ParteiAufbau : Ziel("aufbau"); data object Gremien : Ziel("gremien")
     data class PersonZ(val id: String) : Ziel("person$id"); data class Chat(val id: String) : Ziel("chat$id")
     data class Wahl(val id: String) : Ziel("wahl$id"); data class Wahlabend(val id: String) : Ziel("abend$id"); data object Wahlarchiv : Ziel("wahlarchiv"); data object Umfragen : Ziel("umfragen"); data object Kampagne : Ziel("kampagne")

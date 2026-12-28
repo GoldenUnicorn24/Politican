@@ -53,7 +53,7 @@ fun Wurzel(m: Modell) {
     Box(Modifier.fillMaxSize().background(f.papier)) {
         if (fo != null) Zeitraffer(m, fo) else Box(Modifier.fillMaxSize().widthIn(max = 720.dp).align(Alignment.TopCenter)) {
             val ruhig = LocalRuhig.current
-            AnimatedContent(z, transitionSpec = { if (ruhig) EnterTransition.None togetherWith ExitTransition.None else fadeIn(tween(160)) togetherWith fadeOut(tween(90)) }, label = "", contentKey = { it.key }) { ziel -> halter.SaveableStateProvider(ziel.key) { val g = m.spiel; if (g == null || ziel is Ziel.Start || ziel is Ziel.Neu || ziel is Ziel.Staende || ziel is Ziel.Optionen || ziel is Ziel.Quellen || ziel is Ziel.Glossar) Vorspann(m, ziel) else key(ziel.key) { Bildschirm(Ui(m, g.s, rev), ziel) } } }
+            AnimatedContent(z, transitionSpec = { if (ruhig) EnterTransition.None togetherWith ExitTransition.None else fadeIn(tween(160)) togetherWith fadeOut(tween(90)) }, label = "", contentKey = { it.key }) { ziel -> halter.SaveableStateProvider(ziel.key) { val g = m.spiel; if (g == null || ziel is Ziel.Start || ziel is Ziel.Neu || ziel is Ziel.Staende || ziel is Ziel.Optionen || ziel is Ziel.Quellen || ziel is Ziel.Glossar || ziel is Ziel.Datenstand) Vorspann(m, ziel) else key(ziel.key) { Bildschirm(Ui(m, g.s, rev), ziel) } } }
         }
         m.laedt?.let { Box(Modifier.fillMaxSize().background(f.papier.copy(alpha = 0.94f)).clickable(enabled = false) {}, Alignment.Center) { Column(horizontalAlignment = Alignment.CenterHorizontally) { T(it, Schrift.titel); Spacer(Modifier.height(16.dp)); LinearProgressIndicator(Modifier.width(180.dp), color = f.akzent, trackColor = f.flaeche2) } } }
         m.meldung?.let { Rueckmeldung(m, it, Modifier.align(Alignment.BottomCenter)) }

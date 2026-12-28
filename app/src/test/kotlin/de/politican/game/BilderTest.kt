@@ -18,9 +18,9 @@ import org.robolectric.annotation.Config
 
 /** Fertige Spielstände für Oberflächentests, einmal je JVM berechnet. */
 object Lagen {
-    val anfang by lazy { Speicher.schreibe(Neu.spiel(7, partner = null).s) }
+    val anfang by lazy { Speicher.schreibe(Neu.spiel(7, partner = null, ds = 202612).s) }
     val laufbahn by lazy { val b = Bot(Neu.spiel(3, partei = "spd")); b.jahre(6); Speicher.schreibe(b.s) }
-    val kanzler by lazy { val b = Bot(Neu.spiel(5, partei = "cdu", modus = Modus.SANDBOX, startamt = "KANZLER")); b.jahre(1); Speicher.schreibe(b.s) }
+    val kanzler by lazy { val b = Bot(Neu.spiel(5, partei = "cdu", modus = Modus.SANDBOX, startamt = "KANZLER", ds = 202612)); b.jahre(1); Speicher.schreibe(b.s) }
     fun spiel(b: ByteArray) = Spiel(Speicher.lies(b))
 }
 
@@ -28,7 +28,7 @@ object Lagen {
 class BilderTest {
     @get:Rule val regel = createAndroidComposeRule<MainActivity>()
     private val ordner = System.getProperty("politican.bilder") ?: "build/bilder"
-    @Before fun vor() { synchronLaden = true; politikTab = 0; weltTab = 0; editorZuruecksetzen() }
+    @Before fun vor() { synchronLaden = true; politikTab = 0; weltTab = 0; kontakteTab = 0; editorZuruecksetzen() }
 
     @OptIn(ExperimentalRoborazziApi::class)
     private fun bild(name: String) { regel.waitForIdle(); regel.onRoot().captureRoboImage("$ordner/$name.png", RoborazziOptions()) }
@@ -40,13 +40,22 @@ class BilderTest {
         val e = editorFuerTest(); regel.runOnUiThread { e.vor = "Mara"; e.nach = "Lindholm"; e.schritt = 1 }; bild("03_figur"); regel.runOnUiThread { e.schritt = 2 }; bild("04_partei")
         regel.runOnUiThread { e.weg = "gruendung"; e.pe.name = "Neue Mitte Deutschland"; e.pe.kurz = "NMD"; e.pe.slogan = "Machen statt meinen"; e.pe.wappen = 3 }; bild("05_gruendung")
         regel.runOnUiThread { e.beziehung = "partner"; e.part.vor = "Jonas"; e.schritt = 3 }; bild("06_partner"); regel.runOnUiThread { e.schritt = 4 }; bild("07_summe")
-        for ((n, z) in listOf("08_quellen" to Ziel.Quellen, "09_glossar" to Ziel.Glossar, "10_optionen" to Ziel.Optionen, "11_staende" to Ziel.Staende)) { regel.runOnUiThread { m.zu(z) }; bild(n) }
+        for ((n, z) in listOf("08_quellen" to Ziel.Quellen, "09_glossar" to Ziel.Glossar, "10_optionen" to Ziel.Optionen, "11_staende" to Ziel.Staende, "12_datenstand" to Ziel.Datenstand)) { regel.runOnUiThread { m.zu(z) }; bild(n) }
     }
     @Test @Config(qualifiers = "w393dp-h852dp-xhdpi") fun anfang() { val g = Lagen.spiel(Lagen.anfang)
         for (t in 0..4) { zeige(g, Ziel.Haupt(t)); bild("20_haupt$t") }
         for (t in 0..4) { regel.runOnUiThread { politikTab = t }; zeige(g, Ziel.Haupt(1)); bild("21_politik$t") }
         for (t in 0..4) { regel.runOnUiThread { weltTab = t }; zeige(g, Ziel.Haupt(2)); bild("22_welt$t") }
-        for ((n, z) in listOf("aktionen" to Ziel.Aktionen, "kalender" to Ziel.Kalender, "gremien" to Ziel.Gremien, "medien" to Ziel.Medien, "parteiz" to Ziel.ParteiZ("gru"), "land" to Ziel.Land("FRA"), "bundesland" to Ziel.Bundesland("HH"), "partnerneu" to Ziel.PartnerNeu, "finanzen" to Ziel.Finanzen, "wohnen" to Ziel.Wohnen, "entwicklung" to Ziel.Entwicklung, "umfragen" to Ziel.Umfragen, "haushalt" to Ziel.Haushalt, "gesetz" to Ziel.GesetzNeu(Ebene.BUND), "br" to Ziel.ParlamentZ("BR"), "archiv" to Ziel.Wahlarchiv, "chat" to Ziel.Chat(g.s.threads.keys.first()), "person" to Ziel.PersonZ(g.s.kanzler()!!.id), "lebenslauf" to Ziel.Lebenslauf)) { zeige(g, z); bild("23_$n") }
+        for ((n, z) in listOf("aktionen" to Ziel.Aktionen, "kalender" to Ziel.Kalender, "gremien" to Ziel.Gremien, "medien" to Ziel.Medien, "parteiz" to Ziel.ParteiZ("gru"), "land" to Ziel.Land("FRA"), "bundesland" to Ziel.Bundesland("HH"), "partnerneu" to Ziel.PartnerNeu, "finanzen" to Ziel.Finanzen, "wohnen" to Ziel.Wohnen, "entwicklung" to Ziel.Entwicklung, "umfragen" to Ziel.Umfragen, "haushalt" to Ziel.Haushalt, "gesetz" to Ziel.GesetzNeu(Ebene.BUND), "br" to Ziel.ParlamentZ("BR"), "archiv" to Ziel.Wahlarchiv, "chat" to Ziel.Chat(g.s.threads.keys.first()), "person" to Ziel.PersonZ(g.s.kanzler()!!.id), "lebenslauf" to Ziel.Lebenslauf, "buero" to Ziel.Buero, "zeitstrahl" to Ziel.Zeitstrahl, "siegmund" to Ziel.PersonZ("r_siegmund"), "weidel" to Ziel.PersonZ("r_weidel"), "landesetat" to Ziel.Landesetat)) { zeige(g, z); bild("23_$n") }
+    }
+    /** Netzwerk nach echtem Spielverlauf: Kontakte in allen Stufen, Suche, Profil und Chat. */
+    @Test @Config(qualifiers = "w393dp-h852dp-xhdpi") fun netzwerk() {
+        val g = Spiel(Start.neu(NeuesSpiel(Szenario(Modus.SANDBOX, Daten.lagen.first().stichtag, 202612), 4, "Mara", "Lindholm", tag(1988, 5, 4), Geschlecht.W, "HH-hamburgaltona", partei = "spd", startweg = "kommunal", bekannte = listOf("r_siegmund", "r_weidel", "r_klingbeil", "r_reichinnek", "r_merz")))); val s = g.s
+        repeat(520) { s.ich.krankBis = 0; s.termine.filter { it.tag == s.tag && it.art == "kontakt" }.forEach { g.fuehreAus(Befehl.TerminAntwort(it.id, true)) }; s.entscheidungen.filter { it.art == "einladung" }.forEach { g.fuehreAus(Befehl.Entscheide(it.id, 0)) }; for (p in Netzwerk.wichtigste(s).filter { it.real }) for (a in Netzwerk.ARTEN.asReversed()) if (a.id != "widerspruch" && Netzwerk.hindernis(s, p, a) == null) { g.fuehreAus(Befehl.Kontakt(p.id, a.id)); break }; if (s.tag % 12 == 0) g.fuehreAus(Befehl.Tun("empfang")); s.entscheidungen.filter { it.wichtig }.forEach { g.fuehreAus(Befehl.Entscheide(it.id, it.vorgabe)) }; g.tagBeenden() }
+        val beste = Netzwerk.wichtigste(s).first { it.real }.id; g.fuehreAus(Befehl.Favorit(beste, true))
+        for (t in 0..2) { regel.runOnUiThread { kontakteTab = t }; zeige(g, Ziel.Haupt(3)); bild("25_kontakte$t") }; regel.runOnUiThread { kontakteTab = 0 }
+        zeige(g, Ziel.PersonZ(beste)); bild("26_freund"); zeige(g, Ziel.Chat(beste)); bild("26_chat"); zeige(g, Ziel.PersonZ(beste), modus = "dunkel", text = 1.3f); bild("26_freund_gross"); zeige(g, Ziel.Haupt(0)); bild("26_heute"); zeige(g, Ziel.Zeitstrahl); bild("26_zeitstrahl")
+        zeige(g, Ziel.PersonZ(Netzwerk.suche(s, gruppe = "bt", max = 900).first { it.person == null }.id)); bild("26_katalog")
     }
     @Test @Config(qualifiers = "w393dp-h852dp-xhdpi") fun spaeter() { val g = Lagen.spiel(Lagen.laufbahn); val k = Lagen.spiel(Lagen.kanzler)
         for (t in 0..4) { zeige(g, Ziel.Haupt(t), modus = "dunkel"); bild("30_haupt$t") }
@@ -59,7 +68,7 @@ class BilderTest {
 
     /** Schmale und breite Geräte, große Schrift, lange Namen. */
     private fun breiten(kurz: String, text: Float, modus: String) { val g = Lagen.spiel(Lagen.laufbahn); val k = Lagen.spiel(Lagen.kanzler); g.s.spieler.vor = "Alexandra-Katharina"; g.s.spieler.nach = "von Hohenstein-Wittgenau"
-        for ((n, z) in listOf("haupt" to Ziel.Haupt(0), "politik" to Ziel.Haupt(1), "privat" to Ziel.Haupt(4), "finanzen" to Ziel.Finanzen, "aktionen" to Ziel.Aktionen, "wahl" to Ziel.Wahl(g.s.wahlen.first { !it.real && it.parlament == "BT" }.id), "abend" to Ziel.Wahlabend(g.s.wahlen.first { !it.real && it.parlament == "BT" }.id))) { zeige(g, z, text = text, modus = modus); bild("${kurz}_$n") }
+        for ((n, z) in listOf("haupt" to Ziel.Haupt(0), "politik" to Ziel.Haupt(1), "privat" to Ziel.Haupt(4), "finanzen" to Ziel.Finanzen, "aktionen" to Ziel.Aktionen, "buero" to Ziel.Buero, "person" to Ziel.PersonZ(g.s.kanzler()!!.id), "wahl" to Ziel.Wahl(g.s.wahlen.first { !it.real && it.parlament == "BT" }.id), "abend" to Ziel.Wahlabend(g.s.wahlen.first { !it.real && it.parlament == "BT" }.id))) { zeige(g, z, text = text, modus = modus); bild("${kurz}_$n") }
         regel.runOnUiThread { weltTab = 1 }; zeige(k, Ziel.Haupt(2), text = text, modus = modus); bild("${kurz}_wirtschaft"); zeige(k, Ziel.Haushalt, text = text, modus = modus); bild("${kurz}_haushalt") }
     @Test @Config(qualifiers = "w360dp-h740dp-xhdpi") fun schmal() = breiten("40_360", 1.3f, "hell")
     @Test @Config(qualifiers = "w412dp-h915dp-xhdpi") fun mittel() = breiten("41_412", 1f, "dunkel")

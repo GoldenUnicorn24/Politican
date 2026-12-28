@@ -32,9 +32,13 @@ class Ablage(private val basis: File) {
     /** Lädt die aktuelle Revision; ist sie beschädigt, die letzte gültige davor. */
     fun lade(id: String): Geladen {
         val d = ordner(id); var fehler: Exception? = null
-        for ((i, n) in listOf("stand.dat", "stand.vor", "stand.neu").withIndex()) { val f = File(d, n); if (!f.exists()) continue; try { return Geladen(Speicher.lies(f.readBytes()), i > 0) } catch (e: Speicher.Fehler) { if (fehler == null) fehler = e } }
+        for ((i, n) in listOf("stand.dat", "stand.vor", "stand.neu").withIndex()) { val f = File(d, n); if (!f.exists()) continue; try { val b = f.readBytes(); val s = Speicher.lies(b); sichereVorUmstellung(d, b); return Geladen(s, i > 0) } catch (e: Speicher.Fehler) { if (fehler == null) fehler = e } }
         throw fehler ?: Speicher.Fehler("Der Spielstand wurde nicht gefunden.")
     }
+    /** Vor der ersten Umstellung auf ein neueres Schema bleibt die Originaldatei dauerhaft erhalten. */
+    private fun sichereVorUmstellung(d: File, b: ByteArray) { val z = File(d, "stand.original"); if (Speicher.version(b) in 1 until SCHEMA && !z.exists()) { val n = File(d, "stand.original.neu"); FileOutputStream(n).use { it.write(b); it.fd.sync() }; n.renameTo(z) } }
+    fun hatOriginal(id: String) = File(ordner(id), "stand.original").exists()
+    fun original(id: String): ByteArray? = File(ordner(id), "stand.original").takeIf { it.exists() }?.readBytes()
     fun roh(id: String): ByteArray = File(ordner(id), "stand.dat").readBytes()
     fun loesche(id: String) { ordner(id).deleteRecursively() }
     fun benenne(id: String, titel: String) { val g = lade(id).stand; g.titel = titel.take(40); speichere(g) }
