@@ -166,7 +166,7 @@ object Kontakte {
         // Aufräumen: unbekannte Hintergrundpersonen ohne Amt entfallen.
         val amt = s.aemter.map { it.person }.toSet(); val weg = s.personen.values.filter { it.id != ICH && !it.real && it.beziehung == null && it.id !in amt && it.kreis == Kreis.POLITIK }; val ref = s.wahlen.take(6).flatMap { it.personen.keys }.toSet() + s.kandidaturen.flatMap { it.gegner } + s.bildungen.map { it.kandidat }
         if (weg.size > 60) weg.sortedBy { it.bekannt + it.ambition }.take(weg.size - 60).forEach { if (it.id !in ref) s.personen.remove(it.id) }
-        s.personen.values.filter { !it.aktiv && it.beziehung == null && it.id !in amt }.forEach { s.personen.remove(it.id) }
+        s.personen.values.filter { !it.aktiv && !it.real && it.beziehung == null && it.id !in amt }.forEach { s.personen.remove(it.id) }
         if (s.threads.size > 70) s.threads.values.filter { it.ungelesen == 0 }.sortedBy { it.nachrichten.lastOrNull()?.tag ?: 0 }.take(s.threads.size - 70).forEach { s.threads.remove(it.person) }
         s.threads.keys.filter { it !in s.personen }.forEach { s.threads.remove(it) }
     }

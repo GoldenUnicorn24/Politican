@@ -35,6 +35,10 @@ class ArbeitsplatzTest {
         val privat = s.ich.konto; val bund = s.wirtschaft.haushalt.summeAusgaben; val r = g.fuehreAus(Befehl.Landeshaushalt(mapOf("BILDUNG" to 1.15, "VERWALTUNG" to 0.85, "KLIMA" to 0.85))); assertTrue(r.text, r.ok); assertEquals(privat, s.ich.konto, 0.0); assertEquals(bund, s.wirtschaft.haushalt.summeAusgaben, 0.0); frisch(s); assertFalse(g.fuehreAus(Befehl.Landeshaushalt(mapOf("BILDUNG" to 1.0))).ok)
         val h = Neu.spiel(5, ds = 202612, ort = "NI-hannover"); repeat(700) { g.vorlauf(); h.vorlauf() }; val d = l.ind.getValue("BILDUNG") - s.wirtschaft.ind.getValue("BILDUNG") - (h.s.laender.getValue("NI").ind.getValue("BILDUNG") - h.s.wirtschaft.ind.getValue("BILDUNG")); assertTrue("Bildung wächst relativ: $d", d > 1)
     }
+    @Test fun `Geltendes Recht laesst sich nicht wiederholt neu beschliessen`() {
+        val g = Neu.spiel(8, modus = Modus.SANDBOX, startamt = "KANZLER"); val s = g.s; s.wirkungen += Gesetzeswirkung("infra_paket", 100, s.tag - 400, Ebene.BUND, s.parlamente.getValue("BT").land)
+        val r = g.fuehreAus(Befehl.BringeEin("infra_paket", Ebene.BUND, 100)); assertFalse(r.ok); assertTrue(r.text, "gilt hier bereits" in r.text); assertTrue(g.fuehreAus(Befehl.BringeEin("infra_paket", Ebene.BUND, 60)).ok)
+    }
     @Test fun `Bezirke in Hamburg und Berlin waehlen ihre Leitung nicht direkt`() {
         for ((ort, land) in listOf("HH-hamburgaltona" to "HH", "BE-berlinpankow" to "BE")) {
             val g = Neu.spiel(2, weg = "kommunal", ort = ort, ds = 202612); val s = g.s; assertTrue(s.wahltermine.none { it.art == "BM" }); assertTrue(s.wahltermine.any { it.art == "KO" }); assertNotNull(s.inhaber(AmtTyp.BUERGERMEISTER, ort))

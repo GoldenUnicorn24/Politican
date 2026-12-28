@@ -142,6 +142,9 @@ object Parlamente {
     }
     private fun Vorlage.story(x: String) = verlauf.contains(x)
 
+    private fun gebiet(s: Spielstand, ebene: Ebene, parlament: String) = if (ebene == Ebene.KOMMUNE) parlament.drop(3) else s.parlamente[parlament]?.land
+    /** Gilt genau diese Regelung hier schon in diesem Umfang und noch mindestens ein Jahr? */
+    fun giltBereits(s: Spielstand, massnahme: String, ebene: Ebene, parlament: String, skala: Int) = s.wirkungen.any { it.massnahme == massnahme && it.ebene == ebene && it.land == gebiet(s, ebene, parlament) && kotlin.math.abs(it.skala - skala) < 10 && (it.bis == 0 || it.bis > s.tag + 365) }
     private fun inKraft(s: Spielstand, v: Vorlage) {
         v.stufe = VorlagenStufe.IN_KRAFT; v.wirksamAb = s.tag
         val reg = s.regierungen[v.parlament]
@@ -154,7 +157,7 @@ object Parlamente {
             v.einsatz?.startsWith("b:") == true -> Wehrwesen.starteProjekt(s, v.einsatz.drop(2))
             v.einsatz != null -> s.wehr.einsaetze.firstOrNull { it.id == v.einsatz }?.let { it.aktiv = true; it.bis = s.tag + 365 }
             else -> {
-                for (m in module(v)) { s.wirkungen.removeAll { it.massnahme == m.id && it.ebene == v.ebene && it.land == s.parlamente[v.parlament]?.land && v.ebene != Ebene.KOMMUNE }; s.wirkungen += Gesetzeswirkung(m.id, v.skala, s.tag, v.ebene, if (v.ebene == Ebene.KOMMUNE) v.parlament.drop(3) else s.parlamente[v.parlament]?.land, v.titel, v.id, if (v.laufzeitJahre > 0) s.tag.plusJahre(v.laufzeitJahre) else 0); if (m.wirkungen.any { it.groesse == "schuldenregel" }) s.story.marken["schuldenregel"] = s.tag }
+                for (m in module(v)) { s.wirkungen.removeAll { it.massnahme == m.id && it.ebene == v.ebene && it.land == gebiet(s, v.ebene, v.parlament) }; s.wirkungen += Gesetzeswirkung(m.id, v.skala, s.tag, v.ebene, gebiet(s, v.ebene, v.parlament), v.titel, v.id, if (v.laufzeitJahre > 0) s.tag.plusJahre(v.laufzeitJahre) else 0); if (m.wirkungen.any { it.groesse == "schuldenregel" }) s.story.marken["schuldenregel"] = s.tag }
                 if (module(v).any { it.id == "wahlalter" }) { s.wahlrecht.grundmandatAktiv = true; s.wahlrecht.stand = "Durch Gesetz vom ${s.tag.kurz()} reformiert." }
                 val risiko = module(v).maxOfOrNull { it.risiko } ?: 0
                 if (v.ebene != Ebene.KOMMUNE && risiko >= 15 && s.chance(risiko / 90.0)) { v.stufe = VorlagenStufe.GERICHT; v.naechste = s.tag + s.zwischen(160, 340); v.verlauf += "${s.tag.kurz()}: Klage beim Verfassungsgericht eingereicht. Das Gesetz gilt zunächst." }

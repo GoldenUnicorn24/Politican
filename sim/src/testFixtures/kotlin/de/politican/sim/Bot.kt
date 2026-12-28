@@ -44,7 +44,7 @@ class Bot(val g: Spiel, val stil: String = "karriere") {
                 for (w in s.wahltermine.toList()) if (w.art in (if (s.hat(AmtTyp.MDB)) setOf("BT") else setOf("KO", "LT", "BT")) && Wahlen.kannKandidieren(s, w) == null && !(w.art == "LT" && s.hat(AmtTyp.MDB)) && s.kandidaturen.none { it.status in setOf("angemeldet", "aufgestellt") && !it.art.startsWith("P") }) { tu(Befehl.Kandidiere(w.id)); break }
                 if (s.parlamente.getValue("BT").naechste - s.tag in 40..200) tu(Befehl.Kanzlerkandidatur)
             }
-            if (s.darf(Recht.GESETZ_BUND) || s.darf(Recht.GESETZ_LAND) || s.darf(Recht.ANTRAG_KOMMUNE)) { val e = if (s.darf(Recht.GESETZ_BUND)) Ebene.BUND else if (s.darf(Recht.GESETZ_LAND)) Ebene.LAND else Ebene.KOMMUNE; Inhalt.massnahmen.filter { e in it.ebenen && s.vorlagen.none { v -> v.massnahme == it.id } }.maxByOrNull { it.naehe(s.meinePartei?.pos ?: s.spieler.pos) - it.kosten }?.let { if (tu(Befehl.BringeEin(it.id, e, 60)).ok) log.merge("vorlage", 1, Int::plus) } }
+            if (s.darf(Recht.GESETZ_BUND) || s.darf(Recht.GESETZ_LAND) || s.darf(Recht.ANTRAG_KOMMUNE)) { val e = if (s.darf(Recht.GESETZ_BUND)) Ebene.BUND else if (s.darf(Recht.GESETZ_LAND)) Ebene.LAND else Ebene.KOMMUNE; Inhalt.massnahmen.filter { e in it.ebenen && s.vorlagen.none { v -> v.massnahme == it.id } && s.wirkungen.none { w -> w.massnahme == it.id && w.ebene == e } }.maxByOrNull { it.naehe(s.meinePartei?.pos ?: s.spieler.pos) - it.kosten }?.let { if (tu(Befehl.BringeEin(it.id, e, 60)).ok) log.merge("vorlage", 1, Int::plus) } }
         }
         val plan = buildList {
             if (i.stress > 55) { add("ausruhen"); add("sport") }
