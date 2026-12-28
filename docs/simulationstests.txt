@@ -1,3 +1,25 @@
+ArbeitsplatzTest > Geltendes Recht laesst sich nicht wiederholt neu beschliessen PASSED
+ArbeitsplatzTest > Aufgaben entstehen nach Rolle, kosten Zeit und verfallen mit Folgen PASSED
+ArbeitsplatzTest > Bezirke in Hamburg und Berlin waehlen ihre Leitung nicht direkt PASSED
+ArbeitsplatzTest > Ausschuss und Aenderungsantrag folgen den Zustaendigkeiten PASSED
+ArbeitsplatzTest > Delegieren braucht ein Team und bringt weniger, verschafft aber kein Amt PASSED
+ArbeitsplatzTest > Parteitagsantrag wird geheim abgestimmt und veraendert nur bei Mehrheit das Programm PASSED
+ArbeitsplatzTest > Landeshaushalt haelt Kreditrahmen und braucht eine Mehrheit PASSED
+ArbeitsplatzTest > Alte Direktwahltermine fuer Bezirke werden sauber ersetzt PASSED
+    EIGENE Seed 1: 33 Wahlen, bestes Ergebnis 19.06 %, Sitze insgesamt 203
+    EIGENE Seed 2: 40 Wahlen, bestes Ergebnis 14.78 %, Sitze insgesamt 180
+    EIGENE Seed 3: 48 Wahlen, bestes Ergebnis 16.95 %, Sitze insgesamt 229
+    EIGENE Seed 4: 31 Wahlen, bestes Ergebnis 21.81 %, Sitze insgesamt 191
+    EIGENE 4 von 4 Läufen mit Mandaten
+    EIGENE untätig Seed 1: anerkannt false, Bundestagssitze 0
+    EIGENE untätig Seed 2: anerkannt false, Bundestagssitze 0
+    EIGENE untätig Seed 3: anerkannt false, Bundestagssitze 0
+BeobachtungTest > Eigene Partei bis zur ersten Wahl PASSED
+BeobachtungTest > Gleichstand und Minderheitsregierung PASSED
+    MACHTVERLUST Seed 1: Bundesvorsitzende · CDU nach 3 Wahlen
+BeobachtungTest > Regierung Haushalt Gesetz Wahl und Machtverlust PASSED
+BeobachtungTest > Beitritt Kandidatur Mandat in der Kommune und im Land PASSED
+BeobachtungTest > Dreissig Jahre ab heute mit Generationenwechsel und Rueckkehr PASSED
 DatenTest > Weltdaten sind plausibel PASSED
 DatenTest > Ereignisse sind verschieden, gueltig und folgenreich PASSED
 DatenTest > Bilder Flaggen und Nachweise sind vollstaendig PASSED
@@ -9,13 +31,39 @@ DatenTest > Gespraeche und Glossar PASSED
 DatenTest > Massnahmen sind vollstaendig und eindeutig PASSED
 DatenTest > laendernamenGehoerenZumMutterland PASSED
 DatenTest > feiertage PASSED
-    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.36 größter Spielstand=272 KB
-    LANGLAUF Inflation min=0.26 max=3.7 Mittel=1.73 | Schuldenquote Ende min=41.1 max=58.3 Mittel=48.4 | vorgezogene Wahlen=87
-    LANGLAUF stärkste Partei am Ende: {cdu=48, spd=42, p_bnw=2, gru=4, afd=4}
-    LANGLAUF erreichte Ämter: [Mitglied im Bundesvorstand=80, Landesvorsitzende=80, Mitglied im Ortsvorstand=80, Kreisvorsitzende=80, Mitglied im Landesvorstand=80, Mitglied des Bundestages=73, Bundesvorsitzende=73, Sprecherin=44, Bundesministerin=37, Ausschussvorsitz=37, Fraktionsvorstand=29, Kommunales Mandat=28, Mitglied des Landtags=25, Bundeskanzlerin=24, Fraktionsvorsitzende=18, Mitglied des Abgeordnetenhauses=11]
+    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.31 größter Spielstand=304 KB
+    LANGLAUF Inflation min=0.39 max=3.7 Mittel=1.72 | Schuldenquote Ende min=43.9 max=84.9 Mittel=55.3 | vorgezogene Wahlen=134
+    LANGLAUF stärkste Partei am Ende: {cdu=66, spd=6, p_bnw=7, gru=8, afd=13}
+    LANGLAUF erreichte Ämter: [Landesvorsitzende=80, Kreisvorsitzende=80, Mitglied im Landesvorstand=80, Mitglied im Bundesvorstand=80, Mitglied im Ortsvorstand=80, Bundesvorsitzende=77, Mitglied des Bundestages=68, Bundesministerin=39, Sprecherin=31, Mitglied des Landtags=30, Bundeskanzlerin=28, Ausschussvorsitz=28, Fraktionsvorstand=27, Kommunales Mandat=27, Landesministerin=23, Mitglied im Ausschuss Umwelt=19]
+    LANGLAUF Freundschaften=32 (davon parteiübergreifend 28) Abspaltungen=69 Kanzleramt nach Jahren: [3, 6, 6, 6, 7, 7, 7, 8, 8, 10, 12, 13, 13, 13, 14, 16, 16, 17, 17, 17, 18, 19, 22, 22, 22, 25, 29, 29]
+    LANGLAUF Arbeitslosigkeit 4.2 bis 7.16, Mittel 5.52 | Wachstum -1.05 bis 2.9, Mittel 1.13
+    LANGLAUF Bot: [delegiert=31826, aufgabe:vermerk=8387, aufgabe:anliegen=4614, vorlage=3750, aufgabe:ortsarbeit=3260, aenderung=2788, aufgabe:ratsvorlage=2566, aufgabe:praesidium=2524, koalition=1998, antrag=1338, aufgabe:wahlkreis=681, aufgabe:fraktion=458, aufgabe:etat=378, aufgabe:bericht=237, landeshaushalt=119, aufgabe:koalition=24]
 LanglaufTest > Hundert Seeds ueber mehrere Jahrzehnte und Karrierepfade PASSED
+NachtragTest > nachtragAendertLaufendesJahrErstBeiInkrafttreten PASSED
+NachtragTest > alterNachtragUeberschreibtKeinNeuesHaushaltsjahr PASSED
+NetzwerkTest > Siegmund und Weidel vollstaendiger Pfad mit Speichern, Parteiwechsel, Absage, Zeitsprung und Amtswechsel PASSED
+NetzwerkTest > Reale Personen sprechen nie in direkter Rede und werden nie Partner PASSED
+NetzwerkTest > Am ersten Tag antwortet nicht jeder und Absagen sind begruendet PASSED
+NetzwerkTest > Suche findet Personen nach Name, Partei, Land und Funktion auch im Katalog PASSED
+NetzwerkTest > Startbekanntschaften nur in der Sandbox PASSED
+NetzwerkTest > Zugang haengt nicht davon ab, welche Partei es ist PASSED
+NetzwerkTest > Termine mit Kontakten belegen keinen Zeitraum doppelt PASSED
+    NETZ Siegmund (spd, 202612): [407, 938, 557]
+    NETZ Weidel (gru, 202612): [1184, 723, 492]
+    NETZ Merz (lin, 202612): [660, 433, 1420]
+    NETZ Klingbeil (cdu, 202612): [600, 834, 553]
+    NETZ Söder (spd, 202612): [406, 940, 559]
+    NETZ Reichinnek (fdp, 202612): [533, 450, 406]
+    NETZ Brantner (afd, 202612): [533, 406, 599]
+    NETZ Kubicki (gru, 202612): [868, 729, 322]
+    NETZ Wagenknecht (cdu, 2025): [700, 597, 429]
+    NETZ Habeck (afd, 2024): [788, 490, 765]
+    NETZ Lindner (lin, 2024): [637, 721, 809]
+    NETZ Chrupalla (spd, 2025): [723, 743, 408]
+NetzwerkTest > Freundschaft ist mit Figuren aller Lager erspielbar und braucht Zeit PASSED
 RegelTest > Terminkonflikt zwingt zur Wahl PASSED
 RegelTest > Sperrklausel und Ausnahmen PASSED
+    KANZLERAMT Seed 2 nach 24 Jahren
 RegelTest > Vollstaendige Karriere bis ins Bundeskanzleramt ueber regulaere Befehle PASSED
 RegelTest > Aeltere Schemaversion wird migriert PASSED
 RegelTest > Haushalt beachtet Schuldenregel PASSED
@@ -30,6 +78,7 @@ RegelTest > Beschaffung braucht den Bundestag und wirkt verzoegert PASSED
 RegelTest > Reale Amtstraeger antworten nur ueber ein gekennzeichnetes Buero PASSED
 RegelTest > Speichern und Laden mitten im Lauf aendert nichts PASSED
 RegelTest > Ruhestand und neuer Lebenslauf PASSED
+RegelTest > Partnerzeit nutzt gemeinsame Slots ohne Kosten bei Konflikt PASSED
 RegelTest > Editor lehnt Minderjaehrige und leere Namen ab PASSED
 RegelTest > Szenario und Parteivorlage lassen sich austauschen PASSED
 RegelTest > Bundestagswahl erfuellt alle Summen PASSED
@@ -50,4 +99,25 @@ RegelTest > CSU und CDU sind regional getrennt PASSED
 RegelTest > Beschaedigte und fremde Dateien werden erklaert PASSED
 RegelTest > Romantik ist abschaltbar PASSED
 RegelTest > Parteiwechsel erhaelt Mandat Kontakte und Privatleben PASSED
-BUILD SUCCESSFUL in 4m 44s
+SzenarioTest > Kein Datum und keine Partei aus der Zukunft PASSED
+SzenarioTest > Wahlrecht haengt vom Stichtag ab PASSED
+SzenarioTest > Amtliche Wahl 2025 ergibt mit dem Wahlrecht der Engine die amtlichen Sitze PASSED
+SzenarioTest > Berlin verhandelt am aktuellen Stichtag und findet einen Ausgang PASSED
+SzenarioTest > Freies Datum nutzt den letzten frueheren Stand PASSED
+SzenarioTest > Wirtschaft und Haushalt 2026 entsprechen dem Datensatz PASSED
+    NEUTRAL 2024 cdu 26.5 -> 26.5
+    NEUTRAL 2024 afd 22.5 -> 20.5
+    NEUTRAL 2024 spd 15.3 -> 14.7
+    NEUTRAL 2024 gru 14.8 -> 14.3
+    NEUTRAL 202612 cdu 16.0 -> 16.7
+    NEUTRAL 202612 afd 28.0 -> 26.8
+    NEUTRAL 202612 spd 13.7 -> 13.7
+    NEUTRAL 202612 gru 15.6 -> 16.9
+    NEUTRAL 202612 lin 10.0 -> 9.8
+SzenarioTest > Kein Lager gewinnt oder verliert allein durch Zeitablauf PASSED
+SzenarioTest > Umfragen treffen das Mittel des Stichtags PASSED
+SzenarioTest > Bundestag stimmt mit den Stammdaten ueberein PASSED
+SzenarioTest > Fiktive Welt bleibt ohne reale Namen PASSED
+SzenarioTest > Spielstaende aus Version 1_0_2 laden, laufen weiter und bleiben unveraendert datiert PASSED
+SzenarioTest > Amtsinhaber stimmen je Stichtag PASSED
+ZufallsprofilTest > entwuerfeSindGueltigUndVielfaeltig PASSED

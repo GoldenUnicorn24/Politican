@@ -108,7 +108,8 @@ object Wahlen {
         s.wahlen.add(0, erg)
         // Wahlkreisdetails nur für die drei letzten Bundestagswahlen aufbewahren.
         s.wahlen.filter { it.parlament == "BT" }.drop(3).forEach { it.wahlkreise = emptyList() }
-        if (s.wahlen.size > 160) s.wahlen.removeAt(s.wahlen.lastIndex)
+        // Das Archiv ist begrenzt. Zuerst entfallen fremde Kommunal- und Landeswahlen, nie Bundestagswahlen oder eigene Kandidaturen.
+        if (s.wahlen.size > 160) s.wahlen.removeAt(s.wahlen.indexOfLast { it.parlament != "BT" && it.ich == null }.takeIf { it >= 0 } ?: s.wahlen.lastIndex)
         s.kandidaturen.filter { it.wahltermin == w.id }.forEach { it.status = if (erg.ich?.gewaehlt == true) "gewählt" else "nicht gewählt" }
         if (s.kampagne?.wahltermin == w.id) { s.meinePartei?.let { it.kasse += (s.kampagne?.budget ?: 0.0) }; s.kampagne = null }
         val relevant = w.art == "BT" || w.art == "EP" || w.ref == "LT-${s.spieler.land}" || w.art == "KO" || w.art == "BM" || erg.ich != null

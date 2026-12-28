@@ -33,6 +33,7 @@
 | P1 | Kommunale Maßnahmen summierten sich bei Wiederholung; geltendes Recht jährlich neu beschließbar | alte Wirkung nur in Bund und Land ersetzt | Ersetzen auf allen Ebenen, Sperre bei gleichem Umfang | `Geltendes Recht laesst sich nicht wiederholt …` |
 | P1 | Ausgeschiedene reale Personen verschwanden aus dem Spielstand | Aufräumen löschte jede inaktive Figur ohne Beziehung | reale Personen bleiben | `Dreissig Jahre ab heute …` |
 | P1 | Monatswechsel dauerte spürbar länger als andere Tage | Bedingungen aller Ereignisse und Abgeordnetenauswahl mehrfach neu berechnet | Zwischenspeicher je Lauf, schnellere Auswahl | `BenchTest` |
+| P2 | Alte Bundestagswahlen und eigene Kandidaturen fielen nach rund zwölf Jahren aus dem Wahlarchiv | Archiv löschte immer den ältesten Eintrag, Kommunalwahlen verdrängten alles andere | fremde Kommunal- und Landeswahlen entfallen zuerst | `LanglaufTest` (mindestens vier Bundestagswahlen im Archiv) |
 | P2 | Kanzleramt nach zwei Jahren in einzelnen Läufen | keine Mindestzeit in Vorämtern | 540 Tage in passendem Amt | `LanglaufTest` (Ausgabe „Kanzleramt nach Jahren“) |
 | P2 | Hinweis „kein Foto“ neben sichtbarem Foto | alter Text nach Porträteinbau | entfernt | Bildtest |
 

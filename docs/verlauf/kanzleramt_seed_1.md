@@ -1,0 +1,184 @@
+# Kanzleramt Seed 1
+
+Seed 1, Start 28.12.2026, Datensatz 202612. Automatisch gespielt, nur reguläre Befehle.
+
+| Datum | Alter | Rolle | Kanzleramt | Koalition | Bundestag | Wachstum | Preise | Arbeitslos | Schulden | Freunde |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 28.12.2026 | 36 | Bundeskanzlerin | Mara Lindholm (CDU) | CDU+CSU+SPD | CDU 164, AfD 150, SPD 120, GRÜNE 85 | 1,1 | 2,6 | 6,2 | 62,7 | 0 |
+| 27.12.2029 | 39 | Bundeskanzlerin | Mara Lindholm (CDU) | CDU+GRÜNE+SPD+CSU | AfD 173, CDU 150, GRÜNE 97, SPD 89 | 0,5 | 2,4 | 5,9 | 65,5 | 0 |
+| 26.12.2032 | 42 | Bundeskanzlerin | Mara Lindholm (CDU) | CDU+GRÜNE+SPD+CSU | AfD 173, CDU 150, GRÜNE 97, SPD 89 | 1,2 | 1,8 | 5,2 | 67,3 | 0 |
+| 26.12.2035 | 45 | Bundesvorsitzende · CDU | Felix Banaszak (GRÜNE) | GRÜNE+SPD+DIE LINKE | AfD 173, GRÜNE 143, SPD 110, CDU 105 | 1,4 | 1,4 | 5,2 | 70,7 | 0 |
+
+2 Personen im Kanzleramt an den Jahrestagen.
+
+## Werdegang
+
+- 04.05.1990 Leben: Geboren
+- 04.05.2012 Beruf: Verwaltung
+- 18.11.2026 Partei: Eintritt in die Partei
+- 06.02.2027 Amt: Mitglied im Ortsvorstand
+- 17.04.2027 Gesetz: Durchgesetzt: Konsolidierungsgesetz
+- 08.05.2027 Gesetz: Durchgesetzt: Mehr Stellen bei der Polizei
+- 29.05.2027 Gesetz: Durchgesetzt: Vereinfachtes Baurecht
+- 19.06.2027 Gesetz: Durchgesetzt: Bürokratieentlastungsgesetz
+- 07.08.2027 Gesetz: Durchgesetzt: Neuer Wehrdienst
+- 28.08.2027 Gesetz: Durchgesetzt: Kapitalgedeckte Zusatzrente
+- 18.09.2027 Gesetz: Durchgesetzt: Verteidigungshaushalt aufstocken
+- 09.10.2027 Gesetz: Durchgesetzt: Flexiblere Arbeitszeiten
+- 01.11.2027 Gesetz: Durchgesetzt: Bundeshaushalt 2028
+- 08.01.2028 Gesetz: Durchgesetzt: Eigentumsförderung für Familien
+- 29.01.2028 Gesetz: Durchgesetzt: Gründungsfonds
+- 19.02.2028 Gesetz: Durchgesetzt: Freihandel vorantreiben
+- 04.03.2028 Amt: Kreisvorsitzende
+- 29.04.2028 Gesetz: Durchgesetzt: Technologiefreiheit beim Heizen
+- 17.05.2028 Partei: Parteitag beschließt deinen Antrag zu Innere Sicherheit
+- 20.05.2028 Gesetz: Durchgesetzt: Reservekraftwerke ausschreiben
+- 10.06.2028 Gesetz: Durchgesetzt: Mehr Wettbewerb der Krankenkassen
+- 19.08.2028 Gesetz: Durchgesetzt: Einkommensteuer senken
+- 09.09.2028 Gesetz: Durchgesetzt: Aufenthaltsrecht verschärfen
+- 21.10.2028 Gesetz: Durchgesetzt: Erweiterte Ermittlungsbefugnisse
+- 01.11.2028 Gesetz: Durchgesetzt: Bundeshaushalt 2029
+- 11.11.2028 Gesetz: Durchgesetzt: Rechenzentren und KI-Förderung
+- 09.12.2028 Gesetz: Durchgesetzt: Digitale Verwaltung mit Fristen
+- 25.02.2029 Wahl: Gewählt: Bundestagswahl 2029
+- 03.03.2029 Gesetz: Durchgesetzt: Verstärkte Grenzkontrollen
+- 05.05.2029 Amt: Mitglied im Landesvorstand · Hamburg
+- 19.05.2029 Partei: Parteitag beschließt deinen Antrag zu Europa
+- 07.07.2029 Gesetz: Durchgesetzt: Pakt für den Rechtsstaat
+- 18.08.2029 Gesetz: Durchgesetzt: Industriestrompreis auf Zeit
+- 15.09.2029 Gesetz: Durchgesetzt: Altschuldenhilfe für Kommunen
+- 27.10.2029 Gesetz: Durchgesetzt: Mehrwertsteuer auf Grundnahrungsmittel senken
+- 01.11.2029 Gesetz: Durchgesetzt: Bundeshaushalt 2030
+- 08.12.2029 Gesetz: Durchgesetzt: Finanzausgleich neu ordnen
+- 05.01.2030 Gesetz: Durchgesetzt: Fachkräfteeinwanderung erleichtern
+- 09.03.2030 Gesetz: Durchgesetzt: Infrastruktur-Sanierungspaket
+- 30.03.2030 Gesetz: Durchgesetzt: Lehrkräfte-Offensive
+- 11.05.2030 Gesetz: Durchgesetzt: Krankenhausreform
+- 01.06.2030 Gesetz: Durchgesetzt: Ausbildungsgarantie
+- 08.06.2030 Partei: Parteitag beschließt deinen Antrag zu Migration und Integration
+- 08.06.2030 Amt: Generalsekretärin · CDU
+- 29.06.2030 Gesetz: Durchgesetzt: Partnerschaftliche Elternzeit
+- 20.07.2030 Gesetz: Durchgesetzt: Reform der Schuldenregel
+- 31.08.2030 Gesetz: Durchgesetzt: Gleichstellung im Arbeitsleben
+- 21.09.2030 Gesetz: Durchgesetzt: Rechte im Netz stärken
+- 01.11.2030 Gesetz: Durchgesetzt: Bundeshaushalt 2031
+- 09.11.2030 Gesetz: Durchgesetzt: Kita-Qualität und Ausbau
+- 05.04.2031 Gesetz: Durchgesetzt: Wahlrecht modernisieren
+- 26.04.2031 Gesetz: Durchgesetzt: Transparenzregeln verschärfen
+- 03.05.2031 Amt: Landesvorsitzende · CDU Hamburg
+- 07.06.2031 Partei: Parteitag beschließt deinen Antrag zu Bildung
+- 07.06.2031 Amt: Mitglied im Bundesvorstand · CDU
+- 21.06.2031 Gesetz: Durchgesetzt: Ausbau des Schienennetzes
+- 16.08.2031 Gesetz: Durchgesetzt: Ausbildungsförderung reformieren
+- 13.09.2031 Gesetz: Durchgesetzt: Pflegeberufe aufwerten
+- 01.11.2031 Gesetz: Durchgesetzt: Bundeshaushalt 2032
+- 01.11.2031 Gesetz: Durchgesetzt: Prävention und Jugendhilfe
+- 06.12.2031 Gesetz: Durchgesetzt: Förderung klimafreundlicher Heizungen
+- 14.02.2032 Gesetz: Durchgesetzt: Spitzensteuersatz anheben
+- 06.03.2032 Gesetz: Durchgesetzt: Förderprogramm Sozialwohnungen
+- 27.03.2032 Gesetz: Durchgesetzt: Schutzgebiete und Renaturierung
+- 08.05.2032 Gesetz: Durchgesetzt: Mindestlohn kräftig anheben
+- 05.06.2032 Gesetz: Durchgesetzt: Eigenanteile in der Pflege begrenzen
+- 26.06.2032 Partei: Parteitag beschließt deinen Antrag zu Wirtschaft
+- 26.06.2032 Gesetz: Durchgesetzt: Rentenniveau festschreiben
+- 17.07.2032 Gesetz: Durchgesetzt: Kindergrundsicherung
+- 30.10.2032 Gesetz: Durchgesetzt: Grundsicherung erhöhen
+- 01.11.2032 Gesetz: Durchgesetzt: Bundeshaushalt 2033
+- 27.02.2033 Wahl: Gewählt: Bundestagswahl 2033
+- 19.06.2033 Amt: Ende: Mitglied des Bundestages
+- 23.07.2033 Partei: Parteitag beschließt deinen Antrag zu Infrastruktur
+- 31.07.2033 Amt: Ende: Bundeskanzlerin
+- 31.07.2033 Beruf: Rückkehr in den Beruf
+- 08.10.2033 Gesetz: Durchgesetzt: Pilotprogramm kürzere Arbeitswoche
+- 29.07.2034 Partei: Parteitag beschließt deinen Antrag zu Infrastruktur
+- 29.07.2034 Amt: Bundesvorsitzende · CDU
+- 28.07.2035 Partei: Parteitag beschließt deinen Antrag zu Umwelt
+
+## Chronik (Auszug)
+
+- 01.01.2027 Bilanz: Dein Jahr 2026
+- 06.02.2027 Karriere: Mitglied im Ortsvorstand
+- 09.03.2027 Ereignis: Probetraining
+- 15.04.2027 Ereignis: Zeit für einen Tapetenwechsel
+- 30.04.2027 Ereignis: Engpass im Stromnetz
+- 20.05.2027 Ereignis: Ein Porträt über dich
+- 20.06.2027 Ereignis: Klare Worte
+- 23.07.2027 Ereignis: Wasser in der Wohnung
+- 20.08.2027 Ereignis: Unterkunft im Viertel
+- 29.09.2027 Ereignis: Eine Nachricht am Abend
+- 18.10.2027 Ereignis: Bundeswehr hilft bei Waldbrand
+- 18.12.2027 Ereignis: Weihnachten in der Familie
+- 19.02.2028 Gesetz: In Kraft: Freihandel vorantreiben
+- 18.04.2028 Ereignis: Dein Name unter einem Antrag
+- 10.06.2028 Gesetz: In Kraft: Mehr Wettbewerb der Krankenkassen
+- 19.08.2028 Ereignis: Lieferverzug
+- 26.09.2028 Ereignis: Post für die Nachbarin
+- 24.10.2028 Ereignis: Schützenfest, Grillfest, Flohmarkt
+- 25.11.2028 Ereignis: Zug fällt aus
+- 01.01.2029 Bilanz: Jahresbilanz der Bundesregierung 2028
+- 09.02.2029 Ereignis: Termin im Bürgeramt: in elf Wochen
+- 30.03.2029 Ereignis: Brücke gesperrt
+- 08.05.2029 Ereignis: Ein Brief von Hand
+- 19.06.2029 Ereignis: Änderung am Leitantrag
+- 25.07.2029 Ereignis: Beschmierte Plakate
+- 21.09.2029 Ereignis: Festrede zum Stadtjubiläum
+- 02.11.2029 Ereignis: Eine Kiste voller Fotos
+- 08.12.2029 Gesetz: In Kraft: Finanzausgleich neu ordnen
+- 17.01.2030 Ereignis: Probetraining
+- 09.02.2030 Ereignis: Ein Video geht herum
+- 01.04.2030 Ereignis: Lücke in der Parteikasse
+- 01.06.2030 Ereignis: Zwischen Blasmusik und Bürgerfragen
+- 20.06.2030 Privat: Erkältet
+- 14.07.2030 Ereignis: Termin im Bürgeramt: in elf Wochen
+- 15.08.2030 Büro: Vermerk: Klimaschutz
+- 12.09.2030 Büro: Monate Wartezeit im Amt
+- 12.10.2030 Ereignis: Ein Brief von Hand
+- 20.11.2030 Ereignis: Eine Nachricht am Abend
+- 19.12.2030 Büro: Vermerk: Wohnen
+- 31.01.2031 Ereignis: Nach dem Hochwasser
+- 27.02.2031 Büro: Vermerk: Wohnen
+- 22.04.2031 Ereignis: 100.000 Unterschriften
+- 22.05.2031 Büro: Vermerk: Infrastruktur
+- 13.06.2031 Ereignis: Ein neues Gesicht
+- 17.07.2031 Büro: Streit im Bündnis klären
+- 17.08.2031 Ereignis: Runder Geburtstag
+- 06.09.2031 Ereignis: Drei Minuten auf dem Parteitag
+- 22.10.2031 Ereignis: Eine Nacht auf Station
+- 13.11.2031 Ereignis: Falschmeldung im Umlauf
+- 06.12.2031 Gesetz: In Kraft: Förderung klimafreundlicher Heizungen
+- 10.01.2032 Ereignis: Ausfall kritischer Netze
+- 12.02.2032 Büro: Vermerk: Wohnen
+- 16.03.2032 Ereignis: Ein Brief von Hand
+- 20.04.2032 Ereignis: Truppenbesuch
+- 03.06.2032 Büro: Streit im Bündnis klären
+- 21.06.2032 Ereignis: Ein neues Gesicht
+- 17.07.2032 Gesetz: In Kraft: Kindergrundsicherung
+- 09.09.2032 Büro: Vermerk: Wohnen
+- 14.10.2032 Ereignis: Gewissensfrage
+- 07.11.2032 Ereignis: Zwei Stunden im Podcast
+- 02.12.2032 Büro: Monate Wartezeit im Amt
+- 22.12.2032 Ereignis: Gipfeltreffen
+- 19.01.2033 Ereignis: Eine Nachricht am Abend
+- 04.03.2033 Ereignis: Ein Porträt über dich
+- 17.04.2033 Ereignis: Ein neues Gesicht
+- 19.05.2033 Büro: Vermerk: Infrastruktur
+- 14.06.2033 Ereignis: Truppenbesuch
+- 20.07.2033 Ereignis: Strafzölle angedroht
+- 12.08.2033 Ereignis: Einbrüche im Viertel
+- 06.10.2033 Büro: Einladung zur nächsten Versammlung verschicken
+- 29.12.2033 Büro: Neue Mitglieder begrüßen
+- 18.01.2034 Ereignis: Der Bäcker findet niemanden
+- 23.02.2034 Büro: Einladung zur nächsten Versammlung verschicken
+- 10.04.2034 Ereignis: Blutspende
+- 18.05.2034 Büro: Einladung zur nächsten Versammlung verschicken
+- 07.07.2034 Ereignis: Kita schließt früher
+- 29.07.2034 Partei: Beschlossen: Antrag zu Infrastruktur
+- 12.09.2034 Ereignis: Eine Nachricht am Abend
+- 15.11.2034 Ereignis: Eine Nachricht am Abend
+- 01.01.2035 Ereignis: Drohung im Briefkasten
+- 16.03.2035 Ereignis: Ein Angebot von der Konkurrenz
+- 25.04.2035 Ereignis: Einbrüche im Viertel
+- 24.06.2035 Ereignis: Eine traurige Nachricht
+- 28.07.2035 Partei: Beschlossen: Antrag zu Umwelt
+- 16.09.2035 Ereignis: Bürgerentscheid Windpark
+- 01.11.2035 Büro: Präsidium leiten
