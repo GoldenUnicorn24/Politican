@@ -25,7 +25,8 @@ class GeraeteTest {
         regel.onAllNodes(hasSetTextAction())[0].performTextInput("Aylin"); regel.onAllNodes(hasSetTextAction())[1].performTextInput("Brandt"); tippe("Weiter"); warteAuf("Dein Einstieg")
         regel.onNodeWithText("Sozialdemokratische Partei Deutschlands").performScrollTo().performClick(); tippe("Weiter"); warteAuf("Privatleben"); tippe("Weiter"); warteAuf("Zusammenfassung"); tippe("Laufbahn beginnen")
         warteAuf("Tag beenden"); val t = regel.activity.modell.s.tag; tippe("Tag beenden"); regel.waitUntil(60_000) { regel.activity.modell.s.tag == t + 1 }
-        for (n in listOf("Politik", "Welt", "Kontakte", "Privat", "Überblick")) tippe(n)
+        // Die Navigation steht zuletzt im Baum; „Privat“ gibt es auf der Kontaktseite auch als Filter.
+        for (n in listOf("Politik", "Welt", "Kontakte", "Privat", "Heute")) { regel.onAllNodesWithText(n).onLast().performClick(); regel.waitForIdle() }; assertEquals(Ziel.Haupt(0), regel.activity.modell.stapel.last())
         regel.activityRule.scenario.recreate(); warteAuf("Tag beenden"); assertEquals(t + 1, regel.activity.modell.s.tag)
         regel.runOnUiThread { regel.activity.modell.zumStart() }; warteAuf("Fortsetzen"); regel.waitUntil(60_000) { regel.activity.modell.staende.firstOrNull()?.name == "Aylin Brandt" }; tippe("Fortsetzen"); warteAuf("Tag beenden"); assertEquals(t + 1, regel.activity.modell.s.tag)
     }
