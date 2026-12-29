@@ -1,17 +1,18 @@
+> Task :sim:checkKotlinGradlePluginConfigurationErrors SKIPPED
 ArbeitsplatzTest > Geltendes Recht laesst sich nicht wiederholt neu beschliessen PASSED
 ArbeitsplatzTest > Aufgaben entstehen nach Rolle, kosten Zeit und verfallen mit Folgen PASSED
 ArbeitsplatzTest > Bezirke in Hamburg und Berlin waehlen ihre Leitung nicht direkt PASSED
 ArbeitsplatzTest > Ausschuss und Aenderungsantrag folgen den Zustaendigkeiten PASSED
-    WAHLKAMPF afd Landtag NRW, einfache Kandidatur: 13.4 -> 16.8 %
-    WAHLKAMPF afd Bund, Parteivorsitz: 18.4 -> 20.8 %
-    WAHLKAMPF spd Landtag NRW, einfache Kandidatur: 19.9 -> 27.8 %
-    WAHLKAMPF spd Bund, Parteivorsitz: 15.9 -> 18.1 %
-    WAHLKAMPF lin Landtag NRW, einfache Kandidatur: 5.3 -> 7.3 %
-    WAHLKAMPF lin Bund, Parteivorsitz: 3.3 -> 3.7 %
-    WAHLKAMPF cdu Landtag NRW, einfache Kandidatur: 28.5 -> 36.8 %
-    WAHLKAMPF cdu Bund, Parteivorsitz: 26.0 -> 28.3 %
-    WAHLKAMPF gru Landtag NRW, einfache Kandidatur: 19.8 -> 25.3 %
-    WAHLKAMPF gru Bund, Parteivorsitz: 12.6 -> 14.8 %
+    WAHLKAMPF afd Landtag NRW, einfache Kandidatur: 12.2 -> 16.6 %
+    WAHLKAMPF afd Bund, Parteivorsitz: 18.7 -> 20.7 %
+    WAHLKAMPF spd Landtag NRW, einfache Kandidatur: 20.4 -> 25.8 %
+    WAHLKAMPF spd Bund, Parteivorsitz: 15.8 -> 17.2 %
+    WAHLKAMPF lin Landtag NRW, einfache Kandidatur: 5.8 -> 7.7 %
+    WAHLKAMPF lin Bund, Parteivorsitz: 3.3 -> 3.8 %
+    WAHLKAMPF cdu Landtag NRW, einfache Kandidatur: 28.4 -> 36.4 %
+    WAHLKAMPF cdu Bund, Parteivorsitz: 25.7 -> 28.7 %
+    WAHLKAMPF gru Landtag NRW, einfache Kandidatur: 19.8 -> 25.6 %
+    WAHLKAMPF gru Bund, Parteivorsitz: 13.0 -> 14.4 %
 ArbeitsplatzTest > Wahlkampf hebt die eigene Partei und fuer alle Parteien gleich PASSED
 ArbeitsplatzTest > Delegieren braucht ein Team und bringt weniger, verschafft aber kein Amt PASSED
 ArbeitsplatzTest > Freier Modus verteilt Punkte ohne Grenze und bleibt sonst gesperrt PASSED
@@ -19,20 +20,334 @@ ArbeitsplatzTest > Kanzlerin mit Landesvorsitz wird nicht ungefragt Ministerprae
 ArbeitsplatzTest > Parteitagsantrag wird geheim abgestimmt und veraendert nur bei Mehrheit das Programm PASSED
 ArbeitsplatzTest > Landeshaushalt haelt Kreditrahmen und braucht eine Mehrheit PASSED
 ArbeitsplatzTest > Alte Direktwahltermine fuer Bezirke werden sauber ersetzt PASSED
-    EIGENE Seed 1: 33 Wahlen, bestes Ergebnis 19.06 %, Sitze insgesamt 203
-    EIGENE Seed 2: 40 Wahlen, bestes Ergebnis 14.78 %, Sitze insgesamt 180
-    EIGENE Seed 3: 48 Wahlen, bestes Ergebnis 16.95 %, Sitze insgesamt 229
-    EIGENE Seed 4: 31 Wahlen, bestes Ergebnis 21.81 %, Sitze insgesamt 191
+BenchTest > messen SKIPPED
+    EIGENE Seed 1: 42 Wahlen, bestes Ergebnis 20.68 %, Sitze insgesamt 214
+    EIGENE Seed 2: 27 Wahlen, bestes Ergebnis 20.88 %, Sitze insgesamt 295
+    EIGENE Seed 3: 43 Wahlen, bestes Ergebnis 19.01 %, Sitze insgesamt 168
+    EIGENE Seed 4: 61 Wahlen, bestes Ergebnis 20.91 %, Sitze insgesamt 290
     EIGENE 4 von 4 Läufen mit Mandaten
     EIGENE untätig Seed 1: anerkannt false, Bundestagssitze 0
     EIGENE untätig Seed 2: anerkannt false, Bundestagssitze 0
     EIGENE untätig Seed 3: anerkannt false, Bundestagssitze 0
 BeobachtungTest > Eigene Partei bis zur ersten Wahl PASSED
 BeobachtungTest > Gleichstand und Minderheitsregierung PASSED
-    MACHTVERLUST Seed 1: Bundesministerin · Wirtschaft und Energie nach 2 Wahlen
+    MACHTVERLUST Seed 1: Bundesvorsitzende · CDU nach 4 Wahlen
 BeobachtungTest > Regierung Haushalt Gesetz Wahl und Machtverlust PASSED
 BeobachtungTest > Beitritt Kandidatur Mandat in der Kommune und im Land PASSED
 BeobachtungTest > Dreissig Jahre ab heute mit Generationenwechsel und Rueckkehr PASSED
+BindungTest > Eifersucht entsteht nur bei Vernachlaessigung und ist loesbar PASSED
+BindungTest > Geheimnis bewahren staerkt, verraten zerstoert PASSED
+BindungTest > Notfall verlaesst das Spiel und nennt echte Hilfe PASSED
+BindungTest > Eigene Gesetze bewegen Menschen, die dir nah sind PASSED
+BindungTest > Bekanntschaft wird durch gemeinsame Zeit zur Freundschaft PASSED
+BindungTest > Reale Personen bleiben ausserhalb des Privatlebens PASSED
+BindungTest > Lebensfaden laeuft weiter und Hilfe veraendert den Ausgang PASSED
+BindungTest > Streit sperrt gemeinsame Zeit und laesst sich klaeren PASSED
+BindungTest > Partnerfigur bleibt trotz voller Sympathie nicht auf Bekannt stehen PASSED
+BindungTest > Mit Freunden geht viel mehr als schreiben und treffen PASSED
+    Schön, dass wir den Jahresanfang zusammen haben. Freitagabend gehört uns, ja?
+    Na, du? Gerade habe ich an dich gedacht.
+    Langer Tag, aber gleich habe ich Feierabend. Und du?
+    Gut so. Bleib dabei.
+    Am liebsten Wandern. Und am allerliebsten mit dir. Und du, was machst du, wenn niemand etwas von dir will?
+    Das tut mir leid. Ich bin da, auch wenn du gerade nicht reden magst.
+    Da sind wir nicht ganz einer Meinung, aber genau das mag ich.
+    Immer. Das weißt du doch. Wir sehen uns ja am Freitag.
+    Heute steht Arbeit an. Am Abend habe ich schon etwas vor: Wandern.
+    Ich habe heute einen Weg nach Hause gefunden, der an einer Bäckerei vorbeiführt. Das verändert alles.
+    Wir sind doch schon verabredet.
+    Sehr witzig. Wirklich. Fast.
+    Hör auf dein Gefühl. Das ist meistens schneller als dein Terminkalender.
+    Du hilfst mir schon, wenn du heute pünktlich bist.
+    Hilf mir auf die Sprünge, was meinst du?
+    Ich koche, wenn du den Abwasch machst. Faires Angebot, oder?
+    Bis bald!
+    Hey Mara!
+    Kann nicht klagen. Schön, von dir zu hören. Und selbst?
+    Das klingt gut. So darf es bleiben!
+    Am liebsten Wandern. Und am allerliebsten mit dir.
+    Ach du. Ich mache uns etwas Warmes, und du erzählst. Magst du erzählen, was los ist?
+    Infrastruktur? Da sehe ich es so: ein ausgewogener Weg.
+    Gern geschehen.
+    Heute steht Arbeit an. Heute Abend hätten wir beide Zeit, wenn du magst.
+    Nichts Neues, und das meine ich im besten Sinn.
+    Steht längst im Kalender.
+    Ich habe laut gelacht. In der Bahn. Danke dafür.
+    Was auch immer du machst, ich stehe hinter dir. Und manchmal davor.
+    Im Moment nicht, aber ich merke es mir.
+    Wir müssen dringend mehr zusammen erleben, damit wir etwas zum Erinnern haben.
+    Bei mir gab es Brot. Aber gutes Brot.
+    Bis nachher!
+    Hallo Mara! Schön, von dir zu lesen. Wir sehen uns ja am Freitag.
+    Besser, seit du schreibst.
+    Dann geht es mir gleich auch besser.
+    Am liebsten Wandern. Und am allerliebsten mit dir.
+    Oh nein. Klingt nach einem Tag, den man streichen möchte. Was ist passiert?
+    Darüber streite ich gern. Meine Haltung bei Infrastruktur: ein ausgewogener Weg.
+    Das freut mich wirklich.
+    Mein Projekt kommt voran. Fragst du mich nachher noch mal?
+    Bei mir ist es gerade ruhig. Ungewohnt, aber schön.
+    Wir sind doch schon verabredet.
+    Du bist so albern. Hör bitte nie damit auf.
+    Rede mit denen, die gegen dich sind. Die sagen dir die Wahrheit.
+    Lieb von dir. Gerade komme ich gut zurecht.
+    Hilf mir auf die Sprünge, was meinst du?
+    Jetzt habe ich Hunger. Danke auch.
+    Pass auf dich auf.
+    Frohes neues Jahr, Mara! Was hast du dir vorgenommen?
+    Hey Mara!
+    Bisschen müde, aber zufrieden. Was machst du gerade?
+    Gut so. Bleib dabei.
+    Garten, solange die Zeit reicht. Sie reicht nie.
+    Mist. Erzähl, wenn du magst. Ich habe Zeit. Magst du erzählen, was los ist?
+    Gutes Thema. Für mich zählt bei Infrastruktur vor allem eins: Schiene und ÖPNV.
+    Jederzeit wieder. Grüß Jette von mir.
+    Nichts Besonderes, und genau das war gut.
+    Nicht viel. Ich habe ein Buch zu Ende gelesen, ist das eine Nachricht?
+    Dienstag? Abgemacht.
+    Ich habe laut gelacht. In der Bahn. Danke dafür. Wir sehen uns ja am Dienstag.
+    Ich würde eine Liste machen. Und sie dann verlieren und nach Gefühl entscheiden.
+    Gerade nicht. Aber du könntest mir schreiben, wenn dir langweilig ist.
+    Hilf mir auf die Sprünge, was meinst du?
+    Ich habe Suppe für drei Tage. Wenn du Pech hast, lade ich dich ein.
+    Bis bald!
+    Na, Mara?
+    Alles bestens. Am Wochenende war ich am See, du hast gefehlt.
+    Na also!
+    Garten, solange die Zeit reicht. Sie reicht nie. Und du, was machst du, wenn niemand etwas von dir will?
+    Oh nein. Klingt nach einem Tag, den man streichen möchte.
+    Darüber streite ich gern. Meine Haltung bei Infrastruktur: Schiene und ÖPNV. Und du, wo stehst du da?
+    Kein Ding!
+    Ganz normaler Tag, ehrlich gesagt.
+    Ich habe angefangen, früher aufzustehen. Heute war Tag eins und auch der letzte.
+    Wir sind doch schon verabredet.
+    Sehr witzig. Wirklich. Fast.
+    Rede mit denen, die gegen dich sind. Die sagen dir die Wahrheit.
+    Alles im Griff. Ausnahmsweise.
+    Wir müssen dringend mehr zusammen erleben, damit wir etwas zum Erinnern haben.
+    Bei mir gab es Brot. Aber gutes Brot.
+    Bis dann! Und iss was Vernünftiges.
+    Hallo Mara! Schön, von dir zu lesen. Was gibt es Neues?
+    Na du! Ich dachte schon, die Politik hat dich verschluckt. Wir sehen uns ja am Dienstag.
+    Das freut mich.
+    Wenn ich freihabe: Garten. Da bekomme ich den Kopf frei.
+    Das tut mir leid. Du musst das nicht allein mit dir ausmachen. Was ist passiert?
+    Darüber streite ich gern. Meine Haltung bei Infrastruktur: Schiene und ÖPNV.
+    Das freut mich wirklich. Grüß Jette von mir.
+    Aufstehen, arbeiten, einkaufen, umfallen. Aber dazwischen war die Sonne schön. Und deiner?
+    Bei mir ist es gerade ruhig. Ungewohnt, aber schön.
+    Steht längst im Kalender.
+    Haha, der war gut.
+    Frag dich, was du in einem Jahr gern getan hättest. Und dann tu das.
+    Lieb von dir. Gerade komme ich gut zurecht.
+    Wir müssen dringend mehr zusammen erleben, damit wir etwas zum Erinnern haben.
+    Um die Ecke hat ein neuer Laden aufgemacht. Ich sage nur: Dumplings.
+    Mach es gut.
+    Hallo Mara! Schön, von dir zu lesen. Grüß Jette von mir.
+    Uns geht es gut. Isst du auch ordentlich?
+    Gut so. Bleib dabei.
+    Schach, solange die Zeit reicht. Sie reicht nie.
+    Ach, mein Herz. Hast du wenigstens etwas gegessen?
+    Infrastruktur, schon wieder? Na gut: Straße und Auto. Und jetzt erzähl von dir.
+    Ach was, dafür nicht.
+    Wir waren spazieren und haben über dich geredet. Nur Gutes. Und deiner?
+    Bei uns ist alles beim Alten. In unserem Alter ist das eine gute Nachricht.
+    Ja, Freitag habe ich Zeit. Ich trage es ein.
+    Jetzt musste ich doch grinsen. Wir sehen uns ja am Freitag.
+    Nimm dir weniger vor und mach es richtig.
+    Im Moment nicht, aber ich merke es mir.
+    Hilf mir auf die Sprünge, was meinst du?
+    Du weißt, dass hier immer ein Teller für dich steht.
+    Bis Sonntag vielleicht?
+    Na, Mara?
+    Bisschen müde, aber zufrieden. Was machst du gerade?
+    Na also!
+    Schach, solange die Zeit reicht. Sie reicht nie.
+    Das hört man ja schon an deiner Schrift. Komm am Wochenende vorbei. Magst du erzählen, was los ist?
+    Dein Großvater hätte dazu auch viel zu sagen gehabt. Ich finde: Straße und Auto.
+    Gern geschehen.
+    Ganz normaler Tag, ehrlich gesagt. Wie war deiner?
+    Der Nachbar hat ein neues Auto. Das ist hier die Nachricht der Woche.
+    Wir sind doch schon verabredet.
+    Haha, der war gut. Grüß Jette von mir.
+    Iss etwas, schlaf dich aus, und dann entscheide.
+    Lieb von dir. Gerade komme ich gut zurecht.
+    Wir müssen dringend mehr zusammen erleben, damit wir etwas zum Erinnern haben.
+    Bei mir gab es Brot. Aber gutes Brot.
+    Bis bald, und zieh dich warm an.
+    Hey Mara! Wir sehen uns ja am Freitag.
+    Der Garten macht Arbeit, aber schöne. Wann kommst du mal wieder?
+    Gott sei Dank. Man macht sich ja Gedanken.
+    Schach, solange die Zeit reicht. Sie reicht nie.
+    Das tut mir leid. Du musst das nicht allein mit dir ausmachen. Was ist passiert?
+    Infrastruktur, schon wieder? Na gut: Straße und Auto. Und jetzt erzähl von dir.
+    Jederzeit wieder.
+    Ich habe Marmelade gekocht. Du bekommst zwei Gläser. Und deiner?
+    Bei mir ist es gerade ruhig. Ungewohnt, aber schön.
+    Steht längst im Kalender.
+    Sehr witzig. Wirklich. Fast.
+    Schlaf eine Nacht darüber. Das meine ich ernst.
+    Im Moment nicht, aber ich merke es mir.
+    Hilf mir auf die Sprünge, was meinst du?
+    Jetzt habe ich Hunger. Danke auch.
+    Bis bald!
+    Hey, hier ist Jette. Schön, dass wir Nummern getauscht haben.
+    Hallo Mara! Schön, von dir zu lesen. Wie geht es dir?
+    Läuft. Viel Arbeit, guter Kaffee.
+    Gut so. Bleib dabei.
+    Wenn ich freihabe: Wandern. Da bekomme ich den Kopf frei.
+    Mist. Erzähl, wenn du magst. Ich habe Zeit.
+    Darüber streite ich gern. Meine Haltung bei Infrastruktur: ein ausgewogener Weg. Und du, wo stehst du da?
+    Gern geschehen.
+    Heute steht Arbeit an. Am Abend habe ich schon etwas vor: Wandern.
+    Neu ist nur mein Haarschnitt. Reden wir nicht darüber.
+    Wir sind doch schon verabredet.
+    Haha, der war gut. Wir sehen uns ja am Mittwoch.
+    Rede mit jemandem, der nichts davon hat. Also zum Beispiel mit mir.
+    Alles im Griff. Ausnahmsweise.
+    Hilf mir auf die Sprünge, was meinst du?
+    Um die Ecke hat ein neuer Laden aufgemacht. Ich sage nur: Dumplings.
+    Bis bald, ich freue mich drauf.
+    Na, Mara?
+    Alles gut so weit, viel zu tun. Und bei dir?
+    Schön, das hört man gern.
+    Wandern, solange die Zeit reicht. Sie reicht nie. Und du, was machst du, wenn niemand etwas von dir will?
+    Das tut mir leid. Du musst das nicht allein mit dir ausmachen.
+    Darüber streite ich gern. Meine Haltung bei Infrastruktur: ein ausgewogener Weg.
+    Kein Ding!
+    Heute steht Arbeit an. Heute Abend hätten wir beide Zeit, wenn du magst.
+    Ich habe angefangen, früher aufzustehen. Heute war Tag eins und auch der letzte.
+    Steht längst im Kalender.
+    Sehr witzig. Wirklich. Fast.
+    Ich würde eine Liste machen. Und sie dann verlieren und nach Gefühl entscheiden.
+    Im Moment nicht, aber ich merke es mir.
+    Wir müssen dringend mehr zusammen erleben, damit wir etwas zum Erinnern haben.
+    Jetzt habe ich Hunger. Danke auch.
+    Mach's gut, du!
+    Hey Mara! Was gibt es Neues?
+    Na du! Ich dachte schon, die Politik hat dich verschluckt.
+    Das freut mich.
+    Wenn ich freihabe: Wandern. Da bekomme ich den Kopf frei.
+    Oh nein. Klingt nach einem Tag, den man streichen möchte. Was ist passiert?
+    Darüber streite ich gern. Meine Haltung bei Infrastruktur: ein ausgewogener Weg.
+    Dafür sind wir doch da.
+    Viel Arbeit, wenig Pause. Wie war deiner?
+    Nicht viel. Ich habe ein Buch zu Ende gelesen, ist das eine Nachricht?
+    Wir sind doch schon verabredet.
+    Ich habe laut gelacht. In der Bahn. Danke dafür.
+    Nimm dir weniger vor und mach es richtig.
+    Gerade nicht. Aber du könntest mir schreiben, wenn dir langweilig ist.
+    Wir müssen dringend mehr zusammen erleben, damit wir etwas zum Erinnern haben.
+    Ich habe Suppe für drei Tage. Wenn du Pech hast, lade ich dich ein.
+    Bis dann! Und iss was Vernünftiges.
+    Frohes neues Jahr, Mara! Was hast du dir vorgenommen?
+    Na, Mara?
+    Na du! Ich dachte schon, die Politik hat dich verschluckt.
+    Gut so. Bleib dabei.
+    Wenn ich freihabe: Segeln. Da bekomme ich den Kopf frei. Willst du mal mitkommen?
+    Mist. Erzähl, wenn du magst. Ich habe Zeit.
+    Infrastruktur? Da sehe ich es so: Schiene und ÖPNV. Und du, wo stehst du da?
+    Kein Ding!
+    Viel Arbeit, wenig Pause. Wie war deiner?
+    Nicht viel. Ich habe ein Buch zu Ende gelesen, ist das eine Nachricht?
+    Gern! Montag abends passt mir gut.
+    Haha, der war gut.
+    Mach es klein. Heute nur den ersten Schritt, morgen den zweiten.
+    Gerade nicht. Aber du könntest mir schreiben, wenn dir langweilig ist.
+    Wir müssen dringend mehr zusammen erleben, damit wir etwas zum Erinnern haben.
+    Ich habe Suppe für drei Tage. Wenn du Pech hast, lade ich dich ein.
+    Pass auf dich auf.
+    Hey Mara! Wie geht es dir?
+    Alles bestens. Am Wochenende war ich am See, du hast gefehlt. Wir sehen uns ja am Montag.
+    Das freut mich.
+    Wenn ich freihabe: Segeln. Da bekomme ich den Kopf frei. Und du, was machst du, wenn niemand etwas von dir will?
+    Oh nein. Klingt nach einem Tag, den man streichen möchte.
+    Darüber streite ich gern. Meine Haltung bei Infrastruktur: Schiene und ÖPNV. Wie siehst du das?
+    Gern geschehen.
+    Nichts Besonderes, und genau das war gut.
+    Neu ist nur mein Haarschnitt. Reden wir nicht darüber.
+    Steht längst im Kalender.
+    Sehr witzig. Wirklich. Fast.
+    Frag dich, was du in einem Jahr gern getan hättest. Und dann tu das.
+    Lieb von dir. Gerade komme ich gut zurecht.
+    Hilf mir auf die Sprünge, was meinst du?
+    Bei mir gab es Brot. Aber gutes Brot.
+    Bis dann! Und iss was Vernünftiges.
+    Hallo Mara! Schön, von dir zu lesen. Was gibt es Neues?
+    Läuft. Viel Arbeit, guter Kaffee.
+    Na also!
+    Wenn ich freihabe: Segeln. Da bekomme ich den Kopf frei. Und du, was machst du, wenn niemand etwas von dir will?
+    Das tut mir leid. Du musst das nicht allein mit dir ausmachen.
+    Darüber streite ich gern. Meine Haltung bei Infrastruktur: Schiene und ÖPNV. Und du, wo stehst du da?
+    Dafür sind wir doch da.
+    Aufstehen, arbeiten, einkaufen, umfallen. Aber dazwischen war die Sonne schön. Wir sehen uns ja am Montag.
+    Ich habe angefangen, früher aufzustehen. Heute war Tag eins und auch der letzte.
+    Wir sind doch schon verabredet.
+    Jetzt musste ich doch grinsen.
+    Rede mit denen, die gegen dich sind. Die sagen dir die Wahrheit.
+    Alles im Griff. Ausnahmsweise.
+    Hilf mir auf die Sprünge, was meinst du?
+    Jetzt habe ich Hunger. Danke auch.
+    Bis bald, ich freue mich drauf.
+    Na, Mara?
+    Uns geht es gut. Isst du auch ordentlich?
+    Na also!
+    Wenn ich freihabe: Segeln. Da bekomme ich den Kopf frei.
+    Ach, mein Herz. Hast du wenigstens etwas gegessen?
+    Infrastruktur, schon wieder? Na gut: Schiene und ÖPNV. Und jetzt erzähl von dir.
+    Jederzeit wieder.
+    Wir waren spazieren und haben über dich geredet. Nur Gutes. Wie war deiner?
+    Bei uns ist alles beim Alten. In unserem Alter ist das eine gute Nachricht.
+    Ja, Dienstag habe ich Zeit. Ich trage es ein.
+    Sehr witzig. Wirklich. Fast. Wir sehen uns ja am Dienstag.
+    Vergiss über alldem nicht, wer dich vorher schon mochte.
+    Im Moment nicht, aber ich merke es mir.
+    Wir müssen dringend mehr zusammen erleben, damit wir etwas zum Erinnern haben.
+    Du weißt, dass hier immer ein Teller für dich steht.
+    Bis bald!
+    Hey Mara! Was gibt es Neues?
+    Alles beim Alten. Schön, dass du dich meldest.
+    Gut so. Bleib dabei.
+    Wenn ich freihabe: Segeln. Da bekomme ich den Kopf frei.
+    Das tut mir leid. Du musst das nicht allein mit dir ausmachen.
+    Infrastruktur, schon wieder? Na gut: Schiene und ÖPNV. Und jetzt erzähl von dir. Wie siehst du das?
+    Gern geschehen.
+    Ich habe Marmelade gekocht. Du bekommst zwei Gläser. Und deiner?
+    Bei mir ist es gerade ruhig. Ungewohnt, aber schön.
+    Wir sind doch schon verabredet.
+    Ich habe laut gelacht. In der Bahn. Danke dafür.
+    Iss etwas, schlaf dich aus, und dann entscheide.
+    Lieb von dir. Gerade komme ich gut zurecht.
+    Hilf mir auf die Sprünge, was meinst du?
+    Jetzt habe ich Hunger. Danke auch.
+    Bis bald, und zieh dich warm an.
+    Hallo Mara! Schön, von dir zu lesen. Wie geht es dir?
+    Der Garten macht Arbeit, aber schöne. Wann kommst du mal wieder?
+    Gott sei Dank. Man macht sich ja Gedanken.
+    Segeln, solange die Zeit reicht. Sie reicht nie. Und du, was machst du, wenn niemand etwas von dir will?
+    Mist. Erzähl, wenn du magst. Ich habe Zeit.
+    Infrastruktur, schon wieder? Na gut: Schiene und ÖPNV. Und jetzt erzähl von dir. Und du, wo stehst du da?
+    Ach was, dafür nicht.
+    Ganz normaler Tag, ehrlich gesagt.
+    Der Nachbar hat ein neues Auto. Das ist hier die Nachricht der Woche.
+    Steht längst im Kalender.
+    Haha, der war gut.
+    Nimm dir weniger vor und mach es richtig.
+    Im Moment nicht, aber ich merke es mir.
+    Wir müssen dringend mehr zusammen erleben, damit wir etwas zum Erinnern haben.
+    Bei mir gab es Brot. Aber gutes Brot.
+    Pass auf dich auf.
+BindungTest > Lange Unterhaltung wiederholt sich kaum und laesst nichts offen PASSED
+BindungTest > Rueckfragen werden behalten und beantwortet PASSED
+BindungTest > Alle Bausteine und Daten sind vollstaendig PASSED
+    BINDUNG seed 1: Kreis 8, Fadentage 1223, Streit max 1, Größe 199 KB
+    BINDUNG seed 2: Kreis 8, Fadentage 1386, Streit max 1, Größe 194 KB
+    BINDUNG seed 3: Kreis 8, Fadentage 1258, Streit max 1, Größe 198 KB
+    BINDUNG seed 4: Kreis 8, Fadentage 1299, Streit max 1, Größe 196 KB
+    BINDUNG seed 5: Kreis 8, Fadentage 1205, Streit max 1, Größe 196 KB
+    BINDUNG seed 6: Kreis 8, Fadentage 1200, Streit max 2, Größe 197 KB
+BindungTest > Lange Spiele bleiben mit Privatleben gesund und spielbar PASSED
+BindungTest > Freitext wird zuverlaessig eingeordnet PASSED
 DatenTest > Weltdaten sind plausibel PASSED
 DatenTest > Ereignisse sind verschieden, gueltig und folgenreich PASSED
 DatenTest > Bilder Flaggen und Nachweise sind vollstaendig PASSED
@@ -44,13 +359,13 @@ DatenTest > Gespraeche und Glossar PASSED
 DatenTest > Massnahmen sind vollstaendig und eindeutig PASSED
 DatenTest > laendernamenGehoerenZumMutterland PASSED
 DatenTest > feiertage PASSED
-    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.24 größter Spielstand=306 KB
-    LANGLAUF Inflation min=0.39 max=3.7 Mittel=1.71 | Schuldenquote Ende min=44.5 max=89.0 Mittel=55.6 | vorgezogene Wahlen=122
-    LANGLAUF stärkste Partei am Ende: {cdu=67, spd=5, p_bnw=7, gru=11, afd=10}
-    LANGLAUF erreichte Ämter: [Landesvorsitzende=80, Kreisvorsitzende=80, Mitglied im Landesvorstand=80, Mitglied im Bundesvorstand=80, Mitglied im Ortsvorstand=80, Bundesvorsitzende=77, Mitglied des Bundestages=71, Bundesministerin=37, Sprecherin=32, Bundeskanzlerin=31, Mitglied des Landtags=29, Fraktionsvorstand=27, Ausschussvorsitz=27, Kommunales Mandat=26, Landesministerin=23, Mitglied im Ausschuss Umwelt=20]
-    LANGLAUF Freundschaften=32 (davon parteiübergreifend 27) Abspaltungen=77 Kanzleramt nach Jahren: [3, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 9, 10, 12, 13, 13, 13, 16, 16, 17, 17, 17, 18, 19, 22, 22, 22, 25, 29, 29]
-    LANGLAUF Arbeitslosigkeit 4.19 bis 7.16, Mittel 5.53 | Wachstum -1.05 bis 2.83, Mittel 1.13
-    LANGLAUF Bot: [delegiert=35098, aufgabe:vermerk=9698, aufgabe:anliegen=4725, vorlage=3960, aufgabe:ortsarbeit=3260, aenderung=2794, aufgabe:ratsvorlage=2632, aufgabe:praesidium=2382, antrag=1352, aufgabe:wahlkreis=563, aufgabe:fraktion=391, aufgabe:etat=377, aufgabe:bericht=218, koalition=96, aufgabe:koalition=59, landeshaushalt=51]
+    LANGLAUF Seeds=100 Tage=767020 ms/Tag=0.26 größter Spielstand=311 KB
+    LANGLAUF Inflation min=0.26 max=3.7 Mittel=1.73 | Schuldenquote Ende min=42.7 max=86.3 Mittel=55.2 | vorgezogene Wahlen=160
+    LANGLAUF stärkste Partei am Ende: {cdu=65, spd=5, p_bnw=6, gru=12, afd=12}
+    LANGLAUF erreichte Ämter: [Landesvorsitzende=80, Kreisvorsitzende=80, Mitglied im Landesvorstand=80, Mitglied im Bundesvorstand=80, Mitglied im Ortsvorstand=80, Bundesvorsitzende=78, Mitglied des Bundestages=74, Bundesministerin=42, Sprecherin=31, Bundeskanzlerin=29, Kommunales Mandat=28, Mitglied des Landtags=25, Ausschussvorsitz=25, Fraktionsvorstand=24, Landesministerin=23, Mitglied im Ausschuss Haushalt=20]
+    LANGLAUF Freundschaften=60 (davon parteiübergreifend 23) Abspaltungen=70 Kanzleramt nach Jahren: [6, 6, 6, 6, 6, 6, 6, 7, 8, 8, 8, 8, 9, 9, 10, 10, 10, 10, 12, 13, 13, 13, 14, 17, 18, 22, 25, 25, 25]
+    LANGLAUF Arbeitslosigkeit 4.14 bis 6.99, Mittel 5.53 | Wachstum -1.08 bis 3.07, Mittel 1.12
+    LANGLAUF Bot: [delegiert=37206, aufgabe:vermerk=9800, aufgabe:anliegen=5184, vorlage=4207, aufgabe:ortsarbeit=3487, aufgabe:ratsvorlage=2972, aenderung=2708, aufgabe:praesidium=2674, antrag=1446, aufgabe:wahlkreis=706, aufgabe:fraktion=467, aufgabe:etat=406, aufgabe:bericht=278, koalition=90, aufgabe:koalition=69, landeshaushalt=67]
 LanglaufTest > Hundert Seeds ueber mehrere Jahrzehnte und Karrierepfade PASSED
 NachtragTest > nachtragAendertLaufendesJahrErstBeiInkrafttreten PASSED
 NachtragTest > alterNachtragUeberschreibtKeinNeuesHaushaltsjahr PASSED
@@ -61,22 +376,22 @@ NetzwerkTest > Suche findet Personen nach Name, Partei, Land und Funktion auch i
 NetzwerkTest > Startbekanntschaften nur in der Sandbox PASSED
 NetzwerkTest > Zugang haengt nicht davon ab, welche Partei es ist PASSED
 NetzwerkTest > Termine mit Kontakten belegen keinen Zeitraum doppelt PASSED
-    NETZ Siegmund (spd, 202612): [407, 938, 557]
-    NETZ Weidel (gru, 202612): [1184, 723, 492]
-    NETZ Merz (lin, 202612): [660, 433, 1420]
-    NETZ Klingbeil (cdu, 202612): [600, 834, 553]
-    NETZ Söder (spd, 202612): [406, 940, 559]
-    NETZ Reichinnek (fdp, 202612): [533, 450, 406]
-    NETZ Brantner (afd, 202612): [533, 406, 599]
-    NETZ Kubicki (gru, 202612): [868, 729, 322]
-    NETZ Wagenknecht (cdu, 2025): [700, 597, 429]
-    NETZ Habeck (afd, 2024): [788, 490, 765]
-    NETZ Lindner (lin, 2024): [637, 721, 809]
-    NETZ Chrupalla (spd, 2025): [723, 743, 408]
+    NETZ Siegmund (spd, 202612): [1057, 616, 533]
+    NETZ Weidel (gru, 202612): [554, 532, 323]
+    NETZ Merz (lin, 202612): [471, 407, 1037]
+    NETZ Klingbeil (cdu, 202612): [639, 637, 702]
+    NETZ Söder (spd, 202612): [1394, 952, 1268]
+    NETZ Reichinnek (fdp, 202612): [449, 700, 490]
+    NETZ Brantner (afd, 202612): [471, 407, 679]
+    NETZ Kubicki (gru, 202612): [511, 448, 323]
+    NETZ Wagenknecht (cdu, 2025): [386, 700, 617]
+    NETZ Habeck (afd, 2024): [492, 364, 721]
+    NETZ Lindner (lin, 2024): [574, 449, 1164]
+    NETZ Chrupalla (spd, 2025): [386, 511, 1330]
 NetzwerkTest > Freundschaft ist mit Figuren aller Lager erspielbar und braucht Zeit PASSED
 RegelTest > Terminkonflikt zwingt zur Wahl PASSED
 RegelTest > Sperrklausel und Ausnahmen PASSED
-    KANZLERAMT Seed 1 nach 10 Jahren
+    KANZLERAMT Seed 1 nach 14 Jahren
 RegelTest > Vollstaendige Karriere bis ins Bundeskanzleramt ueber regulaere Befehle PASSED
 RegelTest > Aeltere Schemaversion wird migriert PASSED
 RegelTest > Haushalt beachtet Schuldenregel PASSED
@@ -112,20 +427,25 @@ RegelTest > CSU und CDU sind regional getrennt PASSED
 RegelTest > Beschaedigte und fremde Dateien werden erklaert PASSED
 RegelTest > Romantik ist abschaltbar PASSED
 RegelTest > Parteiwechsel erhaelt Mandat Kontakte und Privatleben PASSED
+RegieTest > Entscheidungen des Spiels bleiben woertlich stehen PASSED
+RegieTest > Freie Antworten werden geprueft PASSED
+RegieTest > Selbsttest baut eigene Welt PASSED
+RegieTest > Heikle Lagen gehen nie an das Modell PASSED
+RegieTest > Im Chat wird niemand aus Versehen verheiratet PASSED
 SzenarioTest > Kein Datum und keine Partei aus der Zukunft PASSED
 SzenarioTest > Wahlrecht haengt vom Stichtag ab PASSED
 SzenarioTest > Amtliche Wahl 2025 ergibt mit dem Wahlrecht der Engine die amtlichen Sitze PASSED
 SzenarioTest > Berlin verhandelt am aktuellen Stichtag und findet einen Ausgang PASSED
 SzenarioTest > Freies Datum nutzt den letzten frueheren Stand PASSED
 SzenarioTest > Wirtschaft und Haushalt 2026 entsprechen dem Datensatz PASSED
-    NEUTRAL 2024 cdu 26.5 -> 26.5
-    NEUTRAL 2024 afd 22.5 -> 20.5
-    NEUTRAL 2024 spd 15.3 -> 14.7
-    NEUTRAL 2024 gru 14.8 -> 14.3
-    NEUTRAL 202612 cdu 16.0 -> 16.7
-    NEUTRAL 202612 afd 28.0 -> 26.8
-    NEUTRAL 202612 spd 13.7 -> 13.7
-    NEUTRAL 202612 gru 15.6 -> 16.9
+    NEUTRAL 2024 cdu 26.5 -> 26.3
+    NEUTRAL 2024 afd 22.5 -> 20.0
+    NEUTRAL 2024 spd 15.3 -> 15.6
+    NEUTRAL 2024 gru 14.8 -> 14.2
+    NEUTRAL 202612 cdu 16.0 -> 16.2
+    NEUTRAL 202612 afd 28.0 -> 27.2
+    NEUTRAL 202612 spd 13.7 -> 13.9
+    NEUTRAL 202612 gru 15.6 -> 16.2
     NEUTRAL 202612 lin 10.0 -> 9.8
 SzenarioTest > Kein Lager gewinnt oder verliert allein durch Zeitablauf PASSED
 SzenarioTest > Umfragen treffen das Mittel des Stichtags PASSED
@@ -134,3 +454,4 @@ SzenarioTest > Fiktive Welt bleibt ohne reale Namen PASSED
 SzenarioTest > Spielstaende aus Version 1_0_2 laden, laufen weiter und bleiben unveraendert datiert PASSED
 SzenarioTest > Amtsinhaber stimmen je Stichtag PASSED
 ZufallsprofilTest > entwuerfeSindGueltigUndVielfaeltig PASSED
+BUILD SUCCESSFUL in 4m 57s

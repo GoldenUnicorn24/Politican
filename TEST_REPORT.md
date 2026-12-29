@@ -1,5 +1,37 @@
 # Testbericht
 
+## Nachtrag 1.2.0 (29. Dezember 2026)
+
+| Befehl | Ergebnis |
+|---|---|
+| `./gradlew :sim:test --rerun-tasks` | bestanden, 108 Tests, 100 Seeds, Protokoll in [`docs/simulationstests.txt`](docs/simulationstests.txt) |
+| `./gradlew :app:testDebugUnitTest --rerun-tasks` | bestanden, 32 Tests |
+| `./gradlew :app:lintRelease :app:assembleRelease` | 0 Fehler, 18 Warnungen, Bau erfolgreich |
+
+Neu sind `BindungTest` (15 Tests) und `RegieTest` (5 Tests). `Partnerfigur bleibt trotz voller Sympathie nicht auf Bekannt stehen` stellt den gemeldeten Fehler nach.
+
+Im ersten vollen Lauf fiel der Wahlkampftest für die SPD bundesweit durch (15,7 → 16,2 %). Mit 18 statt 6 Läufen je Partei liegt der Schub bei 15,8 → 17,2 %. Ursache war das Rauschen einzelner Wahlen. Die Schwelle ist unverändert, der Test nutzt jetzt bundesweit 18 Läufe.
+
+### Sprachmodell
+
+Mit den echten Modelldateien auf dem Entwicklungsrechner (2 Kerne, nur Prozessor), je 80 Spielsituationen aus `kiprobe`. 30 davon beantwortet das Spiel absichtlich selbst.
+
+| | Gemma 4 E4B | Gemma 4 E2B |
+|---|---|---|
+| Prüfung im ersten Anlauf bestanden | 48 von 50 | 46 von 50 |
+| im zweiten Anlauf | 2 | 0 |
+| Text des Spiels eingesprungen | 0 | 4 |
+| Schwierige Nachrichten richtig eingeordnet | 20 von 20 | 16 von 20 |
+| Zeit je Antwort auf diesem Rechner | 7,1 s | 2,6 s |
+
+Die Stichwörter allein ordnen von denselben 20 Nachrichten 3 richtig ein. Die Beschreibungen der Absichten wurden an diesen Sätzen verbessert, die Quote ist also eher günstig.
+
+„Bestanden“ heißt: kein erkannter Regelverstoß. Gutes Deutsch misst die Prüfung nicht. Beim Durchlesen der 50 Antworten von E4B klangen sechs schief oder ungelenk, etwa „Welches Rassenhunde hast du dir denn ausgesucht?“. Ein vorheriger Lauf mit 110 anderen Situationen ergab 65 im ersten und 4 im zweiten Anlauf sowie 3 Ersatztexte.
+
+**Nicht geprüft:** das Modell auf einem Telefon, der Grafikchip, die Übernahme der 3,7 GB großen Datei auf dem Gerät. Die Anbindung ist übersetzt und mit einem Platzhalter an der Oberfläche getestet. Laut Anbieter schreibt E4B auf einem Galaxy S26 Ultra etwa 22 Wortteile je Sekunde auf dem Grafikchip.
+
+APK: `Politican-v1.2.0-TEST-debugsigniert.apk`, 1.2.0-test (10200), 36.176.841 Byte, SHA-256 `b3cc2a42bb7c9565c019d0ea6cd730521544d5c9564902e7bc343f47a6562c5e`, gleiches Debug-Zertifikat wie 1.1.0 und 1.1.1, keine Internetberechtigung.
+
 ## Nachtrag 1.1.1 (28. Dezember 2026)
 
 | Befehl | Ergebnis |
